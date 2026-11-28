@@ -14,8 +14,8 @@ repositories:
   - {id: aipe.core, repository: 'https://github.com/AIPE-Labs/AIPE-Core', ref: a8481c60ddfdced685067227fb16ca534be3eb5b, state: pinned, path: aipe.yaml, stage: graduated, release: v0.1.0}
   - {id: aipe.registry, repository: 'https://github.com/AIPE-Labs/AIPE-Registry', ref: 96426e9d4f2e097a53b65fd783cb660be65b8a46, state: pinned, path: aipe.yaml, stage: graduated, release: v0.1.0}
   - {id: aipe.magnetics-database, repository: 'https://github.com/AIPE-Labs/AIPE-Magnetics-Database', ref: ea0e6a24838df71be045d2d85dfea22b506ea29a, state: pinned, path: aipe.yaml, stage: graduated, release: v0.3.0}
-  - {id: aipe.semiconductor-database, repository: 'https://github.com/FulongLi/AIPE-Semiconductor-Database', ref: ba52e24dd2bce9d060a4ec81cc4f74ab3ded7db4, state: pinned, path: aipe.yaml}
-  - {id: aipe.magnetics-design, repository: 'https://github.com/FulongLi/AIPE-Magnetics-Design', ref: ae9c4965eca6882d75e8252a4a7822f550366f88, state: pinned, path: aipe.yaml}
+  - {id: aipe.semiconductor-database, repository: 'https://github.com/AIPE-Labs/AIPE-Semiconductor-Database', ref: 474ffcaf4ea67c64f0aa3ee77e242e0433182956, state: pinned, path: aipe.yaml, stage: graduated, release: v3.2.0}
+  - {id: aipe.magnetics-design, repository: 'https://github.com/AIPE-Labs/AIPE-Magnetics-Design', ref: 37e17a634e81ef88077dfb6e0314cf6c6499e94b, state: pinned, path: aipe.yaml, stage: graduated, release: v0.3.0}
   - {id: aipe.simulation-skills, repository: 'https://github.com/AIPE-Labs/AIPE-Simulation-Skills', ref: 493b64a986e1472eef56cc5897d96aefa9564501, state: pinned, path: aipe.yaml, stage: graduated, release: v0.2.1}
   - {id: aipe.sketch, repository: 'https://github.com/FulongLi/AIPE-Sketcher', ref: 57a343e91b4005b14f57e2bc51685de6a5f4a983, state: pinned, path: aipe.yaml}
   - {id: aipe.academy, repository: 'https://github.com/FulongLi/AIPE-Academy', ref: d98428c21ff6a77e4b8d16d9690a077efaa639c3, state: pinned, path: aipe.yaml}
@@ -28,4 +28,4 @@ repositories:
   - {id: aipe.cad-agent, repository: 'https://github.com/FulongLi/AIPE-CAD-Agent', ref: b81bf693389daa732dc9ee2c686ab3a897f26f81, state: pinned, path: aipe.yaml}
   - {id: aipe.pcb-agent, repository: 'https://github.com/FulongLi/AIPE-PCB-Agent', ref: b0e0710085e3f9d6dc622b52a774f7630633334d, state: pinned, path: aipe.yaml}
   - {id: aipe.electrical-design, repository: 'https://github.com/FulongLi/AIPE-Electrical-Design', ref: 6e515ae040c8da9daf929c98e8584244e15521e6, state: pinned, path: aipe.yaml}
-  - {id: aipe.thermal-design, repository: 'https://github.com/FulongLi/AIPE-Thermal-Design', ref: 177ad34a0084d7d7b1765e6d3b51300938962e14, state: pinned, path: aipe.yaml}
+  - {id: aipe.thermal-design, repository: 'https://github.com/AIPE-Labs/AIPE-Thermal-Design', ref: 8928b31fdc690448b70521281d1e86e0517748e8, state: pinned, path: aipe.yaml, stage: graduated, release: v0.2.0}

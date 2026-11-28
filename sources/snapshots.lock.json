@@ -110,16 +110,18 @@
       "state": "pinned"
     },
     {
-      "commit": "ae9c4965eca6882d75e8252a4a7822f550366f88",
-      "committed_at": "2026-11-03T18:10:18+00:00",
+      "commit": "37e17a634e81ef88077dfb6e0314cf6c6499e94b",
+      "committed_at": "2026-11-28T12:37:26+00:00",
       "id": "aipe.magnetics-design",
       "manifest_dirty": false,
       "origin": "local_checkout",
       "path": "aipe.yaml",
-      "ref": "ae9c4965eca6882d75e8252a4a7822f550366f88",
-      "repository": "https://github.com/FulongLi/AIPE-Magnetics-Design",
-      "sha256": "a3a575c0ac11188a24df956436f22b5b79798377a0e15e3aae74bc46f888fa08",
+      "ref": "37e17a634e81ef88077dfb6e0314cf6c6499e94b",
+      "release": "v0.3.0",
+      "repository": "https://github.com/AIPE-Labs/AIPE-Magnetics-Design",
+      "sha256": "1d2318a80c75de9bbea1dcba5d4df545c09643b80b9eb71e06269f8622b72891",
       "snapshot": "snapshots/aipe.magnetics-design.yaml",
+      "stage": "graduated",
       "state": "pinned"
     },
     {
@@ -177,16 +179,18 @@
       "state": "pinned"
     },
     {
-      "commit": "ba52e24dd2bce9d060a4ec81cc4f74ab3ded7db4",
-      "committed_at": "2026-10-22T15:36:06+01:00",
+      "commit": "474ffcaf4ea67c64f0aa3ee77e242e0433182956",
+      "committed_at": "2026-11-28T12:47:33+00:00",
       "id": "aipe.semiconductor-database",
       "manifest_dirty": false,
       "origin": "local_checkout",
       "path": "aipe.yaml",
-      "ref": "ba52e24dd2bce9d060a4ec81cc4f74ab3ded7db4",
-      "repository": "https://github.com/FulongLi/AIPE-Semiconductor-Database",
-      "sha256": "f71aa6659f39c405238c3eafda7f85bd312e407bfcb4099364fe360b1adbdf2f",
+      "ref": "474ffcaf4ea67c64f0aa3ee77e242e0433182956",
+      "release": "v3.2.0",
+      "repository": "https://github.com/AIPE-Labs/AIPE-Semiconductor-Database",
+      "sha256": "6dc287a7d8af813154f9c0f88c47f3f919f37c751988627b252522f2004a0bbd",
       "snapshot": "snapshots/aipe.semiconductor-database.yaml",
+      "stage": "graduated",
       "state": "pinned"
     },
     {
@@ -218,16 +222,18 @@
       "state": "pinned"
     },
     {
-      "commit": "177ad34a0084d7d7b1765e6d3b51300938962e14",
-      "committed_at": "2026-10-22T15:28:52+01:00",
+      "commit": "8928b31fdc690448b70521281d1e86e0517748e8",
+      "committed_at": "2026-11-28T13:21:15+00:00",
       "id": "aipe.thermal-design",
       "manifest_dirty": false,
       "origin": "local_checkout",
       "path": "aipe.yaml",
-      "ref": "177ad34a0084d7d7b1765e6d3b51300938962e14",
-      "repository": "https://github.com/FulongLi/AIPE-Thermal-Design",
-      "sha256": "e7b17fa15ba0e8baa42bcf182e58111fd689fafb8bcb55a0d0203e24830664ec",
+      "ref": "8928b31fdc690448b70521281d1e86e0517748e8",
+      "release": "v0.2.0",
+      "repository": "https://github.com/AIPE-Labs/AIPE-Thermal-Design",
+      "sha256": "396125b0fc8b87128ef0700a2d484d0cbb651f7c65ae9256ded3989d831dab42",
       "snapshot": "snapshots/aipe.thermal-design.yaml",
+      "stage": "graduated",
       "state": "pinned"
     },
     {

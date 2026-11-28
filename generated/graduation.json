@@ -43,9 +43,10 @@
       "stage": "graduated"
     },
     "aipe.magnetics-design": {
-      "commit": "ae9c4965eca6882d75e8252a4a7822f550366f88",
-      "repository": "https://github.com/FulongLi/AIPE-Magnetics-Design",
-      "stage": "incubating"
+      "commit": "37e17a634e81ef88077dfb6e0314cf6c6499e94b",
+      "release": "v0.3.0",
+      "repository": "https://github.com/AIPE-Labs/AIPE-Magnetics-Design",
+      "stage": "graduated"
     },
     "aipe.open-source-catalogue": {
       "commit": "2ff81b28669d8c9a27a150eb2b2fd85bb70a76a5",
@@ -69,9 +70,10 @@
       "stage": "graduated"
     },
     "aipe.semiconductor-database": {
-      "commit": "ba52e24dd2bce9d060a4ec81cc4f74ab3ded7db4",
-      "repository": "https://github.com/FulongLi/AIPE-Semiconductor-Database",
-      "stage": "incubating"
+      "commit": "474ffcaf4ea67c64f0aa3ee77e242e0433182956",
+      "release": "v3.2.0",
+      "repository": "https://github.com/AIPE-Labs/AIPE-Semiconductor-Database",
+      "stage": "graduated"
     },
     "aipe.simulation-skills": {
       "commit": "493b64a986e1472eef56cc5897d96aefa9564501",
@@ -85,9 +87,10 @@
       "stage": "incubating"
     },
     "aipe.thermal-design": {
-      "commit": "177ad34a0084d7d7b1765e6d3b51300938962e14",
-      "repository": "https://github.com/FulongLi/AIPE-Thermal-Design",
-      "stage": "incubating"
+      "commit": "8928b31fdc690448b70521281d1e86e0517748e8",
+      "release": "v0.2.0",
+      "repository": "https://github.com/AIPE-Labs/AIPE-Thermal-Design",
+      "stage": "graduated"
     },
     "aipe.workflows": {
       "commit": "6284f1864a1dbabbc089f9194f9f03056aedcf13",
