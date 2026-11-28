@@ -57,7 +57,11 @@ so work begun before the move is stranded on the old address.
 - [ ] No large binaries and no secrets in the repository or its history.
 - [ ] Data repositories only: the original input files are archived at import
       time. AIPE-Magnetics-Database lost 81 tables because an upstream file
-      disappeared and no copy had been kept.
+      disappeared and no copy had been kept. Where an original cannot be
+      redistributed (a datasheet PDF, a vendor model file), the record carries
+      instead its SHA-256, the retrieval date and a durable identifier or link
+      (DOI, document number with revision, or an archived URL), so that the
+      exact file can be recognised again even though it is not stored.
 
 ## Where the stage is published
 

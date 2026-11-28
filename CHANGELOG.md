@@ -5,6 +5,10 @@
 - AIPE-Core `v0.1.0` and AIPE-Registry `v0.1.0` are graduated.
 - AIPE-Simulation-Skills `v0.2.1` is graduated (MIT, now at AIPE-Labs; its ngspice
   dual-active-bridge simulation is executed in CI).
+- AIPE-Semiconductor-Database `v3.2.0`, AIPE-Magnetics-Design `v0.3.0` and
+  AIPE-Thermal-Design `v0.2.0` are graduated.
+- Graduation checklist: an original that cannot be redistributed is recorded by
+  SHA-256, retrieval date and a durable identifier instead of the file.
 
 ## 0.1.0 — 2026-11-27
 
