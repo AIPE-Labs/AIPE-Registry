@@ -56,16 +56,18 @@
       "state": "pinned"
     },
     {
-      "commit": "6e515ae040c8da9daf929c98e8584244e15521e6",
-      "committed_at": "2026-10-22T15:33:56+01:00",
+      "commit": "f666877b3410882ef0d6794ca7a2901d239f440a",
+      "committed_at": "2026-11-28T20:25:50+00:00",
       "id": "aipe.electrical-design",
       "manifest_dirty": false,
       "origin": "local_checkout",
       "path": "aipe.yaml",
-      "ref": "6e515ae040c8da9daf929c98e8584244e15521e6",
-      "repository": "https://github.com/FulongLi/AIPE-Electrical-Design",
-      "sha256": "f867021d2d3b4c08715b535d686494893eae227e064f37ef87d3146f4cee4b2e",
+      "ref": "f666877b3410882ef0d6794ca7a2901d239f440a",
+      "release": "v0.2.0",
+      "repository": "https://github.com/AIPE-Labs/AIPE-Electrical-Design",
+      "sha256": "929a0f42e4900faa4d75e780807ed8cde5c181d689935fc5e0a0ca73099f5b36",
       "snapshot": "snapshots/aipe.electrical-design.yaml",
+      "stage": "graduated",
       "state": "pinned"
     },
     {

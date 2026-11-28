@@ -27,5 +27,5 @@ repositories:
   - {id: aipe.field-simulation, repository: 'https://github.com/FulongLi/AIPE-Field-Simulation', ref: 63d2898f81905abab15c661d980563b273fe94dc, state: pinned, path: aipe.yaml}
   - {id: aipe.cad-agent, repository: 'https://github.com/FulongLi/AIPE-CAD-Agent', ref: b81bf693389daa732dc9ee2c686ab3a897f26f81, state: pinned, path: aipe.yaml}
   - {id: aipe.pcb-agent, repository: 'https://github.com/FulongLi/AIPE-PCB-Agent', ref: b0e0710085e3f9d6dc622b52a774f7630633334d, state: pinned, path: aipe.yaml}
-  - {id: aipe.electrical-design, repository: 'https://github.com/FulongLi/AIPE-Electrical-Design', ref: 6e515ae040c8da9daf929c98e8584244e15521e6, state: pinned, path: aipe.yaml}
+  - {id: aipe.electrical-design, repository: 'https://github.com/AIPE-Labs/AIPE-Electrical-Design', ref: f666877b3410882ef0d6794ca7a2901d239f440a, state: pinned, path: aipe.yaml, stage: graduated, release: v0.2.0}
   - {id: aipe.thermal-design, repository: 'https://github.com/AIPE-Labs/AIPE-Thermal-Design', ref: 8928b31fdc690448b70521281d1e86e0517748e8, state: pinned, path: aipe.yaml, stage: graduated, release: v0.2.0}

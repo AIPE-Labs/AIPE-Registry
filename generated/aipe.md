@@ -12,6 +12,7 @@ The same information is machine-readable in `graduation.json`.
 | Capability | Type | Maturity | Integration | Release | Canonical repository |
 | --- | --- | --- | --- | --- | --- |
 | AIPE Core (`aipe.core`) | standard | prototype | native | `v0.1.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Core) |
+| AIPE Electrical Design (`aipe.electrical-design`) | tool | prototype | mapped | `v0.2.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Electrical-Design) |
 | AIPE Magnetics Database (`aipe.magnetics-database`) | tool | prototype | native | `v0.3.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Magnetics-Database) |
 | AIPE Magnetics Design (`aipe.magnetics-design`) | tool | prototype | native | `v0.3.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Magnetics-Design) |
 | AIPE Registry (`aipe.registry`) | registry | prototype | none | `v0.1.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Registry) |
@@ -26,7 +27,6 @@ The same information is machine-readable in `graduation.json`.
 | AIPE Academy (`aipe.academy`) | education | prototype | mapped | untagged | [Repository](https://github.com/FulongLi/AIPE-Academy) |
 | AIPE CAD Agent (`aipe.cad-agent`) | tool | prototype | none | untagged | [Repository](https://github.com/FulongLi/AIPE-CAD-Agent) |
 | AIPE Doc (`aipe.doc`) | presentation | prototype | none | untagged | [Repository](https://github.com/FulongLi/AIPE-Doc) |
-| AIPE Electrical Design (`aipe.electrical-design`) | tool | prototype | mapped | untagged | [Repository](https://github.com/FulongLi/AIPE-Electrical-Design) |
 | AIPE Field Simulation (`aipe.field-simulation`) | tool | prototype | mapped | untagged | [Repository](https://github.com/FulongLi/AIPE-Field-Simulation) |
 | AIPE IEEE Paper Agent (`aipe.ieee-paper-agent`) | agent | usable | mapped | untagged | [Repository](https://github.com/FulongLi/AIPE-IEEE-Paper-Agent) |
 | Open Engineering Tool Catalogue (`aipe.open-source-catalogue`) | catalogue | usable | none | untagged | [Repository](https://github.com/FulongLi/awesome-open-source-power-electronics) |
@@ -52,6 +52,29 @@ Licence: `MIT`. Validation: `tested`.
 - [Documentation: docs/metadata.md](https://github.com/AIPE-Labs/AIPE-Core/blob/a8481c60ddfdced685067227fb16ca534be3eb5b/docs/metadata.md)
 - [Documentation: docs/architecture-v0.1.md](https://github.com/AIPE-Labs/AIPE-Core/blob/a8481c60ddfdced685067227fb16ca534be3eb5b/docs/architecture-v0.1.md)
 - [Documentation: contracts/README.md](https://github.com/AIPE-Labs/AIPE-Core/blob/a8481c60ddfdced685067227fb16ca534be3eb5b/contracts/README.md)
+
+## AIPE Electrical Design
+
+Analytical electrical design models with explicit SI units and sign conventions - lossless single-phase-shift dual-active-bridge analysis, CCM DC-DC sizing and first-order buck losses - packaged as aipe_electrical. Formerly the AIPE Design Agent (id aipe.design-agent); the legacy PEA application was retired in v0.2.0 (last revision: commit e19baaf).
+
+Stage: **graduated**, release `v0.2.0`.
+
+Capabilities: dab-sps-analysis, dab-sps-design-sweep, dcdc-ccm-sizing, buck-loss-first-order.
+
+Licence: `MIT`. Validation: `tested`.
+
+- [Python](https://www.python.org/): open_source; required; interfaces: cli, python.
+- Limitation: The SPS model assumes ideal switches, zero dead time, stiff DC ports, an ideal transformer with negligible magnetising current and no losses; \|phi\| &lt;= pi/2.
+- Limitation: ZVS results are necessary current-direction conditions of the lossless model, not charge-based ZVS verification.
+- Limitation: CCM sizing uses the small-ripple approximation with ESR/ESL neglected; the buck loss estimate omits gate drive, Coss, reverse recovery, dead time and core loss.
+- Limitation: The design-space sweep screens the electrical operating point only; losses, magnetics, thermal behaviour and cost are not modelled.
+- Limitation: Mapping of results into Core engineering state is performed by the AIPE-Workflows adapter; this package emits unit-tagged quantities, not engineering-state documents.
+- Limitation: Thermal models formerly under pea.thermal are provided by AIPE-Thermal-Design (aipe_thermal), not by this package.
+- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/f666877b3410882ef0d6794ca7a2901d239f440a/README.md)
+- [Documentation: AGENTS.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/f666877b3410882ef0d6794ca7a2901d239f440a/AGENTS.md)
+- [Documentation: docs/models.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/f666877b3410882ef0d6794ca7a2901d239f440a/docs/models.md)
+- [Documentation: docs/migration.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/f666877b3410882ef0d6794ca7a2901d239f440a/docs/migration.md)
+- [Documentation: CHANGELOG.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/f666877b3410882ef0d6794ca7a2901d239f440a/CHANGELOG.md)
 
 ## AIPE Magnetics Database
 
@@ -289,28 +312,6 @@ Licence: `NOASSERTION`. Validation: `schema_validated`.
 - [Documentation: README.md](https://github.com/FulongLi/AIPE-Doc/blob/9d2863378d176e5228efed4a1eb88eb8859c0e26/README.md)
 - [Documentation: docs/guide.html](https://github.com/FulongLi/AIPE-Doc/blob/9d2863378d176e5228efed4a1eb88eb8859c0e26/docs/guide.html)
 - [Documentation: templates/report-engineering.html](https://github.com/FulongLi/AIPE-Doc/blob/9d2863378d176e5228efed4a1eb88eb8859c0e26/templates/report-engineering.html)
-
-## AIPE Electrical Design
-
-Analytical electrical design models with explicit SI units and sign conventions - lossless single-phase-shift dual-active-bridge analysis, CCM DC-DC sizing and first-order buck losses - packaged as aipe_electrical. Formerly the AIPE Design Agent (id aipe.design-agent); the legacy PEA application is archived at Git tag legacy-pea-v0.1.
-
-Stage: **incubating**, no tagged release pinned.
-
-Capabilities: dab-sps-analysis, dab-sps-design-sweep, dcdc-ccm-sizing, buck-loss-first-order.
-
-Licence: `MIT`. Validation: `tested`.
-
-- [Python](https://www.python.org/): open_source; required; interfaces: cli, python.
-- Limitation: The SPS model assumes ideal switches, zero dead time, stiff DC ports, an ideal transformer with negligible magnetising current and no losses; \|phi\| &lt;= pi/2.
-- Limitation: ZVS results are necessary current-direction conditions of the lossless model, not charge-based ZVS verification.
-- Limitation: CCM sizing uses the small-ripple approximation with ESR/ESL neglected; the buck loss estimate omits gate drive, Coss, reverse recovery, dead time and core loss.
-- Limitation: The design-space sweep screens the electrical operating point only; losses, magnetics, thermal behaviour and cost are not modelled.
-- Limitation: Mapping of results into Core engineering state is performed by the AIPE-Workflows adapter; this package emits unit-tagged quantities, not engineering-state documents.
-- Limitation: Thermal models formerly under pea.thermal are provided by AIPE-Thermal-Design (aipe_thermal), not by this package.
-- [Documentation: README.md](https://github.com/FulongLi/AIPE-Electrical-Design/blob/6e515ae040c8da9daf929c98e8584244e15521e6/README.md)
-- [Documentation: docs/models.md](https://github.com/FulongLi/AIPE-Electrical-Design/blob/6e515ae040c8da9daf929c98e8584244e15521e6/docs/models.md)
-- [Documentation: docs/migration.md](https://github.com/FulongLi/AIPE-Electrical-Design/blob/6e515ae040c8da9daf929c98e8584244e15521e6/docs/migration.md)
-- [Documentation: CHANGELOG.md](https://github.com/FulongLi/AIPE-Electrical-Design/blob/6e515ae040c8da9daf929c98e8584244e15521e6/CHANGELOG.md)
 
 ## AIPE Field Simulation
 

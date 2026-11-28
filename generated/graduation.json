@@ -22,9 +22,10 @@
       "stage": "incubating"
     },
     "aipe.electrical-design": {
-      "commit": "6e515ae040c8da9daf929c98e8584244e15521e6",
-      "repository": "https://github.com/FulongLi/AIPE-Electrical-Design",
-      "stage": "incubating"
+      "commit": "f666877b3410882ef0d6794ca7a2901d239f440a",
+      "release": "v0.2.0",
+      "repository": "https://github.com/AIPE-Labs/AIPE-Electrical-Design",
+      "stage": "graduated"
     },
     "aipe.field-simulation": {
       "commit": "63d2898f81905abab15c661d980563b273fe94dc",
