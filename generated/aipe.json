@@ -468,9 +468,10 @@
       },
       "connectors": [],
       "dependencies": [],
-      "description": "Analytical electrical design models with explicit SI units and sign conventions - lossless single-phase-shift dual-active-bridge analysis, CCM DC-DC sizing and first-order buck losses - packaged as aipe_electrical. Formerly the AIPE Design Agent (id aipe.design-agent); the legacy PEA application is archived at Git tag legacy-pea-v0.1.",
+      "description": "Analytical electrical design models with explicit SI units and sign conventions - lossless single-phase-shift dual-active-bridge analysis, CCM DC-DC sizing and first-order buck losses - packaged as aipe_electrical. Formerly the AIPE Design Agent (id aipe.design-agent); the legacy PEA application was retired in v0.2.0 (last revision: commit e19baaf).",
       "documentation": [
         "README.md",
+        "AGENTS.md",
         "docs/models.md",
         "docs/migration.md",
         "CHANGELOG.md"
@@ -507,7 +508,7 @@
           "name": "dcdc-ccm-design"
         }
       ],
-      "repository": "https://github.com/FulongLi/AIPE-Electrical-Design",
+      "repository": "https://github.com/AIPE-Labs/AIPE-Electrical-Design",
       "schema_version": "0.1.0",
       "status": "experimental",
       "tools": [

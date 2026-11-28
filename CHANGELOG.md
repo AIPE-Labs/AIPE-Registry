@@ -7,6 +7,8 @@
   dual-active-bridge simulation is executed in CI).
 - AIPE-Semiconductor-Database `v3.2.0`, AIPE-Magnetics-Design `v0.3.0` and
   AIPE-Thermal-Design `v0.2.0` are graduated.
+- AIPE-Electrical-Design `v0.2.0` is graduated, after third-party material was
+  removed from its history and the release re-published.
 - Graduation checklist: an original that cannot be redistributed is recorded by
   SHA-256, retrieval date and a durable identifier instead of the file.
 
