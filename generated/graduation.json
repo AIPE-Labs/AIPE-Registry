@@ -6,9 +6,10 @@
       "stage": "incubating"
     },
     "aipe.cad-agent": {
-      "commit": "b81bf693389daa732dc9ee2c686ab3a897f26f81",
-      "repository": "https://github.com/FulongLi/AIPE-CAD-Agent",
-      "stage": "incubating"
+      "commit": "a50d311b25c278e831e698a6731b33b7bf2e4e43",
+      "release": "v0.2.0",
+      "repository": "https://github.com/AIPE-Labs/AIPE-CAD-Agent",
+      "stage": "graduated"
     },
     "aipe.core": {
       "commit": "a8481c60ddfdced685067227fb16ca534be3eb5b",
@@ -28,9 +29,10 @@
       "stage": "graduated"
     },
     "aipe.field-simulation": {
-      "commit": "63d2898f81905abab15c661d980563b273fe94dc",
-      "repository": "https://github.com/FulongLi/AIPE-Field-Simulation",
-      "stage": "incubating"
+      "commit": "8c095c4b86af401ffaaf90324ee03cb42bc73371",
+      "release": "v0.2.0",
+      "repository": "https://github.com/AIPE-Labs/AIPE-Field-Simulation",
+      "stage": "graduated"
     },
     "aipe.ieee-paper-agent": {
       "commit": "5192c621f4d1d53a40734aca62c0d180afc99194",
@@ -94,9 +96,10 @@
       "stage": "graduated"
     },
     "aipe.workflows": {
-      "commit": "6284f1864a1dbabbc089f9194f9f03056aedcf13",
-      "repository": "https://github.com/FulongLi/AIPE-Workflows",
-      "stage": "incubating"
+      "commit": "8e1438d65e4d955e61b3411ba49abf63ba25b8db",
+      "release": "v0.2.1",
+      "repository": "https://github.com/AIPE-Labs/AIPE-Workflows",
+      "stage": "graduated"
     }
   },
   "rule": "graduated = listed as graduated in the Registry source list, repository under https://github.com/AIPE-Labs/, pinned at the commit of a tagged release; everything else is incubating",

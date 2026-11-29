@@ -15,16 +15,18 @@
       "state": "pinned"
     },
     {
-      "commit": "b81bf693389daa732dc9ee2c686ab3a897f26f81",
-      "committed_at": "2026-10-22T15:22:23+01:00",
+      "commit": "a50d311b25c278e831e698a6731b33b7bf2e4e43",
+      "committed_at": "2026-11-28T20:47:31+00:00",
       "id": "aipe.cad-agent",
       "manifest_dirty": false,
       "origin": "local_checkout",
       "path": "aipe.yaml",
-      "ref": "b81bf693389daa732dc9ee2c686ab3a897f26f81",
-      "repository": "https://github.com/FulongLi/AIPE-CAD-Agent",
-      "sha256": "9ccafb0188885f57b7ba9c7db451c92c9f6773f6abcf1a37e5b89f35067294e0",
+      "ref": "a50d311b25c278e831e698a6731b33b7bf2e4e43",
+      "release": "v0.2.0",
+      "repository": "https://github.com/AIPE-Labs/AIPE-CAD-Agent",
+      "sha256": "f136341635101a92577aee5ccdaace8d200fe5d6d23e4853305a1d49374f6a1c",
       "snapshot": "snapshots/aipe.cad-agent.yaml",
+      "stage": "graduated",
       "state": "pinned"
     },
     {
@@ -71,16 +73,18 @@
       "state": "pinned"
     },
     {
-      "commit": "63d2898f81905abab15c661d980563b273fe94dc",
-      "committed_at": "2026-10-29T14:57:00+00:00",
+      "commit": "8c095c4b86af401ffaaf90324ee03cb42bc73371",
+      "committed_at": "2026-11-28T20:56:12+00:00",
       "id": "aipe.field-simulation",
       "manifest_dirty": false,
       "origin": "local_checkout",
       "path": "aipe.yaml",
-      "ref": "63d2898f81905abab15c661d980563b273fe94dc",
-      "repository": "https://github.com/FulongLi/AIPE-Field-Simulation",
-      "sha256": "3d51cefd8eeba0bf39942b28f08f529d049b39e699648badc282e0a4f4c1e3d7",
+      "ref": "8c095c4b86af401ffaaf90324ee03cb42bc73371",
+      "release": "v0.2.0",
+      "repository": "https://github.com/AIPE-Labs/AIPE-Field-Simulation",
+      "sha256": "24cf7936ee523d3acbfe5d6df17a0348edbc15226bfacf309992f852bc79b154",
       "snapshot": "snapshots/aipe.field-simulation.yaml",
+      "stage": "graduated",
       "state": "pinned"
     },
     {
@@ -239,16 +243,18 @@
       "state": "pinned"
     },
     {
-      "commit": "6284f1864a1dbabbc089f9194f9f03056aedcf13",
-      "committed_at": "2026-10-22T15:32:19+01:00",
+      "commit": "8e1438d65e4d955e61b3411ba49abf63ba25b8db",
+      "committed_at": "2026-11-28T20:50:47+00:00",
       "id": "aipe.workflows",
       "manifest_dirty": false,
       "origin": "local_checkout",
       "path": "aipe.yaml",
-      "ref": "6284f1864a1dbabbc089f9194f9f03056aedcf13",
-      "repository": "https://github.com/FulongLi/AIPE-Workflows",
-      "sha256": "6c99c7c3d3ed833b9db28fcd8fd16ceaa2bea383a4111c6b3ac9b7db42d365aa",
+      "ref": "8e1438d65e4d955e61b3411ba49abf63ba25b8db",
+      "release": "v0.2.1",
+      "repository": "https://github.com/AIPE-Labs/AIPE-Workflows",
+      "sha256": "6c7f006d84722c44ab38e5f22720a8314de20d0a5bee642f1dd822f0860a78ee",
       "snapshot": "snapshots/aipe.workflows.yaml",
+      "stage": "graduated",
       "state": "pinned"
     }
   ]

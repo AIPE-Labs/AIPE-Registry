@@ -11,29 +11,57 @@ The same information is machine-readable in `graduation.json`.
 
 | Capability | Type | Maturity | Integration | Release | Canonical repository |
 | --- | --- | --- | --- | --- | --- |
+| AIPE CAD Agent (`aipe.cad-agent`) | tool | prototype | none | `v0.2.0` | [Repository](https://github.com/AIPE-Labs/AIPE-CAD-Agent) |
 | AIPE Core (`aipe.core`) | standard | prototype | native | `v0.1.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Core) |
 | AIPE Electrical Design (`aipe.electrical-design`) | tool | prototype | mapped | `v0.2.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Electrical-Design) |
+| AIPE Field Simulation (`aipe.field-simulation`) | tool | prototype | mapped | `v0.2.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Field-Simulation) |
 | AIPE Magnetics Database (`aipe.magnetics-database`) | tool | prototype | native | `v0.3.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Magnetics-Database) |
 | AIPE Magnetics Design (`aipe.magnetics-design`) | tool | prototype | native | `v0.3.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Magnetics-Design) |
 | AIPE Registry (`aipe.registry`) | registry | prototype | none | `v0.1.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Registry) |
 | AIPE Semiconductor Database (`aipe.semiconductor-database`) | database | usable | mapped | `v3.2.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database) |
 | AIPE Simulation Skills (`aipe.simulation-skills`) | skill_collection | usable | mapped | `v0.2.1` | [Repository](https://github.com/AIPE-Labs/AIPE-Simulation-Skills) |
 | AIPE Thermal Design (`aipe.thermal-design`) | tool | prototype | mapped | `v0.2.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Thermal-Design) |
+| AIPE Workflows (`aipe.workflows`) | agent | prototype | native | `v0.2.1` | [Repository](https://github.com/AIPE-Labs/AIPE-Workflows) |
 
 ## Incubating capabilities
 
 | Capability | Type | Maturity | Integration | Release | Canonical repository |
 | --- | --- | --- | --- | --- | --- |
 | AIPE Academy (`aipe.academy`) | education | prototype | mapped | untagged | [Repository](https://github.com/FulongLi/AIPE-Academy) |
-| AIPE CAD Agent (`aipe.cad-agent`) | tool | prototype | none | untagged | [Repository](https://github.com/FulongLi/AIPE-CAD-Agent) |
 | AIPE Doc (`aipe.doc`) | presentation | prototype | none | untagged | [Repository](https://github.com/FulongLi/AIPE-Doc) |
-| AIPE Field Simulation (`aipe.field-simulation`) | tool | prototype | mapped | untagged | [Repository](https://github.com/FulongLi/AIPE-Field-Simulation) |
 | AIPE IEEE Paper Agent (`aipe.ieee-paper-agent`) | agent | usable | mapped | untagged | [Repository](https://github.com/FulongLi/AIPE-IEEE-Paper-Agent) |
 | Open Engineering Tool Catalogue (`aipe.open-source-catalogue`) | catalogue | usable | none | untagged | [Repository](https://github.com/FulongLi/awesome-open-source-power-electronics) |
 | AIPE PCB Agent (`aipe.pcb-agent`) | agent | prototype | mapped | untagged | [Repository](https://github.com/FulongLi/AIPE-PCB-Agent) |
 | AIPE Labs Presentation (`aipe.presentation`) | presentation | prototype | none | untagged | [Repository](https://github.com/FulongLi/Spirit-Connect-AIPE-Labs) |
 | AIPE Sketcher (`aipe.sketch`) | tool | usable | mapped | untagged | [Repository](https://github.com/FulongLi/AIPE-Sketcher) |
-| AIPE Workflows (`aipe.workflows`) | agent | prototype | native | untagged | [Repository](https://github.com/FulongLi/AIPE-Workflows) |
+
+## AIPE CAD Agent
+
+Parametric FreeCAD geometry for power-converter transformers, plate-fin heat sinks, liquid cold plates and full converter assemblies, with STEP/FCStd export, mesh metadata and interference/clearance checks driven by JSON parameters in SI units.
+
+Stage: **graduated**, release `v0.2.0`.
+
+Capabilities: parametric-transformer-cad, heat-sink-cad, cold-plate-cad, converter-assembly-cad, cad-interference-clearance-check.
+
+Licence: `MIT`. Validation: `tested`.
+
+- [CadQuery](https://cadquery.readthedocs.io/): open_source; optional; interfaces: python.
+- [FreeCAD](https://www.freecad.org/): open_source; required; interfaces: cli, python.
+- [Python](https://www.python.org/): open_source; required; interfaces: cli, python.
+- Limitation: Illustrative parametric models for layout, mass and clearance studies; not manufacturable designs and no DFM claims.
+- Limitation: Windings are homogenised annular bodies with layer thickness derived from wire data; individual turns, lead-outs and bends are not modelled.
+- Limitation: Clearance is measured as straight-line or one-bend air paths with Part.Shape.distToShape; creepage along insulating surfaces is not traced and conductors fully enclosed in insulation are reported for review.
+- Limitation: Required clearance and creepage values are caller inputs; no compliance with any standard is asserted.
+- Limitation: TDK E65/32/27 and Wolfspeed TO-247-4L dimensions are nominal values transcribed from the cited data sheets and must be verified against the current revisions.
+- Limitation: Supported constructions only: E-core pairs with bobbin windings, extruded plate-fin heat sinks, serpentine cold plates, TO-247-style devices; no planar magnetics, power modules, busbars, capacitors or enclosure (docs/scope-and-scaling.md).
+- Limitation: No Engineering State adapter in this repository; AIPE-Workflows maps the Engineering State to parameter files in its own adapter.
+- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-CAD-Agent/blob/a50d311b25c278e831e698a6731b33b7bf2e4e43/README.md)
+- [Documentation: docs/agent-interface.md](https://github.com/AIPE-Labs/AIPE-CAD-Agent/blob/a50d311b25c278e831e698a6731b33b7bf2e4e43/docs/agent-interface.md)
+- [Documentation: docs/parameters.md](https://github.com/AIPE-Labs/AIPE-CAD-Agent/blob/a50d311b25c278e831e698a6731b33b7bf2e4e43/docs/parameters.md)
+- [Documentation: docs/outputs-and-checks.md](https://github.com/AIPE-Labs/AIPE-CAD-Agent/blob/a50d311b25c278e831e698a6731b33b7bf2e4e43/docs/outputs-and-checks.md)
+- [Documentation: docs/scope-and-scaling.md](https://github.com/AIPE-Labs/AIPE-CAD-Agent/blob/a50d311b25c278e831e698a6731b33b7bf2e4e43/docs/scope-and-scaling.md)
+- [Documentation: docs/validation.md](https://github.com/AIPE-Labs/AIPE-CAD-Agent/blob/a50d311b25c278e831e698a6731b33b7bf2e4e43/docs/validation.md)
+- [Documentation: examples/dab-10kw/README.md](https://github.com/AIPE-Labs/AIPE-CAD-Agent/blob/a50d311b25c278e831e698a6731b33b7bf2e4e43/examples/dab-10kw/README.md)
 
 ## AIPE Core
 
@@ -75,6 +103,37 @@ Licence: `MIT`. Validation: `tested`.
 - [Documentation: docs/models.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/f666877b3410882ef0d6794ca7a2901d239f440a/docs/models.md)
 - [Documentation: docs/migration.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/f666877b3410882ef0d6794ca7a2901d239f440a/docs/migration.md)
 - [Documentation: CHANGELOG.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/f666877b3410882ef0d6794ca7a2901d239f440a/CHANGELOG.md)
+
+## AIPE Field Simulation
+
+Reproducible open-source field-simulation workflows (Gmsh meshing, ElmerGrid conversion, ElmerSolver FEM) for power-electronics thermal conduction, 2-D magnetostatics and 2-D eddy currents, with analytically verified benchmarks, mesh-convergence studies, parametric transformer-window and heat-sink models with analytical-limit checks, and AIPE evidence records (SI units, tool versions, SHA-256 artifacts).
+
+Stage: **graduated**, release `v0.2.0`.
+
+Capabilities: fem-thermal-conduction, fem-magnetostatics-2d, fem-eddy-current-2d, analytic-benchmark-verification, simulation-case-provenance.
+
+Licence: `MIT`. Validation: `tested`.
+
+- [Elmer FEM (ElmerSolver, ElmerGrid)](https://www.elmerfem.org/): open_source; required; interfaces: cli, sif.
+- [Gmsh](https://gmsh.info/): open_source; required; interfaces: python, cli.
+- [OpenFOAM](https://www.openfoam.com/): open_source; optional; interfaces: cli.
+- [Python](https://www.python.org/): open_source; required; interfaces: python, cli.
+- Limitation: Tested means: unit tests of parsers/templating/analytic formulas plus end-to-end solver tests executed on Windows 11 with Gmsh 4.15.2 and Elmer 9.0 (recorded results) and on every push in GitHub Actions on Ubuntu 24.04 with Gmsh 4.15.2 and Elmer 26.2 from the ElmerCSC PPA, where a skipped solver test fails the job; locally the solver tests skip when the tools are absent.
+- Limitation: Benchmarks are verified against closed-form solutions only; the transformer leakage inductance and the heat-sink temperature rise are each checked against one analytical limit and by mesh refinement; the magnetising inductance and the winding-loss factors have no reference. No measured validation of any transformer or heat-sink result.
+- Limitation: The models assume an E-type shell core with concentric wound windings and an extruded plate-fin sink with a supplied uniform film coefficient; planar, core-type, gapped, foil and busbar magnetics and position-dependent or liquid cooling are outside them (docs/scaling.md).
+- Limitation: The transformer AC winding-loss factor uses a homogenised solid-block conductivity and is an approximation indicator, not a Litz/foil loss prediction; 3-D transformer models are not provided.
+- Limitation: CFD (OpenFOAM) is blocked on this platform; heat-sink film coefficients are supplied values.
+- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Field-Simulation/blob/8c095c4b86af401ffaaf90324ee03cb42bc73371/README.md)
+- [Documentation: docs/architecture.md](https://github.com/AIPE-Labs/AIPE-Field-Simulation/blob/8c095c4b86af401ffaaf90324ee03cb42bc73371/docs/architecture.md)
+- [Documentation: docs/agent-interface.md](https://github.com/AIPE-Labs/AIPE-Field-Simulation/blob/8c095c4b86af401ffaaf90324ee03cb42bc73371/docs/agent-interface.md)
+- [Documentation: docs/validation.md](https://github.com/AIPE-Labs/AIPE-Field-Simulation/blob/8c095c4b86af401ffaaf90324ee03cb42bc73371/docs/validation.md)
+- [Documentation: docs/scaling.md](https://github.com/AIPE-Labs/AIPE-Field-Simulation/blob/8c095c4b86af401ffaaf90324ee03cb42bc73371/docs/scaling.md)
+- [Documentation: CHANGELOG.md](https://github.com/AIPE-Labs/AIPE-Field-Simulation/blob/8c095c4b86af401ffaaf90324ee03cb42bc73371/CHANGELOG.md)
+- [Documentation: examples/heatsink_to247/README.md](https://github.com/AIPE-Labs/AIPE-Field-Simulation/blob/8c095c4b86af401ffaaf90324ee03cb42bc73371/examples/heatsink_to247/README.md)
+- [Documentation: examples/dab_10kw_heatsink/README.md](https://github.com/AIPE-Labs/AIPE-Field-Simulation/blob/8c095c4b86af401ffaaf90324ee03cb42bc73371/examples/dab_10kw_heatsink/README.md)
+- [Documentation: results/benchmarks.md](https://github.com/AIPE-Labs/AIPE-Field-Simulation/blob/8c095c4b86af401ffaaf90324ee03cb42bc73371/results/benchmarks.md)
+- [Documentation: docs/jobs/openfoam-heatsink-cfd-job.md](https://github.com/AIPE-Labs/AIPE-Field-Simulation/blob/8c095c4b86af401ffaaf90324ee03cb42bc73371/docs/jobs/openfoam-heatsink-cfd-job.md)
+- [Documentation: LICENSE](https://github.com/AIPE-Labs/AIPE-Field-Simulation/blob/8c095c4b86af401ffaaf90324ee03cb42bc73371/LICENSE)
 
 ## AIPE Magnetics Database
 
@@ -250,6 +309,36 @@ Licence: `MIT`. Validation: `tested`.
 - [Documentation: CHANGELOG.md](https://github.com/AIPE-Labs/AIPE-Thermal-Design/blob/8928b31fdc690448b70521281d1e86e0517748e8/CHANGELOG.md)
 - [Documentation: docs/legacy/heat_sink_optimization_summary.html](https://github.com/AIPE-Labs/AIPE-Thermal-Design/blob/8928b31fdc690448b70521281d1e86e0517748e8/docs/legacy/heat_sink_optimization_summary.html)
 
+## AIPE Workflows
+
+System-level engineering workflow engine executing typed, checkpointed task graphs over AIPE specialist capabilities (electrical, thermal and magnetics design, simulation skills, semiconductor and magnetics databases, field simulation, CAD and PCB agents), with local tool qualification, Engineering State provenance, cross-module feedback iterations, verification gates and report assembly; first benchmark is the simulation-driven 10 kW dual-active-bridge converter.
+
+Stage: **graduated**, release `v0.2.1`.
+
+Capabilities: engineering-workflow-execution, workflow-task-graph, capability-discovery-client, environment-tool-qualification, engineering-state-provenance, verification-gate-ledger, engineering-report-assembly, workflow-run-comparison.
+
+Licence: `MIT`. Validation: `tested`.
+
+- [Elmer FEM](https://github.com/ElmerCSC/elmerfem): open_source; optional; interfaces: cli, sif.
+- [FreeCAD](https://www.freecad.org/): open_source; optional; interfaces: cli, python.
+- [Gmsh](https://gmsh.info/): open_source; optional; interfaces: python, cli.
+- [KiCad](https://www.kicad.org/): open_source; optional; interfaces: cli.
+- [ngspice](https://ngspice.sourceforge.io/): open_source; optional; interfaces: cli.
+- [Python](https://www.python.org/): open_source; required; interfaces: cli, python.
+- Limitation: Continuous integration executes 9 of the 14 DAB tasks on a clean Linux runner against tagged releases (requirements, analytical SPS, ngspice Levels 1 and 2 with the convergence check, control baseline, waveform-informed magnetics, device screening and losses, cooling comparison and heat-sink screening). The Gmsh/Elmer FEM, FreeCAD geometry and KiCad ERC/DRC tasks depend on capabilities that have no tagged release yet; in CI they are reported as not executed. Their only evidence is the run recorded on one Windows machine on 2026-10-21 (examples/dab-10kw/results), which has not been reproduced elsewhere.
+- Limitation: CFD, manufacturer SPICE models (Level 3), measurement and hardware stages are not part of the task graph.
+- Limitation: Specialist results are analytical correlations, manufacturer data or executed numerical models with stated validity ranges; none is a measured value.
+- Limitation: A completed workflow run establishes software and simulation gates only; engineering review, experimental measurement and hardware qualification are separate statuses that this engine never asserts.
+- Limitation: Capability discovery reads manifests as data; it does not execute connectors or install software.
+- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/8e1438d65e4d955e61b3411ba49abf63ba25b8db/README.md)
+- [Documentation: AGENTS.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/8e1438d65e4d955e61b3411ba49abf63ba25b8db/AGENTS.md)
+- [Documentation: docs/usage.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/8e1438d65e4d955e61b3411ba49abf63ba25b8db/docs/usage.md)
+- [Documentation: docs/reproducibility.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/8e1438d65e4d955e61b3411ba49abf63ba25b8db/docs/reproducibility.md)
+- [Documentation: docs/architecture.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/8e1438d65e4d955e61b3411ba49abf63ba25b8db/docs/architecture.md)
+- [Documentation: docs/execution-envelope.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/8e1438d65e4d955e61b3411ba49abf63ba25b8db/docs/execution-envelope.md)
+- [Documentation: src/aipe_workflows/definitions/converter_dab/README.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/8e1438d65e4d955e61b3411ba49abf63ba25b8db/src/aipe_workflows/definitions/converter_dab/README.md)
+- [Documentation: examples/dab-10kw/README.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/8e1438d65e4d955e61b3411ba49abf63ba25b8db/examples/dab-10kw/README.md)
+
 ## AIPE Academy
 
 Original, AI-native Power and Energy Engineering curriculum in four domains (Foundations, Power Electronics, Power Systems, Renewable Energy) with reproducible Python labs, a verified MIT OpenCourseWare academic baseline, and a shared Codex skill / Claude Code plugin.
@@ -272,29 +361,6 @@ Licence: `CC-BY-4.0`. Validation: `tested`.
 - [Documentation: docs/website-integration.md](https://github.com/FulongLi/AIPE-Academy/blob/d98428c21ff6a77e4b8d16d9690a077efaa639c3/docs/website-integration.md)
 - [Documentation: docs/ecosystem-v0.1.md](https://github.com/FulongLi/AIPE-Academy/blob/d98428c21ff6a77e4b8d16d9690a077efaa639c3/docs/ecosystem-v0.1.md)
 
-## AIPE CAD Agent
-
-Parametric FreeCAD geometry for power-converter transformers, plate-fin heat sinks, liquid cold plates and full converter assemblies, with STEP/FCStd export, mesh metadata and interference/clearance checks driven by JSON parameters in SI units.
-
-Stage: **incubating**, no tagged release pinned.
-
-Capabilities: parametric-transformer-cad, heat-sink-cad, cold-plate-cad, converter-assembly-cad, cad-interference-clearance-check.
-
-Licence: `MIT`. Validation: `tested`.
-
-- [CadQuery](https://cadquery.readthedocs.io/): open_source; optional; interfaces: python.
-- [FreeCAD](https://www.freecad.org/): open_source; required; interfaces: cli, python.
-- [Python](https://www.python.org/): open_source; required; interfaces: cli, python.
-- Limitation: Illustrative parametric models for layout, mass and clearance studies; not manufacturable designs and no DFM claims.
-- Limitation: Windings are homogenised annular bodies with layer thickness derived from wire data; individual turns, lead-outs and bends are not modelled.
-- Limitation: Clearance is measured as straight-line or one-bend air paths with Part.Shape.distToShape; creepage along insulating surfaces is not traced and conductors fully enclosed in insulation are reported for review.
-- Limitation: Required clearance and creepage values are caller inputs; no compliance with any standard is asserted.
-- Limitation: TDK E65/32/27 and Wolfspeed TO-247-4L dimensions are nominal values transcribed from the cited data sheets and must be verified against the current revisions.
-- Limitation: No Engineering State adapter yet; integration with AIPE Core is planned, not implemented.
-- [Documentation: README.md](https://github.com/FulongLi/AIPE-CAD-Agent/blob/b81bf693389daa732dc9ee2c686ab3a897f26f81/README.md)
-- [Documentation: docs/parameters.md](https://github.com/FulongLi/AIPE-CAD-Agent/blob/b81bf693389daa732dc9ee2c686ab3a897f26f81/docs/parameters.md)
-- [Documentation: examples/dab-10kw/README.md](https://github.com/FulongLi/AIPE-CAD-Agent/blob/b81bf693389daa732dc9ee2c686ab3a897f26f81/examples/dab-10kw/README.md)
-
 ## AIPE Doc
 
 AIPE-branded HTML document and slide templates (A4 and 16:9 print layouts) with shared stylesheets, a link/asset validator and a preview server; the engineering review package of AIPE-Workflows is rendered in the document layout.
@@ -312,32 +378,6 @@ Licence: `NOASSERTION`. Validation: `schema_validated`.
 - [Documentation: README.md](https://github.com/FulongLi/AIPE-Doc/blob/9d2863378d176e5228efed4a1eb88eb8859c0e26/README.md)
 - [Documentation: docs/guide.html](https://github.com/FulongLi/AIPE-Doc/blob/9d2863378d176e5228efed4a1eb88eb8859c0e26/docs/guide.html)
 - [Documentation: templates/report-engineering.html](https://github.com/FulongLi/AIPE-Doc/blob/9d2863378d176e5228efed4a1eb88eb8859c0e26/templates/report-engineering.html)
-
-## AIPE Field Simulation
-
-Reproducible open-source field-simulation workflows (Gmsh meshing, ElmerGrid conversion, ElmerSolver FEM) for power-electronics thermal conduction, 2-D magnetostatics and 2-D eddy currents, with analytically verified benchmarks, mesh-convergence studies, DAB transformer-window and heat-sink parametric models, and AIPE evidence records (SI units, tool versions, SHA-256 artifacts).
-
-Stage: **incubating**, no tagged release pinned.
-
-Capabilities: fem-thermal-conduction, fem-magnetostatics-2d, fem-eddy-current-2d, analytic-benchmark-verification, simulation-case-provenance.
-
-Licence: `MIT`. Validation: `tested`.
-
-- [Elmer FEM (ElmerSolver, ElmerGrid)](https://www.elmerfem.org/): open_source; required; interfaces: cli, sif.
-- [Gmsh](https://gmsh.info/): open_source; required; interfaces: python, cli.
-- [OpenFOAM](https://www.openfoam.com/): open_source; optional; interfaces: cli.
-- [Python](https://www.python.org/): open_source; required; interfaces: python, cli.
-- Limitation: Tested means: unit tests of parsers/templating/analytic formulas plus end-to-end solver tests executed on Windows 11 with Gmsh 4.15.2 and Elmer 9.0 (recorded results) and on every push in GitHub Actions on Ubuntu 24.04 with Gmsh 4.15.2 and Elmer 26.2 from the ElmerCSC PPA, where a skipped solver test fails the job; locally the solver tests skip when the tools are absent.
-- Limitation: Benchmarks are verified against closed-form solutions only; no measured validation of any transformer or heat-sink result.
-- Limitation: The transformer AC winding-loss factor uses a homogenised solid-block conductivity and is an approximation indicator, not a Litz/foil loss prediction; 3-D transformer models are not provided.
-- Limitation: CFD (OpenFOAM) is blocked on this platform; heat-sink film coefficients are supplied values.
-- [Documentation: README.md](https://github.com/FulongLi/AIPE-Field-Simulation/blob/63d2898f81905abab15c661d980563b273fe94dc/README.md)
-- [Documentation: docs/architecture.md](https://github.com/FulongLi/AIPE-Field-Simulation/blob/63d2898f81905abab15c661d980563b273fe94dc/docs/architecture.md)
-- [Documentation: examples/heatsink_to247/README.md](https://github.com/FulongLi/AIPE-Field-Simulation/blob/63d2898f81905abab15c661d980563b273fe94dc/examples/heatsink_to247/README.md)
-- [Documentation: examples/dab_10kw_heatsink/README.md](https://github.com/FulongLi/AIPE-Field-Simulation/blob/63d2898f81905abab15c661d980563b273fe94dc/examples/dab_10kw_heatsink/README.md)
-- [Documentation: results/benchmarks.md](https://github.com/FulongLi/AIPE-Field-Simulation/blob/63d2898f81905abab15c661d980563b273fe94dc/results/benchmarks.md)
-- [Documentation: docs/jobs/openfoam-heatsink-cfd-job.md](https://github.com/FulongLi/AIPE-Field-Simulation/blob/63d2898f81905abab15c661d980563b273fe94dc/docs/jobs/openfoam-heatsink-cfd-job.md)
-- [Documentation: LICENSE](https://github.com/FulongLi/AIPE-Field-Simulation/blob/63d2898f81905abab15c661d980563b273fe94dc/LICENSE)
 
 ## AIPE IEEE Paper Agent
 
@@ -439,30 +479,3 @@ Licence: `LicenseRef-AIPE-Sketcher-Personal-NonCommercial-0.1 AND CC0-1.0`. Vali
 - [Documentation: docs/architecture.md](https://github.com/FulongLi/AIPE-Sketcher/blob/57a343e91b4005b14f57e2bc51685de6a5f4a983/docs/architecture.md)
 - [Documentation: LICENSE](https://github.com/FulongLi/AIPE-Sketcher/blob/57a343e91b4005b14f57e2bc51685de6a5f4a983/LICENSE)
 - [Documentation: THIRD_PARTY_NOTICES.md](https://github.com/FulongLi/AIPE-Sketcher/blob/57a343e91b4005b14f57e2bc51685de6a5f4a983/THIRD_PARTY_NOTICES.md)
-
-## AIPE Workflows
-
-System-level engineering workflow engine executing typed, checkpointed task graphs over AIPE specialist capabilities (electrical and thermal design, simulation skills, semiconductor and magnetics databases, field simulation, CAD and PCB agents), with local tool qualification, Engineering State provenance, cross-module feedback iterations, verification gates and report assembly; first benchmark is the simulation-driven 10 kW dual-active-bridge converter.
-
-Stage: **incubating**, no tagged release pinned.
-
-Capabilities: engineering-workflow-execution, workflow-task-graph, capability-discovery-client, environment-tool-qualification, engineering-state-provenance, verification-gate-ledger, engineering-report-assembly.
-
-Licence: `MIT`. Validation: `tested`.
-
-- [Elmer FEM](https://github.com/ElmerCSC/elmerfem): open_source; optional; interfaces: cli, sif.
-- [FreeCAD](https://www.freecad.org/): open_source; optional; interfaces: cli, python.
-- [Gmsh](https://gmsh.info/): open_source; optional; interfaces: python, cli.
-- [KiCad](https://www.kicad.org/): open_source; optional; interfaces: cli.
-- [ngspice](https://ngspice.sourceforge.io/): open_source; optional; interfaces: cli.
-- [Python](https://www.python.org/): open_source; required; interfaces: cli, python.
-- Limitation: The DAB reference run executes analytical design, ngspice Levels 1 and 2, waveform-informed magnetics, device screening and losses, SPS control baseline, cooling comparison and heat-sink screening, Gmsh/Elmer window and heat-sink FEM, and FreeCAD transformer and heat-sink geometry; PCB boards are produced by AIPE-PCB-Agent outside the task graph and CFD, manufacturer SPICE models (Level 3), measurement and hardware stages are not executed.
-- Limitation: Specialist results are analytical correlations, manufacturer data or executed numerical models with stated validity ranges; none is a measured value.
-- Limitation: A completed workflow run establishes software and simulation gates only; engineering review, experimental measurement and hardware qualification are separate statuses that this engine never asserts.
-- Limitation: Capability discovery reads manifests as data; it does not execute connectors or install software.
-- [Documentation: README.md](https://github.com/FulongLi/AIPE-Workflows/blob/6284f1864a1dbabbc089f9194f9f03056aedcf13/README.md)
-- [Documentation: docs/architecture.md](https://github.com/FulongLi/AIPE-Workflows/blob/6284f1864a1dbabbc089f9194f9f03056aedcf13/docs/architecture.md)
-- [Documentation: docs/execution-envelope.md](https://github.com/FulongLi/AIPE-Workflows/blob/6284f1864a1dbabbc089f9194f9f03056aedcf13/docs/execution-envelope.md)
-- [Documentation: docs/capability-matrix.md](https://github.com/FulongLi/AIPE-Workflows/blob/6284f1864a1dbabbc089f9194f9f03056aedcf13/docs/capability-matrix.md)
-- [Documentation: workflows/converter_dab/README.md](https://github.com/FulongLi/AIPE-Workflows/blob/6284f1864a1dbabbc089f9194f9f03056aedcf13/workflows/converter_dab/README.md)
-- [Documentation: examples/dab-10kw/README.md](https://github.com/FulongLi/AIPE-Workflows/blob/6284f1864a1dbabbc089f9194f9f03056aedcf13/examples/dab-10kw/README.md)
