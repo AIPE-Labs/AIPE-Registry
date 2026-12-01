@@ -1684,10 +1684,11 @@
         "docs/agent-workflow.md",
         "docs/pcb-design-rules.md",
         "docs/knowledge-system.md",
+        "docs/agent-interface.md",
+        "docs/scope-and-limits.md",
         "docs/dab-10kw/architecture-review.md",
         "docs/dab-10kw/review-report.md",
-        "examples/dab-10kw/README.md",
-        "examples/sic-buck-400v-200v-5kw-v3/README.md"
+        "examples/dab-10kw/README.md"
       ],
       "domains": [
         "power-electronics",
@@ -1760,7 +1761,7 @@
           "name": "review-documents"
         }
       ],
-      "repository": "https://github.com/FulongLi/AIPE-PCB-Agent",
+      "repository": "https://github.com/AIPE-Labs/AIPE-PCB-Agent",
       "schema_version": "0.1.0",
       "status": "experimental",
       "tools": [
@@ -1826,11 +1827,10 @@
           "tests/test_project_footprints.py",
           "tests/test_check_sic_layout.py",
           "tests/test_sic_v3.py",
-          "examples/sic-buck-400v-200v-5kw-v3/verification/final_validation.json",
           "docs/dab-10kw/review-report.md"
         ],
         "limitations": [
-          "Tested means: 392 host-side unit tests (unittest/pytest) plus native kicad-cli ERC/DRC runs recorded as hashed manifests under the examples; nothing has been fabricated, energised or measured.",
+          "Tested means: the unit tests (pytest), run in CI both without KiCad and on a runner with KiCad 10 where no KiCad-dependent test may skip, plus the DAB boards regenerated from their requirement files in CI with native kicad-cli ERC/DRC; nothing has been fabricated, energised or measured.",
           "Zero native ERC/DRC findings are statements about the generated files under the recorded rule set; they establish neither electrical safety nor insulation compliance nor manufacturability. Insulation-coordination values are IEC 60664-1 reference inputs labelled to-be-reviewed.",
           "Routing is a deterministic grid-router proposal; incomplete routings are reported as unresolved connections and remain visible in the DRC reports (see docs/dab-10kw/review-report.md for the DAB-V1 status).",
           "Several pin tables and the controlCARD contact map of the DAB-V1 example are transcribed assumptions recorded in automation/dab_v1/parts.py and examples/dab-10kw/requirements/interfaces.yaml."
@@ -3470,7 +3470,8 @@
           "examples/dab-10kw/results/report.md"
         ],
         "limitations": [
-          "Continuous integration executes 9 of the 14 DAB tasks on a clean Linux runner against tagged releases (requirements, analytical SPS, ngspice Levels 1 and 2 with the convergence check, control baseline, waveform-informed magnetics, device screening and losses, cooling comparison and heat-sink screening). The Gmsh/Elmer FEM, FreeCAD geometry and KiCad ERC/DRC tasks depend on capabilities that have no tagged release yet; in CI they are reported as not executed. Their only evidence is the run recorded on one Windows machine on 2026-10-21 (examples/dab-10kw/results), which has not been reproduced elsewhere.",
+          "Continuous integration executes 13 of the 14 DAB tasks on a clean Linux runner against tagged releases (requirements, analytical SPS, ngspice Levels 1 and 2 with the convergence check, control baseline, waveform-informed magnetics, device screening and losses, cooling comparison and heat-sink screening, Gmsh/Elmer window and heat-sink FEM, FreeCAD transformer and heat-sink geometry). The KiCad ERC/DRC task depends on AIPE-PCB-Agent, which has no tagged release; in CI it is reported as not executed. Its only evidence is the run recorded on one Windows machine on 2026-10-21 (examples/dab-10kw/results). It checks boards generated beforehand and is not driven by this run's design data.",
+          "Elmer FEM in CI is a rolling nightly package that cannot be pinned; its version is recorded with every run and the FEM results are checked within the mesh-convergence spread, not bit for bit.",
           "CFD, manufacturer SPICE models (Level 3), measurement and hardware stages are not part of the task graph.",
           "Specialist results are analytical correlations, manufacturer data or executed numerical models with stated validity ranges; none is a measured value.",
           "A completed workflow run establishes software and simulation gates only; engineering review, experimental measurement and hardware qualification are separate statuses that this engine never asserts.",

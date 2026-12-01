@@ -57,8 +57,8 @@
       "stage": "incubating"
     },
     "aipe.pcb-agent": {
-      "commit": "b0e0710085e3f9d6dc622b52a774f7630633334d",
-      "repository": "https://github.com/FulongLi/AIPE-PCB-Agent",
+      "commit": "2d2f539e2bf4c0e3d98a116f4f208ad29ea43942",
+      "repository": "https://github.com/AIPE-Labs/AIPE-PCB-Agent",
       "stage": "incubating"
     },
     "aipe.presentation": {
@@ -96,8 +96,8 @@
       "stage": "graduated"
     },
     "aipe.workflows": {
-      "commit": "8e1438d65e4d955e61b3411ba49abf63ba25b8db",
-      "release": "v0.2.1",
+      "commit": "436d5dc8c1d6589d8380f4667e389a834fbf6e53",
+      "release": "v0.3.0",
       "repository": "https://github.com/AIPE-Labs/AIPE-Workflows",
       "stage": "graduated"
     }

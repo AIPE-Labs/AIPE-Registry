@@ -11,6 +11,9 @@
   removed from its history and the release re-published.
 - AIPE-Workflows `v0.2.1`, AIPE-CAD-Agent `v0.2.0` and AIPE-Field-Simulation
   `v0.2.0` are graduated.
+- AIPE-Workflows is pinned at `v0.3.0` (was `v0.2.1`).
+- AIPE-PCB-Agent is indexed at its AIPE-Labs address and current `main`; it stays
+  incubating until a release is tagged.
 - Graduation checklist: an original that cannot be redistributed is recorded by
   SHA-256, retrieval date and a durable identifier instead of the file.
 
