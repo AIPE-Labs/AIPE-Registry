@@ -56,7 +56,7 @@ def refresh(sources, checkouts=None, remote=False):
         snapshot = f"snapshots/{source['id']}.yaml"
         snapshots[snapshot] = data
         locked.append({**source, **provenance, "snapshot": snapshot, "sha256": sha256(data)})
-        entries.append({"manifest": manifest, "root": root, "provenance": provenance})
+        entries.append({"manifest": manifest, "root": root, "provenance": {**source, **provenance}})
     # Complete validation happens before any snapshot or lock is touched.
     require_valid(entries)
     for relative, data in snapshots.items():

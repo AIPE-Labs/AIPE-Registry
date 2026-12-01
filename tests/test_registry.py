@@ -278,7 +278,7 @@ def test_graduated_listed_first_and_index_envelope_unchanged(sources, manifest, 
     assert build_registry.main(["--sources", str(sources), "--output-dir", str(out)]) == 0
     assert set(json.loads((out / "aipe.json").read_text())) == {"schema_version", "capabilities"}
     stages = json.loads((out / "graduation.json").read_text())
-    assert stages["capabilities"] == {manifest["id"]: {"stage": "graduated", "release": "v0.1.0", "commit": "a" * 40, "repository": LABS}}
+    assert stages["capabilities"] == {manifest["id"]: {"stage": "graduated", "group": "design-flow", "release": "v0.1.0", "commit": "a" * 40, "repository": LABS}}
     text = (out / "aipe.md").read_text()
     assert "Stage: **graduated**, release `v0.1.0`." in text
     assert text.index("## Graduated capabilities") < text.index(f"(`{manifest['id']}`)") < text.index("## Incubating capabilities")
@@ -319,3 +319,99 @@ def test_checked_in_graduates_meet_the_rule():
     assert graduated, "at least one graduated capability is expected"
     for record in graduated:
         assert record["repository"].startswith(registry.GRADUATED_ORGANISATION) and record["release"] and record["state"] == "pinned"
+
+
+def core_and(manifest, core_release=None, **dependent):
+    """A Core entry (optionally pinned at a release) and one dependent manifest."""
+    core = copy.deepcopy(manifest)
+    core.update(id="aipe.core", name="Core", repository="https://github.com/AIPE-Labs/AIPE-Core", dependencies=[])
+    other = copy.deepcopy(manifest)
+    line = dependent.get("line", "0.1.x")
+    other["compatibility"].update(core=line, engineering_state=line)
+    other["dependencies"] = [{"id": "aipe.core", "version": dependent.get("depends", line), "optional": False}]
+    provenance = {"release": core_release} if core_release else {}
+    return registry.validate([entry(core, provenance=provenance), entry(other)])
+
+
+def codes(diagnostics, severity="error"):
+    return {d["code"] for d in diagnostics if d["severity"] == severity}
+
+
+def test_both_contract_lines_are_valid_manifest_values(manifest):
+    for line in ("0.1.x", "0.2.x"):
+        manifest["compatibility"].update(core=line, engineering_state=line)
+        assert errors([manifest]) == []
+    manifest["compatibility"].update(core="0.3.x")
+    assert any(e["code"] == "schema" for e in errors([manifest]))
+
+
+def test_core_release_decides_which_contract_lines_are_served(manifest):
+    # Core 0.1 serves only 0.1.x; Core 0.2 ships the frozen 0.1.0 schemas and serves both.
+    assert codes(core_and(manifest, "v0.1.0", line="0.1.x")) == set()
+    assert codes(core_and(manifest, "v0.1.0", line="0.2.x")) == {"unserved_contract_line", "dependency_conflict"}
+    assert codes(core_and(manifest, "v0.2.0", line="0.1.x")) == set()
+    assert codes(core_and(manifest, "v0.2.3", line="0.2.x")) == set()
+    # A Core release line the Registry does not know serves nothing: fail closed until the table is extended.
+    assert codes(core_and(manifest, "v0.3.0", line="0.2.x")) == {"unserved_contract_line", "dependency_conflict"}
+    # Without a pinned release the Core manifest's own line is the only one served.
+    assert codes(core_and(manifest, None, line="0.1.x")) == set()
+    assert codes(core_and(manifest, None, line="0.2.x")) == {"unserved_contract_line", "dependency_conflict"}
+
+
+def test_core_dependency_must_match_the_declared_compatibility_line(manifest):
+    assert codes(core_and(manifest, "v0.2.0", line="0.1.x", depends="0.2.x")) == {"dependency_conflict"}
+
+
+def test_different_lines_between_capabilities_warn_but_do_not_block(manifest):
+    old = copy.deepcopy(manifest)
+    new = copy.deepcopy(manifest)
+    new.update(id="aipe.other", repository="https://github.com/FulongLi/AIPE-Other")
+    new["compatibility"].update(core="0.2.x", engineering_state="0.2.x")
+    old["dependencies"] = [{"id": "aipe.other", "version": "0.1.x", "optional": False}]
+    diagnostics = registry.validate([entry(old), entry(new)])
+    assert codes(diagnostics) == set()
+    assert "contract_line_mismatch" in codes(diagnostics, "warning")
+
+
+def test_checked_in_core_serves_every_line_in_use():
+    entries = registry.discover()
+    core = next(e for e in entries if e["manifest"]["id"] == registry.CORE_ID)
+    served = registry.core_lines(core)
+    assert served, "the pinned Core release must be in CORE_SERVES"
+    assert {e["manifest"]["compatibility"]["core"] for e in entries if e is not core} <= set(served)
+
+
+def test_group_is_set_in_the_source_list_and_never_changes_the_stage(sources, manifest, tmp_path):
+    assert registry.group_of(registry.discover(sources)[0]["provenance"]) == "design-flow"
+    document = registry.read_yaml(sources)
+    document["repositories"][0].update(group="periphery")
+    sources.write_text(yaml.safe_dump(document), encoding="utf-8")
+    with pytest.raises(registry.RegistryError, match="drift"):
+        registry.discover(sources)  # the lock must be refreshed, as for stage and release
+    document["repositories"][0].update(group="marketing")
+    sources.write_text(yaml.safe_dump(document), encoding="utf-8")
+    with pytest.raises(registry.RegistryError, match="group must be"):
+        registry.source_records(sources)
+    assert any(e["code"] == "schema" for e in errors([{**manifest, "group": "periphery"}]))
+    payload = registry.document([entry(manifest)])
+    text = registry.markdown(payload, {manifest["id"]: {"group": "periphery", "commit": "a" * 40}})
+    assert "### Periphery" in text and "### Design flow" not in text
+    assert "Stage: **incubating**, no tagged release pinned. Group: periphery." in text
+    stages = registry.graduation([entry(manifest, provenance={"group": "periphery"})])["capabilities"][manifest["id"]]
+    assert stages["stage"] == "incubating" and stages["group"] == "periphery"
+
+
+def test_checked_in_groups():
+    groups = {r["id"]: r.get("group", "design-flow") for r in registry.source_records()}
+    assert {i for i, g in groups.items() if g == "periphery"} == {
+        "aipe.academy", "aipe.doc", "aipe.ieee-paper-agent", "aipe.open-source-catalogue", "aipe.presentation", "aipe.sketch"}
+
+
+def test_release_notes_pick_the_newest_released_section():
+    import release_notes
+    version, notes = release_notes.newest("# Changelog\n\n## Unreleased\n\n- pending\n\n## 1.2.3 — 2026-01-01\n\n- a\n- b\n\n## 1.2.2\n\n- old\n")
+    assert version == "1.2.3" and notes == "- a\n- b\n"
+    assert release_notes.newest("# Changelog\n\n## Unreleased\n\n- pending\n") == (None, None)
+    checked_in, _ = release_notes.newest((ROOT / "CHANGELOG.md").read_text(encoding="utf-8"))
+    schema_id = json.loads((ROOT / "schema/capability-manifest.schema.json").read_text())["$id"]
+    assert f"/AIPE-Registry/v{checked_in}/" in schema_id, "the schema $id names the release that ships it"

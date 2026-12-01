@@ -1,7 +1,21 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 — 2026-12-01
 
+- Manifest schema: `compatibility.core`, `compatibility.engineering_state` and the
+  dependency `version` accept `0.2.x` as well as `0.1.x`. Every manifest that was
+  valid before is still valid. The schema `$id` moves to the `v0.2.0` address.
+- Dependency check rewritten. It used to compare a dependency's `version` with the
+  target manifest's `schema_version`, which is the version of the manifest format
+  and was always `0.1.0`, so the check could never fail. It now checks contract
+  lines against what the indexed AIPE-Core release serves; see
+  `docs/manifest-authoring.md`.
+- AIPE-Core is pinned at `v0.2.0` (was `v0.1.0`).
+- Capabilities outside the converter design flow are marked `group: periphery` in
+  the source list and listed separately in `generated/aipe.md`; `graduation.json`
+  gains a `group` field per capability. No stage changes.
+- Release workflow: after CI succeeds on `main`, a version that has a changelog
+  section and no tag yet is tagged and published as a GitHub Release.
 - AIPE-Core `v0.1.0` and AIPE-Registry `v0.1.0` are graduated.
 - AIPE-Simulation-Skills `v0.2.1` is graduated (MIT, now at AIPE-Labs; its ngspice
   dual-active-bridge simulation is executed in CI).

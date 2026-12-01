@@ -101,6 +101,27 @@ def confined(root, relative):
 
 GRADUATED_ORGANISATION = "https://github.com/AIPE-Labs/"
 STAGES = ("graduated", "incubating")
+# A capability is part of the converter design flow unless the source list says it is periphery
+# (teaching, publishing, presentation, catalogues). The group never changes the stage.
+GROUPS = ("design-flow", "periphery")
+CORE_ID = "aipe.core"
+# Contract lines (`0.1.x`, `0.2.x`) name a generation of the Core contracts. Which lines a Core release serves is a
+# fact about that release, recorded here: Core 0.2 ships the 0.1.0 schemas frozen and validates 0.1.0 documents
+# unchanged, so it serves both. A Core release line missing from this table serves nothing, which makes every
+# dependency on Core an error until the table is extended on purpose.
+CORE_SERVES = {"0.1": ("0.1.x",), "0.2": ("0.1.x", "0.2.x")}
+
+
+def group_of(provenance):
+    return (provenance or {}).get("group", GROUPS[0])
+
+
+def core_lines(entry):
+    """Contract lines served by the Core entry: from its pinned release, else from its own manifest."""
+    release = (entry.get("provenance") or {}).get("release")
+    if release:
+        return CORE_SERVES.get(".".join(release.removeprefix("v").split(".")[:2]), ())
+    return (entry["manifest"]["compatibility"]["core"],)
 RELEASE_TAG = r"v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?"
 
 
@@ -113,6 +134,8 @@ def check_graduation(record):
     ident, stage, release = record["id"], record.get("stage", "incubating"), record.get("release")
     if stage not in STAGES:
         raise RegistryError(f"{ident}: stage must be graduated or incubating")
+    if record.get("group", GROUPS[0]) not in GROUPS:
+        raise RegistryError(f"{ident}: group must be one of {', '.join(GROUPS)}")
     if release is not None:
         if not re.fullmatch(RELEASE_TAG, release):
             raise RegistryError(f"{ident}: release must be a version tag such as v0.1.0")
@@ -139,7 +162,7 @@ def source_records(path=ROOT / "sources/repositories.yaml"):
     ids, repos = set(), set()
     for record in records:
         required = {"id", "repository", "ref", "state", "path"}
-        if not isinstance(record, dict) or not required <= set(record) <= required | {"stage", "release"} or not all(isinstance(v, str) for v in record.values()):
+        if not isinstance(record, dict) or not required <= set(record) <= required | {"stage", "release", "group"} or not all(isinstance(v, str) for v in record.values()):
             raise RegistryError(f"invalid source record: {record}")
         if not re.fullmatch(r"[a-z][a-z0-9-]*(\.[a-z][a-z0-9-]*)+", record["id"]):
             raise RegistryError(f"invalid source ID: {record['id']}")
@@ -180,7 +203,7 @@ def discover(sources=ROOT / "sources/repositories.yaml", checkouts=None):
             raise RegistryError("invalid snapshot lock")
         required_lock_fields = {'id', 'repository', 'ref', 'state', 'path', 'commit', 'committed_at', 'manifest_dirty', 'origin', 'snapshot', 'sha256'}
         for item in lock['sources']:
-            if not isinstance(item, dict) or not required_lock_fields <= set(item) <= required_lock_fields | {'stage', 'release'}:
+            if not isinstance(item, dict) or not required_lock_fields <= set(item) <= required_lock_fields | {'stage', 'release', 'group'}:
                 raise RegistryError('invalid snapshot provenance fields')
             if not isinstance(item['commit'], str) or not re.fullmatch(r'[a-f0-9]{40}', item['commit']):
                 raise RegistryError('snapshot provenance requires an immutable commit')
@@ -200,7 +223,7 @@ def discover(sources=ROOT / "sources/repositories.yaml", checkouts=None):
         else:
             root = None
             provenance = locked[source["id"]]
-            for field in ("repository", "ref", "path", "state", "stage", "release"):
+            for field in ("repository", "ref", "path", "state", "stage", "release", "group"):
                 if provenance.get(field) != source.get(field):
                     raise RegistryError(f"source/lock {field} drift: {source['id']}; refresh snapshots")
             path = confined(Path(sources).parent, provenance["snapshot"])
@@ -239,6 +262,8 @@ def validate(entries, today=None, stale_days=365, check_links=False):
         if not errors:
             valid.append(entry)
     ids, repos, capabilities, graph = {}, {}, {}, {}
+    core = next((e for e in valid if e["manifest"]["id"] == CORE_ID), None)
+    served = core_lines(core) if core else None
     today = today or dt.date.today()
     urls = {}
     for entry in valid:
@@ -300,12 +325,23 @@ def validate(entries, today=None, stale_days=365, check_links=False):
         if manifest["license"] == "NOASSERTION":
             report("warning", "unresolved_license", ident, "rights remain unconfirmed; no open-source licence inferred")
     for ident, manifest in sorted(ids.items()):
+        line = manifest["compatibility"]["core"]
+        if served is not None and ident != CORE_ID and line not in served:
+            report("error", "unserved_contract_line", ident, f"compatibility.core {line} is not served by the indexed {CORE_ID} ({', '.join(served) or 'none'})")
         for dependency in manifest["dependencies"]:
             target = ids.get(dependency["id"])
             if target is None:
                 report("error", "unknown_dependency", ident, dependency["id"])
-            elif not target["schema_version"].startswith(dependency["version"].removesuffix("x")):
-                report("error", "dependency_conflict", ident, f"incompatible dependency: {dependency['id']}")
+            elif dependency["id"] == CORE_ID:
+                # A dependency on Core names the contract line the dependent is written against.
+                if dependency["version"] not in served:
+                    report("error", "dependency_conflict", ident, f"incompatible dependency: {CORE_ID} {dependency['version']} is not served ({', '.join(served) or 'none'})")
+                elif dependency["version"] != line:
+                    report("error", "dependency_conflict", ident, f"incompatible dependency: depends on {CORE_ID} {dependency['version']} but declares compatibility.core {line}")
+            elif dependency["version"] != target["compatibility"]["core"]:
+                # Two capabilities written against different Core lines can still be indexed together while
+                # repositories move one by one; whether they interoperate is for their own tests to show.
+                report("warning", "contract_line_mismatch", ident, f"{dependency['id']} is consumed as {dependency['version']} but declares compatibility.core {target['compatibility']['core']}")
     # Detect required-dependency cycles once per cycle component.
     visited, active, cycles = set(), [], set()
 
@@ -356,7 +392,7 @@ def graduation(entries):
     result = {}
     for entry in entries:
         manifest, provenance = entry["manifest"], entry.get("provenance") or {}
-        item = {"stage": stage_of(provenance), "repository": manifest["repository"]}
+        item = {"stage": stage_of(provenance), "group": group_of(provenance), "repository": manifest["repository"]}
         for field in ("commit", "release"):
             if provenance.get(field):
                 item[field] = provenance[field]
@@ -376,26 +412,38 @@ def markdown(payload, provenance=None):
     def release(m):
         return provenance.get(m["id"], {}).get("release")
 
-    groups = {stage: [m for m in payload["capabilities"] if stage_of(provenance.get(m["id"])) == stage] for stage in STAGES}
+    def members(stage, group):
+        return [m for m in payload["capabilities"] if stage_of(provenance.get(m["id"])) == stage and group_of(provenance.get(m["id"])) == group]
+
+    groups = {stage: [m for group in GROUPS for m in members(stage, group)] for stage in STAGES}
     lines = ["# AIPE — AI for Power Engineering", "", "Generated from validated capability manifests. Open-source first, commercial compatible.", "",
              "Capabilities are **graduated** or **incubating**. The Registry assigns the stage; a repository cannot",
              f"declare itself graduated. Graduated means: reviewed, living under {GRADUATED_ORGANISATION} and pinned",
              "here at a tagged release. Incubating capabilities are work in progress and may change or move.",
+             "",
+             "Capabilities are also listed in two groups. The **design flow** is what a converter design passes",
+             "through: contracts, data, design, simulation, CAD, PCB and the workflow that connects them.",
+             "**Periphery** is everything around it: teaching, publishing, presentation and catalogues. The group",
+             "says nothing about quality or stage.",
              "The same information is machine-readable in `graduation.json`."]
     titles = {"graduated": "Graduated capabilities", "incubating": "Incubating capabilities"}
+    subtitles = {"design-flow": "Design flow", "periphery": "Periphery"}
     for stage in STAGES:
-        lines += ["", f"## {titles[stage]}", ""]
+        lines += ["", f"## {titles[stage]}"]
         if not groups[stage]:
-            lines.append("None.")
+            lines += ["", "None."]
             continue
-        lines += ["| Capability | Type | Maturity | Integration | Release | Canonical repository |", "| --- | --- | --- | --- | --- | --- |"]
-        for m in groups[stage]:
-            tag = f"`{release(m)}`" if release(m) else "untagged"
-            lines.append(f"| {escape(m['name'])} (`{m['id']}`) | {m['type']} | {m['maturity']} | {m['compatibility']['integration']} | {tag} | [Repository]({m['repository']}) |")
+        for group in GROUPS:
+            if not members(stage, group):
+                continue
+            lines += ["", f"### {subtitles[group]}", "", "| Capability | Type | Maturity | Integration | Release | Canonical repository |", "| --- | --- | --- | --- | --- | --- |"]
+            for m in members(stage, group):
+                tag = f"`{release(m)}`" if release(m) else "untagged"
+                lines.append(f"| {escape(m['name'])} (`{m['id']}`) | {m['type']} | {m['maturity']} | {m['compatibility']['integration']} | {tag} | [Repository]({m['repository']}) |")
     for m in groups["graduated"] + groups["incubating"]:
         source = provenance.get(m['id'])
         stage = stage_of(source)
-        label = f"Stage: **{stage}**" + (f", release `{release(m)}`." if release(m) else ", no tagged release pinned.")
+        label = f"Stage: **{stage}**" + (f", release `{release(m)}`." if release(m) else ", no tagged release pinned.") + f" Group: {subtitles[group_of(source)].lower()}."
         lines += ["", f"## {escape(m['name'])}", "", escape(m["description"]), "", label, "", f"Capabilities: {', '.join(m['capabilities'])}.", "", f"Licence: `{escape(m['license'])}`. Validation: `{m['validation']['status']}`.", ""]
         for tool in sorted(m["tools"], key=lambda t: t["id"]):
             lines.append(f"- [{escape(tool['name'])}]({tool['url']}): {tool['licence_class']}; {'optional' if tool['optional'] else 'required'}; interfaces: {', '.join(tool['interfaces']) or 'none declared'}.")
