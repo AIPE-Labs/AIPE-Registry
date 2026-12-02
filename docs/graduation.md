@@ -63,13 +63,21 @@ so work begun before the move is stranded on the old address.
       (DOI, document number with revision, or an archived URL), so that the
       exact file can be recognised again even though it is not stored.
 
+## Groups
+
+A source record may also carry `group: periphery`. It marks a capability that is
+not part of the converter design flow (teaching, publishing, presentation,
+catalogues); a record without `group` belongs to the design flow. The group only
+arranges the generated index and is copied to `graduation.json`. It never changes
+the stage, and like the stage it cannot be declared in a manifest.
+
 ## Where the stage is published
 
 - `generated/aipe.md` lists graduated capabilities first, labels the rest as
   incubating, and states the stage and release in each capability section.
 - `generated/graduation.json` is the machine-readable form:
-  `{"schema_version", "rule", "capabilities": {<id>: {"stage", "repository",
-  "commit", "release"?}}}`.
+  `{"schema_version", "rule", "capabilities": {<id>: {"stage", "group",
+  "repository", "commit", "release"?}}}`.
 - `generated/aipe.json` is unchanged: exactly `schema_version` and
   `capabilities`, each a complete manifest. Existing consumers that check this
   envelope keep working; read `graduation.json` alongside it for the stage.

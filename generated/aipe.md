@@ -5,14 +5,21 @@ Generated from validated capability manifests. Open-source first, commercial com
 Capabilities are **graduated** or **incubating**. The Registry assigns the stage; a repository cannot
 declare itself graduated. Graduated means: reviewed, living under https://github.com/AIPE-Labs/ and pinned
 here at a tagged release. Incubating capabilities are work in progress and may change or move.
+
+Capabilities are also listed in two groups. The **design flow** is what a converter design passes
+through: contracts, data, design, simulation, CAD, PCB and the workflow that connects them.
+**Periphery** is everything around it: teaching, publishing, presentation and catalogues. The group
+says nothing about quality or stage.
 The same information is machine-readable in `graduation.json`.
 
 ## Graduated capabilities
 
+### Design flow
+
 | Capability | Type | Maturity | Integration | Release | Canonical repository |
 | --- | --- | --- | --- | --- | --- |
 | AIPE CAD Agent (`aipe.cad-agent`) | tool | prototype | none | `v0.2.0` | [Repository](https://github.com/AIPE-Labs/AIPE-CAD-Agent) |
-| AIPE Core (`aipe.core`) | standard | prototype | native | `v0.1.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Core) |
+| AIPE Core (`aipe.core`) | standard | prototype | native | `v0.2.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Core) |
 | AIPE Electrical Design (`aipe.electrical-design`) | tool | prototype | mapped | `v0.2.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Electrical-Design) |
 | AIPE Field Simulation (`aipe.field-simulation`) | tool | prototype | mapped | `v0.2.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Field-Simulation) |
 | AIPE Magnetics Database (`aipe.magnetics-database`) | tool | prototype | native | `v0.3.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Magnetics-Database) |
@@ -25,13 +32,20 @@ The same information is machine-readable in `graduation.json`.
 
 ## Incubating capabilities
 
+### Design flow
+
+| Capability | Type | Maturity | Integration | Release | Canonical repository |
+| --- | --- | --- | --- | --- | --- |
+| AIPE PCB Agent (`aipe.pcb-agent`) | agent | prototype | mapped | untagged | [Repository](https://github.com/AIPE-Labs/AIPE-PCB-Agent) |
+
+### Periphery
+
 | Capability | Type | Maturity | Integration | Release | Canonical repository |
 | --- | --- | --- | --- | --- | --- |
 | AIPE Academy (`aipe.academy`) | education | prototype | mapped | untagged | [Repository](https://github.com/FulongLi/AIPE-Academy) |
 | AIPE Doc (`aipe.doc`) | presentation | prototype | none | untagged | [Repository](https://github.com/FulongLi/AIPE-Doc) |
 | AIPE IEEE Paper Agent (`aipe.ieee-paper-agent`) | agent | usable | mapped | untagged | [Repository](https://github.com/FulongLi/AIPE-IEEE-Paper-Agent) |
 | Open Engineering Tool Catalogue (`aipe.open-source-catalogue`) | catalogue | usable | none | untagged | [Repository](https://github.com/FulongLi/awesome-open-source-power-electronics) |
-| AIPE PCB Agent (`aipe.pcb-agent`) | agent | prototype | mapped | untagged | [Repository](https://github.com/AIPE-Labs/AIPE-PCB-Agent) |
 | AIPE Labs Presentation (`aipe.presentation`) | presentation | prototype | none | untagged | [Repository](https://github.com/FulongLi/Spirit-Connect-AIPE-Labs) |
 | AIPE Sketcher (`aipe.sketch`) | tool | usable | mapped | untagged | [Repository](https://github.com/FulongLi/AIPE-Sketcher) |
 
@@ -39,7 +53,7 @@ The same information is machine-readable in `graduation.json`.
 
 Parametric FreeCAD geometry for power-converter transformers, plate-fin heat sinks, liquid cold plates and full converter assemblies, with STEP/FCStd export, mesh metadata and interference/clearance checks driven by JSON parameters in SI units.
 
-Stage: **graduated**, release `v0.2.0`.
+Stage: **graduated**, release `v0.2.0`. Group: design flow.
 
 Capabilities: parametric-transformer-cad, heat-sink-cad, cold-plate-cad, converter-assembly-cad, cad-interference-clearance-check.
 
@@ -65,27 +79,31 @@ Licence: `MIT`. Validation: `tested`.
 
 ## AIPE Core
 
-Versioned SI Engineering State schemas, evidence conventions and semantic interoperability contracts.
+Versioned SI Engineering State and Component Stress schemas, evidence conventions, validation package and semantic interoperability contracts.
 
-Stage: **graduated**, release `v0.1.0`.
+Stage: **graduated**, release `v0.2.0`. Group: design flow.
 
-Capabilities: engineering-state-schema, engineering-evidence-contracts, offline-state-validation.
+Capabilities: engineering-state-schema, component-stress-schema, engineering-evidence-contracts, offline-state-validation.
 
 Licence: `MIT`. Validation: `tested`.
 
 - [Python](https://www.python.org/): open_source; required; interfaces: cli, python.
 - Limitation: Schema and semantic checks do not prove engineering correctness or authenticate artifacts.
-- Limitation: The checker resolves schemas from the local schemas/ directory and never downloads them.
-- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Core/blob/a8481c60ddfdced685067227fb16ca534be3eb5b/README.md)
-- [Documentation: docs/metadata.md](https://github.com/AIPE-Labs/AIPE-Core/blob/a8481c60ddfdced685067227fb16ca534be3eb5b/docs/metadata.md)
-- [Documentation: docs/architecture-v0.1.md](https://github.com/AIPE-Labs/AIPE-Core/blob/a8481c60ddfdced685067227fb16ca534be3eb5b/docs/architecture-v0.1.md)
-- [Documentation: contracts/README.md](https://github.com/AIPE-Labs/AIPE-Core/blob/a8481c60ddfdced685067227fb16ca534be3eb5b/contracts/README.md)
+- Limitation: The checker resolves schemas from the files shipped with the package and never downloads them.
+- Limitation: The Component Stress examples are ideal-switch analytical fixtures, not designs.
+- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Core/blob/4aaf4d27aaab49ee23d286da5517ee5d5cc308cc/README.md)
+- [Documentation: docs/component-stress.md](https://github.com/AIPE-Labs/AIPE-Core/blob/4aaf4d27aaab49ee23d286da5517ee5d5cc308cc/docs/component-stress.md)
+- [Documentation: docs/adoption-guide.md](https://github.com/AIPE-Labs/AIPE-Core/blob/4aaf4d27aaab49ee23d286da5517ee5d5cc308cc/docs/adoption-guide.md)
+- [Documentation: docs/migration-0.2.md](https://github.com/AIPE-Labs/AIPE-Core/blob/4aaf4d27aaab49ee23d286da5517ee5d5cc308cc/docs/migration-0.2.md)
+- [Documentation: docs/metadata.md](https://github.com/AIPE-Labs/AIPE-Core/blob/4aaf4d27aaab49ee23d286da5517ee5d5cc308cc/docs/metadata.md)
+- [Documentation: docs/validation.md](https://github.com/AIPE-Labs/AIPE-Core/blob/4aaf4d27aaab49ee23d286da5517ee5d5cc308cc/docs/validation.md)
+- [Documentation: contracts/README.md](https://github.com/AIPE-Labs/AIPE-Core/blob/4aaf4d27aaab49ee23d286da5517ee5d5cc308cc/contracts/README.md)
 
 ## AIPE Electrical Design
 
 Analytical electrical design models with explicit SI units and sign conventions - lossless single-phase-shift dual-active-bridge analysis, CCM DC-DC sizing and first-order buck losses - packaged as aipe_electrical. Formerly the AIPE Design Agent (id aipe.design-agent); the legacy PEA application was retired in v0.2.0 (last revision: commit e19baaf).
 
-Stage: **graduated**, release `v0.2.0`.
+Stage: **graduated**, release `v0.2.0`. Group: design flow.
 
 Capabilities: dab-sps-analysis, dab-sps-design-sweep, dcdc-ccm-sizing, buck-loss-first-order.
 
@@ -108,7 +126,7 @@ Licence: `MIT`. Validation: `tested`.
 
 Reproducible open-source field-simulation workflows (Gmsh meshing, ElmerGrid conversion, ElmerSolver FEM) for power-electronics thermal conduction, 2-D magnetostatics and 2-D eddy currents, with analytically verified benchmarks, mesh-convergence studies, parametric transformer-window and heat-sink models with analytical-limit checks, and AIPE evidence records (SI units, tool versions, SHA-256 artifacts).
 
-Stage: **graduated**, release `v0.2.0`.
+Stage: **graduated**, release `v0.2.0`. Group: design flow.
 
 Capabilities: fem-thermal-conduction, fem-magnetostatics-2d, fem-eddy-current-2d, analytic-benchmark-verification, simulation-case-provenance.
 
@@ -139,7 +157,7 @@ Licence: `MIT`. Validation: `tested`.
 
 Standardised, provenance-tracked magnetic data: material properties, core geometries and parts, measured core-loss tables, complex permeability / permittivity and B-H curves from Princeton MagNet, Paderborn LEA, OpenMagnetics MAS, HEFMAG and further sources in Magnetic Data Schema v0.2, with deduplication, licences, query API, CLI and a read-only MCP server.
 
-Stage: **graduated**, release `v0.3.0`.
+Stage: **graduated**, release `v0.3.0`. Group: design flow.
 
 Capabilities: magnetics-record-schema, magnetics-data-import, magnetics-data-validation, magnetics-data-migration, magnetics-waveform-storage, magnetics-source-adapters, magnetics-material-lookup, magnetics-measurement-query, magnetics-data-provenance, magnetics-mcp-server, magnetics-agent-plugin.
 
@@ -167,7 +185,7 @@ Licence: `MIT`. Validation: `tested`.
 
 Evidence-first magnetic component design: consumes AIPE-Magnetics-Database (data standard v0.2), loss and hysteresis models with per-capability verification evidence, inductor/transformer design calculations, local MCP server and standalone Codex / Claude Code plugins.
 
-Stage: **graduated**, release `v0.3.0`.
+Stage: **graduated**, release `v0.3.0`. Group: design flow.
 
 Capabilities: magnetics-material-lookup, magnetics-material-comparison, magnetics-core-loss-estimation, magnetics-hysteresis-evaluation, magnetics-inductor-design, magnetics-transformer-design, magnetics-waveform-informed-transformer-design, magnetics-measurement-requests, magnetics-design-validation, magnetics-engineering-report, magnetics-verification-suite, magnetics-mcp-server, magnetics-agent-plugin, magnetics-core-state-export.
 
@@ -203,7 +221,7 @@ Licence: `MIT`. Validation: `tested`.
 
 Discover and validate canonical AIPE capabilities and publish reproducible machine-readable and Markdown indexes.
 
-Stage: **graduated**, release `v0.1.0`.
+Stage: **graduated**, release `v0.1.0`. Group: design flow.
 
 Capabilities: capability-discovery, capability-manifest-validation, deterministic-registry-publication.
 
@@ -220,7 +238,7 @@ Licence: `MIT`. Validation: `tested`.
 
 Canonical V3 power semiconductor records with SI curves, source rights, evidence lineage, a conservative Core candidate adapter, DAB switch loss evaluation on actual waveform stress, evidence-tiered device screening, datasheet candidate import and prioritised measurement requests.
 
-Stage: **graduated**, release `v3.2.0`.
+Stage: **graduated**, release `v3.2.0`. Group: design flow.
 
 Capabilities: semiconductor-data, semiconductor-query, semiconductor-core-candidate-export, semiconductor-loss-evaluation, semiconductor-dab-screening, semiconductor-measurement-requests, candidate-device-import, semiconductor-mcp-server, semiconductor-agent-plugin, semiconductor-data-contribution.
 
@@ -251,7 +269,7 @@ Licence: `MIT`. Validation: `tested`.
 
 Engineering-purpose simulation, control, CAD, PCB and field-analysis skills with an open-source default and preserved optional proprietary workflows, plus the executable aipe_simulation package: ngspice qualification and batch runner, dual-active-bridge switching-circuit generator (ideal and behavioural levels) and a solver-independent waveform analysis engine (HDF5 datasets, steady-state detection, per-switch metrics).
 
-Stage: **graduated**, release `v0.2.1`.
+Stage: **graduated**, release `v0.2.1`. Group: design flow.
 
 Capabilities: averaged-control-analysis, switching-circuit-simulation, mechanical-packaging, pcb-power-stage-review, field-analysis-problem-setup, digital-control-debugging, dab-switching-circuit-generation, waveform-analysis-engine, solver-tool-qualification.
 
@@ -292,7 +310,7 @@ Licence: `MIT`. Validation: `tested`.
 
 Analytical thermal design evaluation for power semiconductors and their cooling (SI units): plate-fin heat-sink correlation model (natural and forced convection, pressure drop and fan operating point, fin efficiency, spreading resistance, heat-load solve, seeded Pareto optimiser), steady-state shared-sink thermal networks with Foster/Cauer transient impedances, loss(Tj) &lt;-> Tj electrothermal iteration, natural / forced-air / liquid cold-plate comparison with explicit review items, Stage A heat-sink geometry screening with junction-limit checks, and the AIPE 10 kW DAB case. No CFD, FEM or measured values.
 
-Stage: **graduated**, release `v0.2.0`.
+Stage: **graduated**, release `v0.2.0`. Group: design flow.
 
 Capabilities: thermal-network-steady-state, thermal-network-transient-foster-cauer, electrothermal-iteration, cooling-concept-comparison, heatsink-correlation-model, heatsink-pareto-optimisation, heatsink-stage-a-screening, thermal-design-constraints.
 
@@ -313,7 +331,7 @@ Licence: `MIT`. Validation: `tested`.
 
 System-level engineering workflow engine executing typed, checkpointed task graphs over AIPE specialist capabilities (electrical, thermal and magnetics design, simulation skills, semiconductor and magnetics databases, field simulation, CAD and PCB agents), with local tool qualification, Engineering State provenance, cross-module feedback iterations, verification gates and report assembly; first benchmark is the simulation-driven 10 kW dual-active-bridge converter.
 
-Stage: **graduated**, release `v0.3.0`.
+Stage: **graduated**, release `v0.3.0`. Group: design flow.
 
 Capabilities: engineering-workflow-execution, workflow-task-graph, capability-discovery-client, environment-tool-qualification, engineering-state-provenance, verification-gate-ledger, engineering-report-assembly, workflow-run-comparison.
 
@@ -340,84 +358,11 @@ Licence: `MIT`. Validation: `tested`.
 - [Documentation: src/aipe_workflows/definitions/converter_dab/README.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/436d5dc8c1d6589d8380f4667e389a834fbf6e53/src/aipe_workflows/definitions/converter_dab/README.md)
 - [Documentation: examples/dab-10kw/README.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/436d5dc8c1d6589d8380f4667e389a834fbf6e53/examples/dab-10kw/README.md)
 
-## AIPE Academy
-
-Original, AI-native Power and Energy Engineering curriculum in four domains (Foundations, Power Electronics, Power Systems, Renewable Energy) with reproducible Python labs, a verified MIT OpenCourseWare academic baseline, and a shared Codex skill / Claude Code plugin.
-
-Stage: **incubating**, no tagged release pinned.
-
-Capabilities: guided-engineering-education, open-source-converter-labs, reproducible-engineering-labs, academic-reference-baseline, codex-skill, claude-code-plugin.
-
-Licence: `CC-BY-4.0`. Validation: `tested`.
-
-- [Matplotlib](https://matplotlib.org/): open_source; optional; interfaces: python.
-- [Python](https://www.python.org/): open_source; required; interfaces: cli, python.
-- Limitation: Most modules remain outlines or planned; one complete reference lesson exists per domain.
-- Limitation: Labs are ideal analytical or numerical teaching models, not hardware validation.
-- Limitation: The MIT OpenCourseWare baseline is a scope reference; AIPE Academy is not affiliated with or endorsed by MIT.
-- [Documentation: README.md](https://github.com/FulongLi/AIPE-Academy/blob/d98428c21ff6a77e4b8d16d9690a077efaa639c3/README.md)
-- [Documentation: docs/architecture.md](https://github.com/FulongLi/AIPE-Academy/blob/d98428c21ff6a77e4b8d16d9690a077efaa639c3/docs/architecture.md)
-- [Documentation: docs/curriculum-guide.md](https://github.com/FulongLi/AIPE-Academy/blob/d98428c21ff6a77e4b8d16d9690a077efaa639c3/docs/curriculum-guide.md)
-- [Documentation: docs/plugin-installation.md](https://github.com/FulongLi/AIPE-Academy/blob/d98428c21ff6a77e4b8d16d9690a077efaa639c3/docs/plugin-installation.md)
-- [Documentation: docs/website-integration.md](https://github.com/FulongLi/AIPE-Academy/blob/d98428c21ff6a77e4b8d16d9690a077efaa639c3/docs/website-integration.md)
-- [Documentation: docs/ecosystem-v0.1.md](https://github.com/FulongLi/AIPE-Academy/blob/d98428c21ff6a77e4b8d16d9690a077efaa639c3/docs/ecosystem-v0.1.md)
-
-## AIPE Doc
-
-AIPE-branded HTML document and slide templates (A4 and 16:9 print layouts) with shared stylesheets, a link/asset validator and a preview server; the engineering review package of AIPE-Workflows is rendered in the document layout.
-
-Stage: **incubating**, no tagged release pinned.
-
-Capabilities: engineering-document-templates, html-report-presentation.
-
-Licence: `NOASSERTION`. Validation: `schema_validated`.
-
-- [Node.js](https://nodejs.org/): open_source; optional; interfaces: cli.
-- Limitation: check.mjs validates local links, ids and language pairs of the shipped templates; it does not validate engineering content.
-- Limitation: PDF export relies on the browser print engine; no automated PDF generation is included.
-- Limitation: Repository content has no declared licence (NOASSERTION); brand assets are AIPE Labs material.
-- [Documentation: README.md](https://github.com/FulongLi/AIPE-Doc/blob/9d2863378d176e5228efed4a1eb88eb8859c0e26/README.md)
-- [Documentation: docs/guide.html](https://github.com/FulongLi/AIPE-Doc/blob/9d2863378d176e5228efed4a1eb88eb8859c0e26/docs/guide.html)
-- [Documentation: templates/report-engineering.html](https://github.com/FulongLi/AIPE-Doc/blob/9d2863378d176e5228efed4a1eb88eb8859c0e26/templates/report-engineering.html)
-
-## AIPE IEEE Paper Agent
-
-Evidence-linked research planning and IEEE venue-specific manuscript production.
-
-Stage: **incubating**, no tagged release pinned.
-
-Capabilities: research-evidence-planning, ieee-manuscript-production.
-
-Licence: `NOASSERTION`. Validation: `tested`.
-
-- [Python](https://www.python.org/): open_source; required; interfaces: cli, python.
-- Limitation: Semantic Core mapping only; no automatic state converter.
-- Limitation: Static checks do not verify citation truth or compile a PDF.
-- Limitation: Repository-wide licence is unresolved; third-party assets retain rights.
-- [Documentation: README.md](https://github.com/FulongLi/AIPE-IEEE-Paper-Agent/blob/5192c621f4d1d53a40734aca62c0d180afc99194/README.md)
-- [Documentation: docs/aipe-integration.md](https://github.com/FulongLi/AIPE-IEEE-Paper-Agent/blob/5192c621f4d1d53a40734aca62c0d180afc99194/docs/aipe-integration.md)
-
-## Open Engineering Tool Catalogue
-
-Community-curated external engineering tools with dated maintenance, licence and automation evidence.
-
-Stage: **incubating**, no tagged release pinned.
-
-Capabilities: external-tool-discovery, external-tool-maintenance-audit.
-
-Licence: `NOASSERTION`. Validation: `tested`.
-
-- [Python](https://www.python.org/): open_source; required; interfaces: cli.
-- Limitation: No external solver or MCP execution validated. Catalogue inclusion does not imply AIPE support.
-- [Documentation: README.md](https://github.com/FulongLi/awesome-open-source-power-electronics/blob/2ff81b28669d8c9a27a150eb2b2fd85bb70a76a5/README.md)
-- [Documentation: CONTRIBUTING.md](https://github.com/FulongLi/awesome-open-source-power-electronics/blob/2ff81b28669d8c9a27a150eb2b2fd85bb70a76a5/CONTRIBUTING.md)
-- [Documentation: generated/audit.md](https://github.com/FulongLi/awesome-open-source-power-electronics/blob/2ff81b28669d8c9a27a150eb2b2fd85bb70a76a5/generated/audit.md)
-
 ## AIPE PCB Agent
 
 Reproducible KiCad 10 automation for power-electronics PCBs - deterministic hierarchical schematic and footprint-library generation from a shared part model, native board construction with courtyard- and insulation-aware placement, a reusable grid router, native kicad-cli ERC/DRC and export wrappers with hashed manifests, geometric layout checkers, a reference-derived engineering knowledge base, and requirement-file-driven generators (SiC buck V1-V3 and the 10 kW DAB three-board set).
 
-Stage: **incubating**, no tagged release pinned.
+Stage: **incubating**, no tagged release pinned. Group: design flow.
 
 Capabilities: kicad-schematic-generation, kicad-footprint-library-preparation, kicad-board-placement, grid-routing, native-erc-drc-verification, manufacturing-export-manifests, pcb-layout-metrics, insulation-coordination-rules, power-electronics-knowledge-retrieval, requirement-driven-pcb-generation.
 
@@ -440,11 +385,84 @@ Licence: `MIT`. Validation: `tested`.
 - [Documentation: docs/dab-10kw/review-report.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/2d2f539e2bf4c0e3d98a116f4f208ad29ea43942/docs/dab-10kw/review-report.md)
 - [Documentation: examples/dab-10kw/README.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/2d2f539e2bf4c0e3d98a116f4f208ad29ea43942/examples/dab-10kw/README.md)
 
+## AIPE Academy
+
+Original, AI-native Power and Energy Engineering curriculum in four domains (Foundations, Power Electronics, Power Systems, Renewable Energy) with reproducible Python labs, a verified MIT OpenCourseWare academic baseline, and a shared Codex skill / Claude Code plugin.
+
+Stage: **incubating**, no tagged release pinned. Group: periphery.
+
+Capabilities: guided-engineering-education, open-source-converter-labs, reproducible-engineering-labs, academic-reference-baseline, codex-skill, claude-code-plugin.
+
+Licence: `CC-BY-4.0`. Validation: `tested`.
+
+- [Matplotlib](https://matplotlib.org/): open_source; optional; interfaces: python.
+- [Python](https://www.python.org/): open_source; required; interfaces: cli, python.
+- Limitation: Most modules remain outlines or planned; one complete reference lesson exists per domain.
+- Limitation: Labs are ideal analytical or numerical teaching models, not hardware validation.
+- Limitation: The MIT OpenCourseWare baseline is a scope reference; AIPE Academy is not affiliated with or endorsed by MIT.
+- [Documentation: README.md](https://github.com/FulongLi/AIPE-Academy/blob/d98428c21ff6a77e4b8d16d9690a077efaa639c3/README.md)
+- [Documentation: docs/architecture.md](https://github.com/FulongLi/AIPE-Academy/blob/d98428c21ff6a77e4b8d16d9690a077efaa639c3/docs/architecture.md)
+- [Documentation: docs/curriculum-guide.md](https://github.com/FulongLi/AIPE-Academy/blob/d98428c21ff6a77e4b8d16d9690a077efaa639c3/docs/curriculum-guide.md)
+- [Documentation: docs/plugin-installation.md](https://github.com/FulongLi/AIPE-Academy/blob/d98428c21ff6a77e4b8d16d9690a077efaa639c3/docs/plugin-installation.md)
+- [Documentation: docs/website-integration.md](https://github.com/FulongLi/AIPE-Academy/blob/d98428c21ff6a77e4b8d16d9690a077efaa639c3/docs/website-integration.md)
+- [Documentation: docs/ecosystem-v0.1.md](https://github.com/FulongLi/AIPE-Academy/blob/d98428c21ff6a77e4b8d16d9690a077efaa639c3/docs/ecosystem-v0.1.md)
+
+## AIPE Doc
+
+AIPE-branded HTML document and slide templates (A4 and 16:9 print layouts) with shared stylesheets, a link/asset validator and a preview server; the engineering review package of AIPE-Workflows is rendered in the document layout.
+
+Stage: **incubating**, no tagged release pinned. Group: periphery.
+
+Capabilities: engineering-document-templates, html-report-presentation.
+
+Licence: `NOASSERTION`. Validation: `schema_validated`.
+
+- [Node.js](https://nodejs.org/): open_source; optional; interfaces: cli.
+- Limitation: check.mjs validates local links, ids and language pairs of the shipped templates; it does not validate engineering content.
+- Limitation: PDF export relies on the browser print engine; no automated PDF generation is included.
+- Limitation: Repository content has no declared licence (NOASSERTION); brand assets are AIPE Labs material.
+- [Documentation: README.md](https://github.com/FulongLi/AIPE-Doc/blob/9d2863378d176e5228efed4a1eb88eb8859c0e26/README.md)
+- [Documentation: docs/guide.html](https://github.com/FulongLi/AIPE-Doc/blob/9d2863378d176e5228efed4a1eb88eb8859c0e26/docs/guide.html)
+- [Documentation: templates/report-engineering.html](https://github.com/FulongLi/AIPE-Doc/blob/9d2863378d176e5228efed4a1eb88eb8859c0e26/templates/report-engineering.html)
+
+## AIPE IEEE Paper Agent
+
+Evidence-linked research planning and IEEE venue-specific manuscript production.
+
+Stage: **incubating**, no tagged release pinned. Group: periphery.
+
+Capabilities: research-evidence-planning, ieee-manuscript-production.
+
+Licence: `NOASSERTION`. Validation: `tested`.
+
+- [Python](https://www.python.org/): open_source; required; interfaces: cli, python.
+- Limitation: Semantic Core mapping only; no automatic state converter.
+- Limitation: Static checks do not verify citation truth or compile a PDF.
+- Limitation: Repository-wide licence is unresolved; third-party assets retain rights.
+- [Documentation: README.md](https://github.com/FulongLi/AIPE-IEEE-Paper-Agent/blob/5192c621f4d1d53a40734aca62c0d180afc99194/README.md)
+- [Documentation: docs/aipe-integration.md](https://github.com/FulongLi/AIPE-IEEE-Paper-Agent/blob/5192c621f4d1d53a40734aca62c0d180afc99194/docs/aipe-integration.md)
+
+## Open Engineering Tool Catalogue
+
+Community-curated external engineering tools with dated maintenance, licence and automation evidence.
+
+Stage: **incubating**, no tagged release pinned. Group: periphery.
+
+Capabilities: external-tool-discovery, external-tool-maintenance-audit.
+
+Licence: `NOASSERTION`. Validation: `tested`.
+
+- [Python](https://www.python.org/): open_source; required; interfaces: cli.
+- Limitation: No external solver or MCP execution validated. Catalogue inclusion does not imply AIPE support.
+- [Documentation: README.md](https://github.com/FulongLi/awesome-open-source-power-electronics/blob/2ff81b28669d8c9a27a150eb2b2fd85bb70a76a5/README.md)
+- [Documentation: CONTRIBUTING.md](https://github.com/FulongLi/awesome-open-source-power-electronics/blob/2ff81b28669d8c9a27a150eb2b2fd85bb70a76a5/CONTRIBUTING.md)
+- [Documentation: generated/audit.md](https://github.com/FulongLi/awesome-open-source-power-electronics/blob/2ff81b28669d8c9a27a150eb2b2fd85bb70a76a5/generated/audit.md)
+
 ## AIPE Labs Presentation
 
 Jekyll presentation and stable public URLs for Registry capabilities and Academy lessons.
 
-Stage: **incubating**, no tagged release pinned.
+Stage: **incubating**, no tagged release pinned. Group: periphery.
 
 Capabilities: ecosystem-presentation, academy-publication.
 
@@ -462,7 +480,7 @@ Licence: `CC-BY-4.0`. Validation: `tested`.
 
 AI-powered electrical schematic generation for power electronics and circuit engineering. Renders explicit Circuit IR into connectivity-checked SVG schematics with validation reports and provenance; installable as a Codex and Claude Code plugin.
 
-Stage: **incubating**, no tagged release pinned.
+Stage: **incubating**, no tagged release pinned. Group: periphery.
 
 Capabilities: schematic-generation, circuit-connectivity-validation.
 

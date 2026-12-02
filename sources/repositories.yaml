@@ -7,23 +7,26 @@ schema_version: 0.1.0
 # live under https://github.com/AIPE-Labs/ and `release` to name the version tag whose commit is `ref`; refresh.py
 # verifies the tag. A record without `stage` is incubating. See docs/graduation.md.
 #
+# `group: periphery` marks a capability that is not part of the converter design flow (teaching, publishing,
+# presentation, catalogues). It only changes how the generated index is arranged, never the stage.
+#
 # AIPE-Design-Agent was renamed AIPE-Electrical-Design (id aipe.electrical-design; the id aipe.design-agent is retired)
 # and HeatSinkOptimisation became AIPE-Thermal-Design (2026-10-21).
 # AIPE-Sketch was renamed AIPE-Sketcher (v0.2.0); the stable capability id aipe.sketch is unchanged.
 repositories:
-  - {id: aipe.core, repository: 'https://github.com/AIPE-Labs/AIPE-Core', ref: a8481c60ddfdced685067227fb16ca534be3eb5b, state: pinned, path: aipe.yaml, stage: graduated, release: v0.1.0}
+  - {id: aipe.core, repository: 'https://github.com/AIPE-Labs/AIPE-Core', ref: 4aaf4d27aaab49ee23d286da5517ee5d5cc308cc, state: pinned, path: aipe.yaml, stage: graduated, release: v0.2.0}
   - {id: aipe.registry, repository: 'https://github.com/AIPE-Labs/AIPE-Registry', ref: 96426e9d4f2e097a53b65fd783cb660be65b8a46, state: pinned, path: aipe.yaml, stage: graduated, release: v0.1.0}
   - {id: aipe.magnetics-database, repository: 'https://github.com/AIPE-Labs/AIPE-Magnetics-Database', ref: ea0e6a24838df71be045d2d85dfea22b506ea29a, state: pinned, path: aipe.yaml, stage: graduated, release: v0.3.0}
   - {id: aipe.semiconductor-database, repository: 'https://github.com/AIPE-Labs/AIPE-Semiconductor-Database', ref: 474ffcaf4ea67c64f0aa3ee77e242e0433182956, state: pinned, path: aipe.yaml, stage: graduated, release: v3.2.0}
   - {id: aipe.magnetics-design, repository: 'https://github.com/AIPE-Labs/AIPE-Magnetics-Design', ref: 37e17a634e81ef88077dfb6e0314cf6c6499e94b, state: pinned, path: aipe.yaml, stage: graduated, release: v0.3.0}
   - {id: aipe.simulation-skills, repository: 'https://github.com/AIPE-Labs/AIPE-Simulation-Skills', ref: 493b64a986e1472eef56cc5897d96aefa9564501, state: pinned, path: aipe.yaml, stage: graduated, release: v0.2.1}
-  - {id: aipe.sketch, repository: 'https://github.com/FulongLi/AIPE-Sketcher', ref: 57a343e91b4005b14f57e2bc51685de6a5f4a983, state: pinned, path: aipe.yaml}
-  - {id: aipe.academy, repository: 'https://github.com/FulongLi/AIPE-Academy', ref: d98428c21ff6a77e4b8d16d9690a077efaa639c3, state: pinned, path: aipe.yaml}
-  - {id: aipe.ieee-paper-agent, repository: 'https://github.com/FulongLi/AIPE-IEEE-Paper-Agent', ref: 5192c621f4d1d53a40734aca62c0d180afc99194, state: pinned, path: aipe.yaml}
-  - {id: aipe.presentation, repository: 'https://github.com/FulongLi/Spirit-Connect-AIPE-Labs', ref: 5662ca2c56e77d8382ea7cfedcb9e63105219800, state: pinned, path: aipe.yaml}
-  - {id: aipe.open-source-catalogue, repository: 'https://github.com/FulongLi/awesome-open-source-power-electronics', ref: refs/pull/1/head, state: pending_pr, path: aipe.yaml}
+  - {id: aipe.sketch, repository: 'https://github.com/FulongLi/AIPE-Sketcher', ref: 57a343e91b4005b14f57e2bc51685de6a5f4a983, state: pinned, path: aipe.yaml, group: periphery}
+  - {id: aipe.academy, repository: 'https://github.com/FulongLi/AIPE-Academy', ref: d98428c21ff6a77e4b8d16d9690a077efaa639c3, state: pinned, path: aipe.yaml, group: periphery}
+  - {id: aipe.ieee-paper-agent, repository: 'https://github.com/FulongLi/AIPE-IEEE-Paper-Agent', ref: 5192c621f4d1d53a40734aca62c0d180afc99194, state: pinned, path: aipe.yaml, group: periphery}
+  - {id: aipe.presentation, repository: 'https://github.com/FulongLi/Spirit-Connect-AIPE-Labs', ref: 5662ca2c56e77d8382ea7cfedcb9e63105219800, state: pinned, path: aipe.yaml, group: periphery}
+  - {id: aipe.open-source-catalogue, repository: 'https://github.com/FulongLi/awesome-open-source-power-electronics', ref: refs/pull/1/head, state: pending_pr, path: aipe.yaml, group: periphery}
   - {id: aipe.workflows, repository: 'https://github.com/AIPE-Labs/AIPE-Workflows', ref: 436d5dc8c1d6589d8380f4667e389a834fbf6e53, state: pinned, path: aipe.yaml, stage: graduated, release: v0.3.0}
-  - {id: aipe.doc, repository: 'https://github.com/FulongLi/AIPE-Doc', ref: 9d2863378d176e5228efed4a1eb88eb8859c0e26, state: pinned, path: aipe.yaml}
+  - {id: aipe.doc, repository: 'https://github.com/FulongLi/AIPE-Doc', ref: 9d2863378d176e5228efed4a1eb88eb8859c0e26, state: pinned, path: aipe.yaml, group: periphery}
   - {id: aipe.field-simulation, repository: 'https://github.com/AIPE-Labs/AIPE-Field-Simulation', ref: 8c095c4b86af401ffaaf90324ee03cb42bc73371, state: pinned, path: aipe.yaml, stage: graduated, release: v0.2.0}
   - {id: aipe.cad-agent, repository: 'https://github.com/AIPE-Labs/AIPE-CAD-Agent', ref: a50d311b25c278e831e698a6731b33b7bf2e4e43, state: pinned, path: aipe.yaml, stage: graduated, release: v0.2.0}
   - {id: aipe.pcb-agent, repository: 'https://github.com/AIPE-Labs/AIPE-PCB-Agent', ref: 2d2f539e2bf4c0e3d98a116f4f208ad29ea43942, state: pinned, path: aipe.yaml}

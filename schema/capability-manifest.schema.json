@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/AIPE-Labs/AIPE-Registry/v0.1.0/schema/capability-manifest.schema.json",
+  "$id": "https://raw.githubusercontent.com/AIPE-Labs/AIPE-Registry/v0.2.0/schema/capability-manifest.schema.json",
   "title": "AIPE capability manifest v0.1",
   "type": "object",
   "additionalProperties": false,
@@ -24,8 +24,8 @@
       "type": "object", "additionalProperties": false,
       "required": ["core", "engineering_state", "integration"],
       "properties": {
-        "core": {"const": "0.1.x"},
-        "engineering_state": {"const": "0.1.x"},
+        "core": {"$ref": "#/$defs/contract_line"},
+        "engineering_state": {"$ref": "#/$defs/contract_line"},
         "integration": {"enum": ["native", "mapped", "none"]}
       }
     },
@@ -44,6 +44,7 @@
     "extensions": {"type": "object", "propertyNames": {"pattern": "^[a-z][a-z0-9-]*[.:][a-z][a-z0-9_.:-]*$"}}
   },
   "$defs": {
+    "contract_line": {"enum": ["0.1.x", "0.2.x"]},
     "text": {"type": "string", "minLength": 1, "pattern": "\\S"},
     "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*)+$"},
     "strings": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
@@ -56,7 +57,7 @@
     },
     "dependency": {
       "type": "object", "additionalProperties": false, "required": ["id", "version", "optional"],
-      "properties": {"id": {"$ref": "#/$defs/id"}, "version": {"const": "0.1.x"}, "optional": {"type": "boolean"}}
+      "properties": {"id": {"$ref": "#/$defs/id"}, "version": {"$ref": "#/$defs/contract_line"}, "optional": {"type": "boolean"}}
     },
     "tool": {
       "type": "object", "additionalProperties": false,
