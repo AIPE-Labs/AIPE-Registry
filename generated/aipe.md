@@ -20,23 +20,18 @@ The same information is machine-readable in `graduation.json`.
 | --- | --- | --- | --- | --- | --- |
 | AIPE CAD Agent (`aipe.cad-agent`) | tool | prototype | none | `v0.2.0` | [Repository](https://github.com/AIPE-Labs/AIPE-CAD-Agent) |
 | AIPE Core (`aipe.core`) | standard | prototype | native | `v0.2.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Core) |
-| AIPE Electrical Design (`aipe.electrical-design`) | tool | prototype | mapped | `v0.2.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Electrical-Design) |
+| AIPE Electrical Design (`aipe.electrical-design`) | tool | prototype | mapped | `v0.3.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Electrical-Design) |
 | AIPE Field Simulation (`aipe.field-simulation`) | tool | prototype | mapped | `v0.2.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Field-Simulation) |
-| AIPE Magnetics Database (`aipe.magnetics-database`) | tool | prototype | native | `v0.3.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Magnetics-Database) |
+| AIPE Magnetics Database (`aipe.magnetics-database`) | tool | prototype | native | `v0.4.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Magnetics-Database) |
 | AIPE Magnetics Design (`aipe.magnetics-design`) | tool | prototype | native | `v0.3.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Magnetics-Design) |
+| AIPE PCB Agent (`aipe.pcb-agent`) | agent | prototype | mapped | `v0.2.1` | [Repository](https://github.com/AIPE-Labs/AIPE-PCB-Agent) |
 | AIPE Registry (`aipe.registry`) | registry | prototype | none | `v0.1.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Registry) |
 | AIPE Semiconductor Database (`aipe.semiconductor-database`) | database | usable | mapped | `v3.2.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database) |
-| AIPE Simulation Skills (`aipe.simulation-skills`) | skill_collection | usable | mapped | `v0.2.1` | [Repository](https://github.com/AIPE-Labs/AIPE-Simulation-Skills) |
+| AIPE Simulation Skills (`aipe.simulation-skills`) | skill_collection | usable | mapped | `v0.3.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Simulation-Skills) |
 | AIPE Thermal Design (`aipe.thermal-design`) | tool | prototype | mapped | `v0.2.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Thermal-Design) |
 | AIPE Workflows (`aipe.workflows`) | agent | prototype | native | `v0.3.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Workflows) |
 
 ## Incubating capabilities
-
-### Design flow
-
-| Capability | Type | Maturity | Integration | Release | Canonical repository |
-| --- | --- | --- | --- | --- | --- |
-| AIPE PCB Agent (`aipe.pcb-agent`) | agent | prototype | mapped | untagged | [Repository](https://github.com/AIPE-Labs/AIPE-PCB-Agent) |
 
 ### Periphery
 
@@ -101,26 +96,34 @@ Licence: `MIT`. Validation: `tested`.
 
 ## AIPE Electrical Design
 
-Analytical electrical design models with explicit SI units and sign conventions - lossless single-phase-shift dual-active-bridge analysis, CCM DC-DC sizing and first-order buck losses - packaged as aipe_electrical. Formerly the AIPE Design Agent (id aipe.design-agent); the legacy PEA application was retired in v0.2.0 (last revision: commit e19baaf).
+Circuit-level design of power converters, one unit per topology, packaged as aipe_electrical. For the dual active bridge with single-phase-shift modulation: the lossless analytical model, the executed ngspice switching simulation (ideal Level 1 and behavioural Level 2), the digital control baseline (modulator, cycle-averaged plant, PI and 2P2Z loops) and a cross-check of the analytical against the simulated results. Also CCM DC-DC sizing and first-order buck losses. The simulation and control code was moved here from AIPE-Simulation-Skills 0.2.1 in v0.3.0. Formerly the AIPE Design Agent (id aipe.design-agent); the legacy PEA application was retired in v0.2.0 (last revision: commit e19baaf).
 
-Stage: **graduated**, release `v0.2.0`. Group: design flow.
+Stage: **graduated**, release `v0.3.0`. Group: design flow.
 
-Capabilities: dab-sps-analysis, dab-sps-design-sweep, dcdc-ccm-sizing, buck-loss-first-order.
+Capabilities: dab-sps-analysis, dab-sps-design-sweep, dcdc-ccm-sizing, buck-loss-first-order, switching-circuit-simulation, averaged-control-analysis, dab-switching-circuit-generation, waveform-analysis-engine, solver-tool-qualification.
 
 Licence: `MIT`. Validation: `tested`.
 
+- [ngspice](https://ngspice.sourceforge.io/): open_source; optional; interfaces: cli, netlist.
 - [Python](https://www.python.org/): open_source; required; interfaces: cli, python.
 - Limitation: The SPS model assumes ideal switches, zero dead time, stiff DC ports, an ideal transformer with negligible magnetising current and no losses; \|phi\| &lt;= pi/2.
 - Limitation: ZVS results are necessary current-direction conditions of the lossless model, not charge-based ZVS verification.
+- Limitation: One modulation scheme (single phase shift) and one topology (dual active bridge). The analytical model neglects the magnetising current unless a magnetising inductance is passed - without it, at the 10 kW point with L_m = 1 mH, the simulated secondary switching current is 14 % above the analytical value (docs/validation.md). The design sweep never includes it.
+- Limitation: Solver tests execute on every push against the ngspice package of the GitHub Ubuntu runner (ngspice 45.2 on 2026-12-01; 42 on Ubuntu 24.04) and CI fails if one is skipped; locally they are skipped when ngspice is absent. The simulated models are Level 1 ideal and Level 2 behavioural with datasheet-sourced or assumed parameters; no manufacturer SPICE model has been executed and there is no comparison with another simulator or with a measurement.
+- Limitation: The control baseline is a host-side model on a lossless cycle-averaged plant - no firmware was built, no loop gain was measured, and the loop margins are model margins.
 - Limitation: CCM sizing uses the small-ripple approximation with ESR/ESL neglected; the buck loss estimate omits gate drive, Coss, reverse recovery, dead time and core loss.
 - Limitation: The design-space sweep screens the electrical operating point only; losses, magnetics, thermal behaviour and cost are not modelled.
 - Limitation: Mapping of results into Core engineering state is performed by the AIPE-Workflows adapter; this package emits unit-tagged quantities, not engineering-state documents.
 - Limitation: Thermal models formerly under pea.thermal are provided by AIPE-Thermal-Design (aipe_thermal), not by this package.
-- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/f666877b3410882ef0d6794ca7a2901d239f440a/README.md)
-- [Documentation: AGENTS.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/f666877b3410882ef0d6794ca7a2901d239f440a/AGENTS.md)
-- [Documentation: docs/models.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/f666877b3410882ef0d6794ca7a2901d239f440a/docs/models.md)
-- [Documentation: docs/migration.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/f666877b3410882ef0d6794ca7a2901d239f440a/docs/migration.md)
-- [Documentation: CHANGELOG.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/f666877b3410882ef0d6794ca7a2901d239f440a/CHANGELOG.md)
+- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/14cd9f90d942b16e8281449338cde05968b6c8a2/README.md)
+- [Documentation: AGENTS.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/14cd9f90d942b16e8281449338cde05968b6c8a2/AGENTS.md)
+- [Documentation: docs/models.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/14cd9f90d942b16e8281449338cde05968b6c8a2/docs/models.md)
+- [Documentation: docs/dab-simulation-models.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/14cd9f90d942b16e8281449338cde05968b6c8a2/docs/dab-simulation-models.md)
+- [Documentation: docs/dab-control.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/14cd9f90d942b16e8281449338cde05968b6c8a2/docs/dab-control.md)
+- [Documentation: docs/waveform-dataset.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/14cd9f90d942b16e8281449338cde05968b6c8a2/docs/waveform-dataset.md)
+- [Documentation: docs/validation.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/14cd9f90d942b16e8281449338cde05968b6c8a2/docs/validation.md)
+- [Documentation: docs/migration.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/14cd9f90d942b16e8281449338cde05968b6c8a2/docs/migration.md)
+- [Documentation: CHANGELOG.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/14cd9f90d942b16e8281449338cde05968b6c8a2/CHANGELOG.md)
 
 ## AIPE Field Simulation
 
@@ -157,9 +160,9 @@ Licence: `MIT`. Validation: `tested`.
 
 Standardised, provenance-tracked magnetic data: material properties, core geometries and parts, measured core-loss tables, complex permeability / permittivity and B-H curves from Princeton MagNet, Paderborn LEA, OpenMagnetics MAS, HEFMAG and further sources in Magnetic Data Schema v0.2, with deduplication, licences, query API, CLI and a read-only MCP server.
 
-Stage: **graduated**, release `v0.3.0`. Group: design flow.
+Stage: **graduated**, release `v0.4.0`. Group: design flow.
 
-Capabilities: magnetics-record-schema, magnetics-data-import, magnetics-data-validation, magnetics-data-migration, magnetics-waveform-storage, magnetics-source-adapters, magnetics-material-lookup, magnetics-measurement-query, magnetics-data-provenance, magnetics-mcp-server, magnetics-agent-plugin.
+Capabilities: magnetics-record-schema, magnetics-data-import, magnetics-data-validation, magnetics-data-migration, magnetics-waveform-storage, magnetics-source-adapters, magnetics-material-lookup, magnetics-measurement-query, magnetics-data-provenance, magnetics-data-mcp-server, magnetics-data-agent-plugin.
 
 Licence: `MIT`. Validation: `tested`.
 
@@ -170,16 +173,18 @@ Licence: `MIT`. Validation: `tested`.
 - Limitation: Third-party values are unreviewed; many MAS values originate from manufacturer datasheets whose terms are not covered by the MAS licence.
 - Limitation: Paderborn LEA records are GPL-3.0-only and kept as a separate copyleft subtree.
 - Limitation: Code is MIT; every data record keeps the licence of its source (LICENSING.md), and the curated datasheet catalogue stays NOASSERTION.
-- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/ea0e6a24838df71be045d2d85dfea22b506ea29a/README.md)
-- [Documentation: CHANGELOG.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/ea0e6a24838df71be045d2d85dfea22b506ea29a/CHANGELOG.md)
-- [Documentation: docs/data-format.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/ea0e6a24838df71be045d2d85dfea22b506ea29a/docs/data-format.md)
-- [Documentation: docs/data-standard-v0.2.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/ea0e6a24838df71be045d2d85dfea22b506ea29a/docs/data-standard-v0.2.md)
-- [Documentation: docs/source-catalogue.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/ea0e6a24838df71be045d2d85dfea22b506ea29a/docs/source-catalogue.md)
-- [Documentation: docs/ingestion.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/ea0e6a24838df71be045d2d85dfea22b506ea29a/docs/ingestion.md)
-- [Documentation: docs/provenance-and-limitations.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/ea0e6a24838df71be045d2d85dfea22b506ea29a/docs/provenance-and-limitations.md)
-- [Documentation: docs/api.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/ea0e6a24838df71be045d2d85dfea22b506ea29a/docs/api.md)
-- [Documentation: docs/migration-v0.3.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/ea0e6a24838df71be045d2d85dfea22b506ea29a/docs/migration-v0.3.md)
-- [Documentation: LICENSING.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/ea0e6a24838df71be045d2d85dfea22b506ea29a/LICENSING.md)
+- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/19237e14c3d0f3abe3228089b8b16330873078d3/README.md)
+- [Documentation: CHANGELOG.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/19237e14c3d0f3abe3228089b8b16330873078d3/CHANGELOG.md)
+- [Documentation: docs/data-format.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/19237e14c3d0f3abe3228089b8b16330873078d3/docs/data-format.md)
+- [Documentation: docs/data-standard-v0.2.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/19237e14c3d0f3abe3228089b8b16330873078d3/docs/data-standard-v0.2.md)
+- [Documentation: docs/source-catalogue.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/19237e14c3d0f3abe3228089b8b16330873078d3/docs/source-catalogue.md)
+- [Documentation: docs/ingestion.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/19237e14c3d0f3abe3228089b8b16330873078d3/docs/ingestion.md)
+- [Documentation: docs/provenance-and-limitations.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/19237e14c3d0f3abe3228089b8b16330873078d3/docs/provenance-and-limitations.md)
+- [Documentation: docs/api.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/19237e14c3d0f3abe3228089b8b16330873078d3/docs/api.md)
+- [Documentation: docs/design-view.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/19237e14c3d0f3abe3228089b8b16330873078d3/docs/design-view.md)
+- [Documentation: docs/contributing-data.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/19237e14c3d0f3abe3228089b8b16330873078d3/docs/contributing-data.md)
+- [Documentation: docs/migration-v0.3.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/19237e14c3d0f3abe3228089b8b16330873078d3/docs/migration-v0.3.md)
+- [Documentation: LICENSING.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/19237e14c3d0f3abe3228089b8b16330873078d3/LICENSING.md)
 
 ## AIPE Magnetics Design
 
@@ -216,6 +221,33 @@ Licence: `MIT`. Validation: `tested`.
 - [Documentation: docs/demo-dab-10kw.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/37e17a634e81ef88077dfb6e0314cf6c6499e94b/docs/demo-dab-10kw.md)
 - [Documentation: docs/waveform-informed-design.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/37e17a634e81ef88077dfb6e0314cf6c6499e94b/docs/waveform-informed-design.md)
 - [Documentation: LICENSING.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/37e17a634e81ef88077dfb6e0314cf6c6499e94b/LICENSING.md)
+
+## AIPE PCB Agent
+
+Reproducible KiCad 10 automation for power-electronics PCBs - deterministic hierarchical schematic and footprint-library generation from a shared part model, native board construction with courtyard- and insulation-aware placement, a reusable grid router, native kicad-cli ERC/DRC and export wrappers with hashed manifests, geometric layout checkers, a reference-derived engineering knowledge base, and requirement-file-driven generators (SiC buck V1-V3 and the 10 kW DAB three-board set).
+
+Stage: **graduated**, release `v0.2.1`. Group: design flow.
+
+Capabilities: kicad-schematic-generation, kicad-footprint-library-preparation, kicad-board-placement, grid-routing, native-erc-drc-verification, manufacturing-export-manifests, pcb-layout-metrics, insulation-coordination-rules, power-electronics-knowledge-retrieval, requirement-driven-pcb-generation.
+
+Licence: `MIT`. Validation: `tested`.
+
+- [KiCad 10 (kicad-cli, pcbnew Python)](https://www.kicad.org/): open_source; required; interfaces: cli, python.
+- [Python](https://www.python.org/): open_source; required; interfaces: python, cli.
+- Limitation: Tested means: the unit tests (pytest), run in CI both without KiCad and on a runner with KiCad 10 where no KiCad-dependent test may skip, plus the DAB boards regenerated from their requirement files in CI with native kicad-cli ERC/DRC; nothing has been fabricated, energised or measured.
+- Limitation: Zero native ERC/DRC findings are statements about the generated files under the recorded rule set; they establish neither electrical safety nor insulation compliance nor manufacturability. Insulation-coordination values are IEC 60664-1 reference inputs labelled to-be-reviewed.
+- Limitation: Routing is a deterministic grid-router proposal; incomplete routings are reported as unresolved connections and remain visible in the DRC reports (see docs/dab-10kw/review-report.md for the DAB-V1 status).
+- Limitation: Several pin tables and the controlCARD contact map of the DAB-V1 example are transcribed assumptions recorded in automation/dab_v1/parts.py and examples/dab-10kw/requirements/interfaces.yaml.
+- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/2d2f539e2bf4c0e3d98a116f4f208ad29ea43942/README.md)
+- [Documentation: docs/architecture.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/2d2f539e2bf4c0e3d98a116f4f208ad29ea43942/docs/architecture.md)
+- [Documentation: docs/agent-workflow.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/2d2f539e2bf4c0e3d98a116f4f208ad29ea43942/docs/agent-workflow.md)
+- [Documentation: docs/pcb-design-rules.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/2d2f539e2bf4c0e3d98a116f4f208ad29ea43942/docs/pcb-design-rules.md)
+- [Documentation: docs/knowledge-system.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/2d2f539e2bf4c0e3d98a116f4f208ad29ea43942/docs/knowledge-system.md)
+- [Documentation: docs/agent-interface.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/2d2f539e2bf4c0e3d98a116f4f208ad29ea43942/docs/agent-interface.md)
+- [Documentation: docs/scope-and-limits.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/2d2f539e2bf4c0e3d98a116f4f208ad29ea43942/docs/scope-and-limits.md)
+- [Documentation: docs/dab-10kw/architecture-review.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/2d2f539e2bf4c0e3d98a116f4f208ad29ea43942/docs/dab-10kw/architecture-review.md)
+- [Documentation: docs/dab-10kw/review-report.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/2d2f539e2bf4c0e3d98a116f4f208ad29ea43942/docs/dab-10kw/review-report.md)
+- [Documentation: examples/dab-10kw/README.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/2d2f539e2bf4c0e3d98a116f4f208ad29ea43942/examples/dab-10kw/README.md)
 
 ## AIPE Registry
 
@@ -267,11 +299,11 @@ Licence: `MIT`. Validation: `tested`.
 
 ## AIPE Simulation Skills
 
-Engineering-purpose simulation, control, CAD, PCB and field-analysis skills with an open-source default and preserved optional proprietary workflows, plus the executable aipe_simulation package: ngspice qualification and batch runner, dual-active-bridge switching-circuit generator (ideal and behavioural levels) and a solver-independent waveform analysis engine (HDF5 datasets, steady-state detection, per-switch metrics).
+Simulation-tool usage skills for power electronics: procedural workflows for circuit simulation, control analysis, digital-control debugging, CAD packaging, PCB review and field-analysis problem setup, with an open-source default and preserved optional proprietary variants. Two small runnable examples (python-control buck loop, ngspice buck netlist) belong to skills. The executable package formerly shipped here (executed dual-active-bridge ngspice simulation, waveform analysis, control design) moved to AIPE-Electrical-Design (aipe.electrical-design) in v0.3.0.
 
-Stage: **graduated**, release `v0.2.1`. Group: design flow.
+Stage: **graduated**, release `v0.3.0`. Group: design flow.
 
-Capabilities: averaged-control-analysis, switching-circuit-simulation, mechanical-packaging, pcb-power-stage-review, field-analysis-problem-setup, digital-control-debugging, dab-switching-circuit-generation, waveform-analysis-engine, solver-tool-qualification.
+Capabilities: circuit-simulation-tool-usage, control-analysis-tool-usage, mechanical-packaging, pcb-power-stage-review, field-analysis-problem-setup, digital-control-debugging.
 
 Licence: `MIT`. Validation: `tested`.
 
@@ -291,20 +323,19 @@ Licence: `MIT`. Validation: `tested`.
 - [Python](https://www.python.org/): open_source; required; interfaces: cli, python.
 - [python-control](https://python-control.org/): open_source; optional; interfaces: python.
 - [SIMetrix / SIMPLIS](https://www.simetrix.co.uk/): commercial; optional; interfaces: scripting, netlist.
-- Limitation: Solver tests (pytest marker 'solver') execute on every push against the Ubuntu ngspice package (ngspice 42) and were also run against ngspice 47 on Windows; they are skipped locally when ngspice is absent. Agreement between the two is recorded in docs/validation.md.
-- Limitation: Executed DAB simulations are Level 1 ideal and Level 2 behavioural models with datasheet-sourced parameters; no manufacturer SPICE model (Level 3) has been executed or validated.
+- Limitation: Executed by this repository: the python-control buck example and one ideal ngspice buck netlist (Ubuntu CI installs ngspice 42 and fails if the test is skipped), plus skill-catalogue validation. Everything else is written procedure.
 - Limitation: Skills for LTspice, PLECS, MATLAB/Simulink, SIMetrix/SIMPLIS, ANSYS and COMSOL are written procedures only: this repository bundles no vendor software, models or libraries and has not executed those tools.
 - Limitation: FreeCAD, KiCad, FEA solvers and MCP connectors are not executed by this repository; their skills remain procedural guidance.
-- Limitation: No measurements or full Engineering State round-trip adapter claimed; AIPE-Workflows maps the run outputs into Core evidence.
-- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Simulation-Skills/blob/493b64a986e1472eef56cc5897d96aefa9564501/README.md)
-- [Documentation: docs/tool-policy.md](https://github.com/AIPE-Labs/AIPE-Simulation-Skills/blob/493b64a986e1472eef56cc5897d96aefa9564501/docs/tool-policy.md)
-- [Documentation: docs/core-mapping.md](https://github.com/AIPE-Labs/AIPE-Simulation-Skills/blob/493b64a986e1472eef56cc5897d96aefa9564501/docs/core-mapping.md)
-- [Documentation: skills.json](https://github.com/AIPE-Labs/AIPE-Simulation-Skills/blob/493b64a986e1472eef56cc5897d96aefa9564501/skills.json)
-- [Documentation: docs/validation.md](https://github.com/AIPE-Labs/AIPE-Simulation-Skills/blob/493b64a986e1472eef56cc5897d96aefa9564501/docs/validation.md)
-- [Documentation: docs/dab-models.md](https://github.com/AIPE-Labs/AIPE-Simulation-Skills/blob/493b64a986e1472eef56cc5897d96aefa9564501/docs/dab-models.md)
-- [Documentation: docs/waveform-dataset.md](https://github.com/AIPE-Labs/AIPE-Simulation-Skills/blob/493b64a986e1472eef56cc5897d96aefa9564501/docs/waveform-dataset.md)
-- [Documentation: CHANGELOG.md](https://github.com/AIPE-Labs/AIPE-Simulation-Skills/blob/493b64a986e1472eef56cc5897d96aefa9564501/CHANGELOG.md)
-- [Documentation: pyproject.toml](https://github.com/AIPE-Labs/AIPE-Simulation-Skills/blob/493b64a986e1472eef56cc5897d96aefa9564501/pyproject.toml)
+- Limitation: The executed dual-active-bridge simulation, waveform analysis and control baseline that versions up to 0.2.1 contained are provided by AIPE-Electrical-Design from its v0.3.0.
+- Limitation: No measurements or full Engineering State round-trip adapter claimed.
+- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Simulation-Skills/blob/4b444974814c3f1da97859ab1f95913a30a41fef/README.md)
+- [Documentation: docs/tool-policy.md](https://github.com/AIPE-Labs/AIPE-Simulation-Skills/blob/4b444974814c3f1da97859ab1f95913a30a41fef/docs/tool-policy.md)
+- [Documentation: docs/core-mapping.md](https://github.com/AIPE-Labs/AIPE-Simulation-Skills/blob/4b444974814c3f1da97859ab1f95913a30a41fef/docs/core-mapping.md)
+- [Documentation: docs/architecture.md](https://github.com/AIPE-Labs/AIPE-Simulation-Skills/blob/4b444974814c3f1da97859ab1f95913a30a41fef/docs/architecture.md)
+- [Documentation: docs/development.md](https://github.com/AIPE-Labs/AIPE-Simulation-Skills/blob/4b444974814c3f1da97859ab1f95913a30a41fef/docs/development.md)
+- [Documentation: skills.json](https://github.com/AIPE-Labs/AIPE-Simulation-Skills/blob/4b444974814c3f1da97859ab1f95913a30a41fef/skills.json)
+- [Documentation: docs/validation.md](https://github.com/AIPE-Labs/AIPE-Simulation-Skills/blob/4b444974814c3f1da97859ab1f95913a30a41fef/docs/validation.md)
+- [Documentation: CHANGELOG.md](https://github.com/AIPE-Labs/AIPE-Simulation-Skills/blob/4b444974814c3f1da97859ab1f95913a30a41fef/CHANGELOG.md)
 
 ## AIPE Thermal Design
 
@@ -357,33 +388,6 @@ Licence: `MIT`. Validation: `tested`.
 - [Documentation: docs/execution-envelope.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/436d5dc8c1d6589d8380f4667e389a834fbf6e53/docs/execution-envelope.md)
 - [Documentation: src/aipe_workflows/definitions/converter_dab/README.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/436d5dc8c1d6589d8380f4667e389a834fbf6e53/src/aipe_workflows/definitions/converter_dab/README.md)
 - [Documentation: examples/dab-10kw/README.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/436d5dc8c1d6589d8380f4667e389a834fbf6e53/examples/dab-10kw/README.md)
-
-## AIPE PCB Agent
-
-Reproducible KiCad 10 automation for power-electronics PCBs - deterministic hierarchical schematic and footprint-library generation from a shared part model, native board construction with courtyard- and insulation-aware placement, a reusable grid router, native kicad-cli ERC/DRC and export wrappers with hashed manifests, geometric layout checkers, a reference-derived engineering knowledge base, and requirement-file-driven generators (SiC buck V1-V3 and the 10 kW DAB three-board set).
-
-Stage: **incubating**, no tagged release pinned. Group: design flow.
-
-Capabilities: kicad-schematic-generation, kicad-footprint-library-preparation, kicad-board-placement, grid-routing, native-erc-drc-verification, manufacturing-export-manifests, pcb-layout-metrics, insulation-coordination-rules, power-electronics-knowledge-retrieval, requirement-driven-pcb-generation.
-
-Licence: `MIT`. Validation: `tested`.
-
-- [KiCad 10 (kicad-cli, pcbnew Python)](https://www.kicad.org/): open_source; required; interfaces: cli, python.
-- [Python](https://www.python.org/): open_source; required; interfaces: python, cli.
-- Limitation: Tested means: the unit tests (pytest), run in CI both without KiCad and on a runner with KiCad 10 where no KiCad-dependent test may skip, plus the DAB boards regenerated from their requirement files in CI with native kicad-cli ERC/DRC; nothing has been fabricated, energised or measured.
-- Limitation: Zero native ERC/DRC findings are statements about the generated files under the recorded rule set; they establish neither electrical safety nor insulation compliance nor manufacturability. Insulation-coordination values are IEC 60664-1 reference inputs labelled to-be-reviewed.
-- Limitation: Routing is a deterministic grid-router proposal; incomplete routings are reported as unresolved connections and remain visible in the DRC reports (see docs/dab-10kw/review-report.md for the DAB-V1 status).
-- Limitation: Several pin tables and the controlCARD contact map of the DAB-V1 example are transcribed assumptions recorded in automation/dab_v1/parts.py and examples/dab-10kw/requirements/interfaces.yaml.
-- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/2d2f539e2bf4c0e3d98a116f4f208ad29ea43942/README.md)
-- [Documentation: docs/architecture.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/2d2f539e2bf4c0e3d98a116f4f208ad29ea43942/docs/architecture.md)
-- [Documentation: docs/agent-workflow.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/2d2f539e2bf4c0e3d98a116f4f208ad29ea43942/docs/agent-workflow.md)
-- [Documentation: docs/pcb-design-rules.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/2d2f539e2bf4c0e3d98a116f4f208ad29ea43942/docs/pcb-design-rules.md)
-- [Documentation: docs/knowledge-system.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/2d2f539e2bf4c0e3d98a116f4f208ad29ea43942/docs/knowledge-system.md)
-- [Documentation: docs/agent-interface.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/2d2f539e2bf4c0e3d98a116f4f208ad29ea43942/docs/agent-interface.md)
-- [Documentation: docs/scope-and-limits.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/2d2f539e2bf4c0e3d98a116f4f208ad29ea43942/docs/scope-and-limits.md)
-- [Documentation: docs/dab-10kw/architecture-review.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/2d2f539e2bf4c0e3d98a116f4f208ad29ea43942/docs/dab-10kw/architecture-review.md)
-- [Documentation: docs/dab-10kw/review-report.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/2d2f539e2bf4c0e3d98a116f4f208ad29ea43942/docs/dab-10kw/review-report.md)
-- [Documentation: examples/dab-10kw/README.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/2d2f539e2bf4c0e3d98a116f4f208ad29ea43942/examples/dab-10kw/README.md)
 
 ## AIPE Academy
 

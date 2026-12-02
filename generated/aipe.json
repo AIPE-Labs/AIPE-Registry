@@ -476,7 +476,12 @@
         "dab-sps-analysis",
         "dab-sps-design-sweep",
         "dcdc-ccm-sizing",
-        "buck-loss-first-order"
+        "buck-loss-first-order",
+        "switching-circuit-simulation",
+        "averaged-control-analysis",
+        "dab-switching-circuit-generation",
+        "waveform-analysis-engine",
+        "solver-tool-qualification"
       ],
       "compatibility": {
         "core": "0.1.x",
@@ -485,11 +490,15 @@
       },
       "connectors": [],
       "dependencies": [],
-      "description": "Analytical electrical design models with explicit SI units and sign conventions - lossless single-phase-shift dual-active-bridge analysis, CCM DC-DC sizing and first-order buck losses - packaged as aipe_electrical. Formerly the AIPE Design Agent (id aipe.design-agent); the legacy PEA application was retired in v0.2.0 (last revision: commit e19baaf).",
+      "description": "Circuit-level design of power converters, one unit per topology, packaged as aipe_electrical. For the dual active bridge with single-phase-shift modulation: the lossless analytical model, the executed ngspice switching simulation (ideal Level 1 and behavioural Level 2), the digital control baseline (modulator, cycle-averaged plant, PI and 2P2Z loops) and a cross-check of the analytical against the simulated results. Also CCM DC-DC sizing and first-order buck losses. The simulation and control code was moved here from AIPE-Simulation-Skills 0.2.1 in v0.3.0. Formerly the AIPE Design Agent (id aipe.design-agent); the legacy PEA application was retired in v0.2.0 (last revision: commit e19baaf).",
       "documentation": [
         "README.md",
         "AGENTS.md",
         "docs/models.md",
+        "docs/dab-simulation-models.md",
+        "docs/dab-control.md",
+        "docs/waveform-dataset.md",
+        "docs/validation.md",
         "docs/migration.md",
         "CHANGELOG.md"
       ],
@@ -502,6 +511,14 @@
         {
           "description": "Port voltages, turns ratio N_p/N_s, switching frequency, total primary-referred series inductance and either a signed phase shift (rad or deg) or a signed power; JSON keys carry SI unit suffixes.",
           "name": "sps-operating-point"
+        },
+        {
+          "description": "DabCircuitSpec (JSON or YAML, SI units): port voltages, frequency, phase shift in degrees, turns ratio, series and magnetising inductance, resistances, dead time, switch, port and DC-link models, solver settings.",
+          "name": "dab-circuit-specification"
+        },
+        {
+          "description": "ControlDesign (JSON or YAML): plant parameters, loop bandwidth and phase-margin targets, modulator configuration and protection limits of the digital SPS control baseline; defaults to the 10 kW case.",
+          "name": "dab-control-design"
         },
         {
           "description": "Input and output voltage, output current, switching frequency and ripple fractions for CCM sizing of buck, boost, inverting buck-boost, SEPIC or Cuk stages.",
@@ -521,6 +538,18 @@
           "name": "sps-design"
         },
         {
+          "description": "Run directory of an executed ngspice simulation: spec.json, metadata.json, circuit.cir, circuit.log, circuit.raw, waveforms.h5 (format aipe-waveform-dataset/0.1), summary.json (schema aipe-dab-waveform-summary/0.1) and run.json with versions, hashes and status. A run that failed or is not a periodic steady state says so.",
+          "name": "dab-simulation-run"
+        },
+        {
+          "description": "Analytical against simulated values of one operating point, quantity by quantity, with difference, stated tolerance and pass flag (schema aipe-dab-sps-crosscheck/0.1).",
+          "name": "dab-crosscheck"
+        },
+        {
+          "description": "Compensator coefficients, z-plane margins and closed-loop host-simulation traces (nominal, fault and input-sag scenarios); no firmware and no controller hardware involved.",
+          "name": "dab-control-baseline"
+        },
+        {
           "description": "Duty cycle, inductances, capacitances and inductor current stresses of the small-ripple CCM model.",
           "name": "dcdc-ccm-design"
         }
@@ -534,7 +563,10 @@
             "dab-sps-analysis",
             "dab-sps-design-sweep",
             "dcdc-ccm-sizing",
-            "buck-loss-first-order"
+            "buck-loss-first-order",
+            "averaged-control-analysis",
+            "dab-switching-circuit-generation",
+            "waveform-analysis-engine"
           ],
           "id": "python",
           "interfaces": [
@@ -543,7 +575,8 @@
           ],
           "licence_class": "open_source",
           "limitations": [
-            "Lossless idealised models; results are analytical references, not simulated or measured values."
+            "The analytical models are lossless idealisations; their results are references, not simulated or measured values.",
+            "Python 3.10+. Simulation, sampled-waveform analysis and control design need the sim extra (numpy, h5py, PyYAML)."
           ],
           "name": "Python",
           "optional": false,
@@ -553,6 +586,32 @@
             "macos"
           ],
           "url": "https://www.python.org/"
+        },
+        {
+          "capabilities": [
+            "switching-circuit-simulation",
+            "dab-switching-circuit-generation",
+            "solver-tool-qualification",
+            "waveform-analysis-engine"
+          ],
+          "id": "ngspice",
+          "interfaces": [
+            "cli",
+            "netlist"
+          ],
+          "licence_class": "open_source",
+          "limitations": [
+            "Executed Level 1 (ideal) and Level 2 (behavioural) DAB models with self-written elements only; manufacturer device models (Level 3) are not executed and none is bundled.",
+            "Not installed by pip. A Windows portable build is not on PATH - set AIPE_NGSPICE or AIPE_TOOLS_DIR."
+          ],
+          "name": "ngspice",
+          "optional": true,
+          "platforms": [
+            "linux",
+            "windows",
+            "macos"
+          ],
+          "url": "https://ngspice.sourceforge.io/"
         }
       ],
       "type": "tool",
@@ -562,7 +621,23 @@
           "tests/test_dab_sps_sweep.py",
           "tests/test_dcdc.py",
           "tests/test_losses.py",
-          "tests/test_waveforms.py",
+          "tests/test_piecewise.py",
+          "tests/test_dab_crosscheck.py",
+          "tests/test_dab_ngspice.py",
+          "tests/test_dab_level2_ngspice.py",
+          "tests/test_dab_spec_netlist.py",
+          "tests/test_gating.py",
+          "tests/test_control_plant.py",
+          "tests/test_control_modulator.py",
+          "tests/test_control_controllers.py",
+          "tests/test_control_simulate.py",
+          "tests/test_control_ngspice.py",
+          "tests/test_metrics.py",
+          "tests/test_steady_state.py",
+          "tests/test_dataset.py",
+          "tests/test_rawfile.py",
+          "tests/test_sim_cli.py",
+          "docs/validation.md",
           "tests/test_pareto.py",
           "tests/test_json_io.py",
           "tests/test_cli.py",
@@ -571,6 +646,9 @@
         "limitations": [
           "The SPS model assumes ideal switches, zero dead time, stiff DC ports, an ideal transformer with negligible magnetising current and no losses; |phi| <= pi/2.",
           "ZVS results are necessary current-direction conditions of the lossless model, not charge-based ZVS verification.",
+          "One modulation scheme (single phase shift) and one topology (dual active bridge). The analytical model neglects the magnetising current unless a magnetising inductance is passed - without it, at the 10 kW point with L_m = 1 mH, the simulated secondary switching current is 14 % above the analytical value (docs/validation.md). The design sweep never includes it.",
+          "Solver tests execute on every push against the ngspice package of the GitHub Ubuntu runner (ngspice 45.2 on 2026-12-01; 42 on Ubuntu 24.04) and CI fails if one is skipped; locally they are skipped when ngspice is absent. The simulated models are Level 1 ideal and Level 2 behavioural with datasheet-sourced or assumed parameters; no manufacturer SPICE model has been executed and there is no comparison with another simulator or with a measurement.",
+          "The control baseline is a host-side model on a lossless cycle-averaged plant - no firmware was built, no loop gain was measured, and the loop margins are model margins.",
           "CCM sizing uses the small-ripple approximation with ESR/ESL neglected; the buck loss estimate omits gate drive, Coss, reverse recovery, dead time and core loss.",
           "The design-space sweep screens the electrical operating point only; losses, magnetics, thermal behaviour and cost are not modelled.",
           "Mapping of results into Core engineering state is performed by the AIPE-Workflows adapter; this package emits unit-tagged quantities, not engineering-state documents.",
@@ -903,8 +981,8 @@
         "magnetics-material-lookup",
         "magnetics-measurement-query",
         "magnetics-data-provenance",
-        "magnetics-mcp-server",
-        "magnetics-agent-plugin"
+        "magnetics-data-mcp-server",
+        "magnetics-data-agent-plugin"
       ],
       "compatibility": {
         "core": "0.1.x",
@@ -944,6 +1022,8 @@
         "docs/ingestion.md",
         "docs/provenance-and-limitations.md",
         "docs/api.md",
+        "docs/design-view.md",
+        "docs/contributing-data.md",
         "docs/migration-v0.3.md",
         "LICENSING.md"
       ],
@@ -964,7 +1044,7 @@
             ],
             "python_api": "aipe_magnetics_database.api"
           },
-          "package": "aipe-magnetics-database 0.3.0",
+          "package": "aipe-magnetics-database 0.4.0",
           "platforms": [
             "linux",
             "windows",
@@ -1039,7 +1119,7 @@
             "magnetics-material-lookup",
             "magnetics-measurement-query",
             "magnetics-data-provenance",
-            "magnetics-mcp-server"
+            "magnetics-data-mcp-server"
           ],
           "id": "python",
           "interfaces": [
@@ -1063,7 +1143,7 @@
         },
         {
           "capabilities": [
-            "magnetics-mcp-server"
+            "magnetics-data-mcp-server"
           ],
           "id": "mcp-python-sdk",
           "interfaces": [
@@ -1084,7 +1164,7 @@
         },
         {
           "capabilities": [
-            "magnetics-agent-plugin"
+            "magnetics-data-agent-plugin"
           ],
           "id": "claude-code",
           "interfaces": [
@@ -1105,7 +1185,7 @@
         },
         {
           "capabilities": [
-            "magnetics-agent-plugin"
+            "magnetics-data-agent-plugin"
           ],
           "id": "codex-cli",
           "interfaces": [
@@ -1128,7 +1208,7 @@
       "type": "tool",
       "validation": {
         "evidence": [
-          "tests/test_records.py",
+          "tests/data/test_migrate.py",
           "tests/data/test_mas_catalogue.py",
           "tests/store/test_store_api.py",
           "tests/ingest/test_reproducible_imports.py",
@@ -2331,15 +2411,12 @@
     },
     {
       "capabilities": [
-        "averaged-control-analysis",
-        "switching-circuit-simulation",
+        "circuit-simulation-tool-usage",
+        "control-analysis-tool-usage",
         "mechanical-packaging",
         "pcb-power-stage-review",
         "field-analysis-problem-setup",
-        "digital-control-debugging",
-        "dab-switching-circuit-generation",
-        "waveform-analysis-engine",
-        "solver-tool-qualification"
+        "digital-control-debugging"
       ],
       "compatibility": {
         "core": "0.1.x",
@@ -2395,17 +2472,16 @@
           "version": "0.1.x"
         }
       ],
-      "description": "Engineering-purpose simulation, control, CAD, PCB and field-analysis skills with an open-source default and preserved optional proprietary workflows, plus the executable aipe_simulation package: ngspice qualification and batch runner, dual-active-bridge switching-circuit generator (ideal and behavioural levels) and a solver-independent waveform analysis engine (HDF5 datasets, steady-state detection, per-switch metrics).",
+      "description": "Simulation-tool usage skills for power electronics: procedural workflows for circuit simulation, control analysis, digital-control debugging, CAD packaging, PCB review and field-analysis problem setup, with an open-source default and preserved optional proprietary variants. Two small runnable examples (python-control buck loop, ngspice buck netlist) belong to skills. The executable package formerly shipped here (executed dual-active-bridge ngspice simulation, waveform analysis, control design) moved to AIPE-Electrical-Design (aipe.electrical-design) in v0.3.0.",
       "documentation": [
         "README.md",
         "docs/tool-policy.md",
         "docs/core-mapping.md",
+        "docs/architecture.md",
+        "docs/development.md",
         "skills.json",
         "docs/validation.md",
-        "docs/dab-models.md",
-        "docs/waveform-dataset.md",
-        "CHANGELOG.md",
-        "pyproject.toml"
+        "CHANGELOG.md"
       ],
       "domains": [
         "power-electronics"
@@ -2429,7 +2505,7 @@
       "name": "AIPE Simulation Skills",
       "outputs": [
         {
-          "description": "Model-specific numerical reports, netlists, engineering review or explicit unexecuted plans with evidence and limitations.",
+          "description": "Engineering review, netlists or tool input written by following a skill, the two example reports, or explicit unexecuted plans with evidence and limitations.",
           "name": "analysis-artifacts"
         }
       ],
@@ -2439,9 +2515,7 @@
       "tools": [
         {
           "capabilities": [
-            "dab-switching-circuit-generation",
-            "numerical-analysis",
-            "waveform-analysis-engine"
+            "numerical-analysis"
           ],
           "id": "python",
           "interfaces": [
@@ -2450,7 +2524,7 @@
           ],
           "licence_class": "open_source",
           "limitations": [
-            "Python 3.10+ for examples and validation."
+            "Python 3.10+ for the two examples and the validation scripts."
           ],
           "name": "Python",
           "optional": false,
@@ -2484,10 +2558,7 @@
         },
         {
           "capabilities": [
-            "dab-switching-circuit-generation",
-            "solver-tool-qualification",
-            "switching-circuit-simulation",
-            "waveform-analysis-engine"
+            "circuit-simulation-tool-usage"
           ],
           "id": "ngspice",
           "interfaces": [
@@ -2496,8 +2567,8 @@
           ],
           "licence_class": "open_source",
           "limitations": [
-            "Executed Level 1 (ideal) and Level 2 (behavioural) DAB models with analytical cross-checks; manufacturer device models (Level 3) are not executed and need per-model compatibility review.",
-            "Windows portable build is not on PATH: set AIPE_NGSPICE or AIPE_TOOLS_DIR."
+            "One ideal switched buck netlist is executed (Ubuntu CI, two time steps). The executed dual-active-bridge models are in AIPE-Electrical-Design.",
+            "Manufacturer device models are not executed and need per-model compatibility and licence review."
           ],
           "name": "ngspice",
           "optional": true,
@@ -2664,7 +2735,7 @@
         },
         {
           "capabilities": [
-            "switching-circuit-simulation"
+            "circuit-simulation-tool-usage"
           ],
           "id": "ltspice",
           "interfaces": [
@@ -2729,7 +2800,7 @@
         },
         {
           "capabilities": [
-            "switching-circuit-simulation"
+            "circuit-simulation-tool-usage"
           ],
           "id": "simetrix-simplis",
           "interfaces": [
@@ -2795,23 +2866,15 @@
         "evidence": [
           "tests/test_open_examples.py",
           "tests/test_metadata.py",
-          "docs/validation.md",
-          "tests/test_dab_ngspice.py",
-          "tests/test_dab_level2_ngspice.py",
-          "tests/test_dab_spec_netlist.py",
-          "tests/test_metrics.py",
-          "tests/test_steady_state.py",
-          "tests/test_rawfile.py",
-          "tests/test_gating.py",
-          "tests/test_dataset.py",
-          "docs/dab-models.md"
+          "scripts/validate_skills.py",
+          "docs/validation.md"
         ],
         "limitations": [
-          "Solver tests (pytest marker 'solver') execute on every push against the Ubuntu ngspice package (ngspice 42) and were also run against ngspice 47 on Windows; they are skipped locally when ngspice is absent. Agreement between the two is recorded in docs/validation.md.",
-          "Executed DAB simulations are Level 1 ideal and Level 2 behavioural models with datasheet-sourced parameters; no manufacturer SPICE model (Level 3) has been executed or validated.",
+          "Executed by this repository: the python-control buck example and one ideal ngspice buck netlist (Ubuntu CI installs ngspice 42 and fails if the test is skipped), plus skill-catalogue validation. Everything else is written procedure.",
           "Skills for LTspice, PLECS, MATLAB/Simulink, SIMetrix/SIMPLIS, ANSYS and COMSOL are written procedures only: this repository bundles no vendor software, models or libraries and has not executed those tools.",
           "FreeCAD, KiCad, FEA solvers and MCP connectors are not executed by this repository; their skills remain procedural guidance.",
-          "No measurements or full Engineering State round-trip adapter claimed; AIPE-Workflows maps the run outputs into Core evidence."
+          "The executed dual-active-bridge simulation, waveform analysis and control baseline that versions up to 0.2.1 contained are provided by AIPE-Electrical-Design from its v0.3.0.",
+          "No measurements or full Engineering State round-trip adapter claimed."
         ],
         "status": "tested"
       }

@@ -60,16 +60,16 @@
       "state": "pinned"
     },
     {
-      "commit": "f666877b3410882ef0d6794ca7a2901d239f440a",
-      "committed_at": "2026-11-28T20:25:50+00:00",
+      "commit": "14cd9f90d942b16e8281449338cde05968b6c8a2",
+      "committed_at": "2026-12-01T18:22:20+00:00",
       "id": "aipe.electrical-design",
       "manifest_dirty": false,
       "origin": "local_checkout",
       "path": "aipe.yaml",
-      "ref": "f666877b3410882ef0d6794ca7a2901d239f440a",
-      "release": "v0.2.0",
+      "ref": "14cd9f90d942b16e8281449338cde05968b6c8a2",
+      "release": "v0.3.0",
       "repository": "https://github.com/AIPE-Labs/AIPE-Electrical-Design",
-      "sha256": "929a0f42e4900faa4d75e780807ed8cde5c181d689935fc5e0a0ca73099f5b36",
+      "sha256": "8a8017e72824818a347dde53bf11d91992fd600b560dafc59425bc2c21a35103",
       "snapshot": "snapshots/aipe.electrical-design.yaml",
       "stage": "graduated",
       "state": "pinned"
@@ -104,16 +104,16 @@
       "state": "pinned"
     },
     {
-      "commit": "ea0e6a24838df71be045d2d85dfea22b506ea29a",
-      "committed_at": "2026-11-27T17:34:45+00:00",
+      "commit": "19237e14c3d0f3abe3228089b8b16330873078d3",
+      "committed_at": "2026-12-01T19:13:07+00:00",
       "id": "aipe.magnetics-database",
       "manifest_dirty": false,
       "origin": "local_checkout",
       "path": "aipe.yaml",
-      "ref": "ea0e6a24838df71be045d2d85dfea22b506ea29a",
-      "release": "v0.3.0",
+      "ref": "19237e14c3d0f3abe3228089b8b16330873078d3",
+      "release": "v0.4.0",
       "repository": "https://github.com/AIPE-Labs/AIPE-Magnetics-Database",
-      "sha256": "4bc09f29b0999a34cb64ca9c7b90f86a7a851ace7d9638f221286ecb74023e80",
+      "sha256": "581302860525b75976a99b8de0cbb637827d83b76dcc913a1554aa47dda48d84",
       "snapshot": "snapshots/aipe.magnetics-database.yaml",
       "stage": "graduated",
       "state": "pinned"
@@ -155,9 +155,11 @@
       "origin": "local_checkout",
       "path": "aipe.yaml",
       "ref": "2d2f539e2bf4c0e3d98a116f4f208ad29ea43942",
+      "release": "v0.2.1",
       "repository": "https://github.com/AIPE-Labs/AIPE-PCB-Agent",
       "sha256": "a9d1b876f1e7a0a9ef454a4592db29720cbb568dc46d7f52d9641de30e0d8b60",
       "snapshot": "snapshots/aipe.pcb-agent.yaml",
+      "stage": "graduated",
       "state": "pinned"
     },
     {
@@ -205,16 +207,16 @@
       "state": "pinned"
     },
     {
-      "commit": "493b64a986e1472eef56cc5897d96aefa9564501",
-      "committed_at": "2026-11-28T12:36:50+00:00",
+      "commit": "4b444974814c3f1da97859ab1f95913a30a41fef",
+      "committed_at": "2026-12-01T18:25:35+00:00",
       "id": "aipe.simulation-skills",
       "manifest_dirty": false,
       "origin": "local_checkout",
       "path": "aipe.yaml",
-      "ref": "493b64a986e1472eef56cc5897d96aefa9564501",
-      "release": "v0.2.1",
+      "ref": "4b444974814c3f1da97859ab1f95913a30a41fef",
+      "release": "v0.3.0",
       "repository": "https://github.com/AIPE-Labs/AIPE-Simulation-Skills",
-      "sha256": "4a17d5d6f1074ffb0d772943fd5b94bc1814010ea99208a1b758db3ca85878ea",
+      "sha256": "50c0e71a3e840fcb343e3fda897bffcb9ceb2364597632a731bae3da84bba712",
       "snapshot": "snapshots/aipe.simulation-skills.yaml",
       "stage": "graduated",
       "state": "pinned"

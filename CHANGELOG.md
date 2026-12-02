@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- AIPE-PCB-Agent `v0.2.1` is graduated, with two recorded exceptions
+  (`docs/graduation.md`).
+- AIPE-Electrical-Design `v0.3.0`, AIPE-Simulation-Skills `v0.3.0` and
+  AIPE-Magnetics-Database `v0.4.0` replace `v0.2.0`, `v0.2.1` and `v0.3.0`. Five
+  capability ids moved from Simulation-Skills to Electrical-Design; two ids of
+  Magnetics-Database were renamed.
+
 ## 0.2.0 — 2026-12-01
 
 - Manifest schema: `compatibility.core`, `compatibility.engineering_state` and the
