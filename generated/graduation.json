@@ -21,15 +21,15 @@
       "stage": "graduated"
     },
     "aipe.doc": {
-      "commit": "9d2863378d176e5228efed4a1eb88eb8859c0e26",
+      "commit": "543d5e6a1c264cac2a81992900104fffc32e964e",
       "group": "periphery",
-      "repository": "https://github.com/FulongLi/AIPE-Doc",
+      "repository": "https://github.com/AIPE-Labs/AIPE-Doc",
       "stage": "incubating"
     },
     "aipe.electrical-design": {
-      "commit": "14cd9f90d942b16e8281449338cde05968b6c8a2",
+      "commit": "028780ad3a18c8a61648b6adf0619a56d8c7df0a",
       "group": "design-flow",
-      "release": "v0.3.0",
+      "release": "v0.4.0",
       "repository": "https://github.com/AIPE-Labs/AIPE-Electrical-Design",
       "stage": "graduated"
     },

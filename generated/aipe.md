@@ -20,7 +20,7 @@ The same information is machine-readable in `graduation.json`.
 | --- | --- | --- | --- | --- | --- |
 | AIPE CAD Agent (`aipe.cad-agent`) | tool | prototype | none | `v0.2.0` | [Repository](https://github.com/AIPE-Labs/AIPE-CAD-Agent) |
 | AIPE Core (`aipe.core`) | standard | prototype | native | `v0.2.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Core) |
-| AIPE Electrical Design (`aipe.electrical-design`) | tool | prototype | mapped | `v0.3.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Electrical-Design) |
+| AIPE Electrical Design (`aipe.electrical-design`) | tool | prototype | mapped | `v0.4.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Electrical-Design) |
 | AIPE Field Simulation (`aipe.field-simulation`) | tool | prototype | mapped | `v0.2.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Field-Simulation) |
 | AIPE Magnetics Database (`aipe.magnetics-database`) | tool | prototype | native | `v0.4.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Magnetics-Database) |
 | AIPE Magnetics Design (`aipe.magnetics-design`) | tool | prototype | native | `v0.4.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Magnetics-Design) |
@@ -38,7 +38,7 @@ The same information is machine-readable in `graduation.json`.
 | Capability | Type | Maturity | Integration | Release | Canonical repository |
 | --- | --- | --- | --- | --- | --- |
 | AIPE Academy (`aipe.academy`) | education | prototype | mapped | untagged | [Repository](https://github.com/FulongLi/AIPE-Academy) |
-| AIPE Doc (`aipe.doc`) | presentation | prototype | none | untagged | [Repository](https://github.com/FulongLi/AIPE-Doc) |
+| AIPE Doc (`aipe.doc`) | presentation | prototype | none | untagged | [Repository](https://github.com/AIPE-Labs/AIPE-Doc) |
 | AIPE IEEE Paper Agent (`aipe.ieee-paper-agent`) | agent | usable | mapped | untagged | [Repository](https://github.com/FulongLi/AIPE-IEEE-Paper-Agent) |
 | Open Engineering Tool Catalogue (`aipe.open-source-catalogue`) | catalogue | usable | none | untagged | [Repository](https://github.com/FulongLi/awesome-open-source-power-electronics) |
 | AIPE Labs Presentation (`aipe.presentation`) | presentation | prototype | none | untagged | [Repository](https://github.com/FulongLi/Spirit-Connect-AIPE-Labs) |
@@ -98,9 +98,9 @@ Licence: `MIT`. Validation: `tested`.
 
 Circuit-level design of power converters, one unit per topology, packaged as aipe_electrical. For the dual active bridge with single-phase-shift modulation: the lossless analytical model, the executed ngspice switching simulation (ideal Level 1 and behavioural Level 2), the digital control baseline (modulator, cycle-averaged plant, PI and 2P2Z loops) and a cross-check of the analytical against the simulated results. Also CCM DC-DC sizing and first-order buck losses. The simulation and control code was moved here from AIPE-Simulation-Skills 0.2.1 in v0.3.0. Formerly the AIPE Design Agent (id aipe.design-agent); the legacy PEA application was retired in v0.2.0 (last revision: commit e19baaf).
 
-Stage: **graduated**, release `v0.3.0`. Group: design flow.
+Stage: **graduated**, release `v0.4.0`. Group: design flow.
 
-Capabilities: dab-sps-analysis, dab-sps-design-sweep, dcdc-ccm-sizing, buck-loss-first-order, switching-circuit-simulation, averaged-control-analysis, dab-switching-circuit-generation, waveform-analysis-engine, solver-tool-qualification.
+Capabilities: dab-sps-analysis, dab-sps-design-sweep, dcdc-ccm-sizing, buck-loss-first-order, switching-circuit-simulation, averaged-control-analysis, dab-switching-circuit-generation, waveform-analysis-engine, solver-tool-qualification, component-stress-production.
 
 Licence: `MIT`. Validation: `tested`.
 
@@ -108,22 +108,24 @@ Licence: `MIT`. Validation: `tested`.
 - [Python](https://www.python.org/): open_source; required; interfaces: cli, python.
 - Limitation: The SPS model assumes ideal switches, zero dead time, stiff DC ports, an ideal transformer with negligible magnetising current and no losses; \|phi\| &lt;= pi/2.
 - Limitation: ZVS results are necessary current-direction conditions of the lossless model, not charge-based ZVS verification.
-- Limitation: One modulation scheme (single phase shift) and one topology (dual active bridge). The analytical model neglects the magnetising current unless a magnetising inductance is passed - without it, at the 10 kW point with L_m = 1 mH, the simulated secondary switching current is 14 % above the analytical value (docs/validation.md). The design sweep never includes it.
+- Limitation: One modulation scheme (single phase shift) and one topology (dual active bridge). The analytical model neglects the magnetising current unless a magnetising inductance is passed - without it, at the 10 kW point with L_m = 1 mH, the simulated secondary switching current is 14 % above the analytical value (docs/validation.md).
+- Limitation: Component Stress from the analytical model marks every switching event as decided from the current direction (a necessary condition); only the reduction of a Level 2 run reads soft or hard from the drain-source voltage. Steady state only.
 - Limitation: Solver tests execute on every push against the ngspice package of the GitHub Ubuntu runner (ngspice 45.2 on 2026-12-01; 42 on Ubuntu 24.04) and CI fails if one is skipped; locally they are skipped when ngspice is absent. The simulated models are Level 1 ideal and Level 2 behavioural with datasheet-sourced or assumed parameters; no manufacturer SPICE model has been executed and there is no comparison with another simulator or with a measurement.
 - Limitation: The control baseline is a host-side model on a lossless cycle-averaged plant - no firmware was built, no loop gain was measured, and the loop margins are model margins.
 - Limitation: CCM sizing uses the small-ripple approximation with ESR/ESL neglected; the buck loss estimate omits gate drive, Coss, reverse recovery, dead time and core loss.
 - Limitation: The design-space sweep screens the electrical operating point only; losses, magnetics, thermal behaviour and cost are not modelled.
 - Limitation: Mapping of results into Core engineering state is performed by the AIPE-Workflows adapter; this package emits unit-tagged quantities, not engineering-state documents.
 - Limitation: Thermal models formerly under pea.thermal are provided by AIPE-Thermal-Design (aipe_thermal), not by this package.
-- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/14cd9f90d942b16e8281449338cde05968b6c8a2/README.md)
-- [Documentation: AGENTS.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/14cd9f90d942b16e8281449338cde05968b6c8a2/AGENTS.md)
-- [Documentation: docs/models.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/14cd9f90d942b16e8281449338cde05968b6c8a2/docs/models.md)
-- [Documentation: docs/dab-simulation-models.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/14cd9f90d942b16e8281449338cde05968b6c8a2/docs/dab-simulation-models.md)
-- [Documentation: docs/dab-control.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/14cd9f90d942b16e8281449338cde05968b6c8a2/docs/dab-control.md)
-- [Documentation: docs/waveform-dataset.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/14cd9f90d942b16e8281449338cde05968b6c8a2/docs/waveform-dataset.md)
-- [Documentation: docs/validation.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/14cd9f90d942b16e8281449338cde05968b6c8a2/docs/validation.md)
-- [Documentation: docs/migration.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/14cd9f90d942b16e8281449338cde05968b6c8a2/docs/migration.md)
-- [Documentation: CHANGELOG.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/14cd9f90d942b16e8281449338cde05968b6c8a2/CHANGELOG.md)
+- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/028780ad3a18c8a61648b6adf0619a56d8c7df0a/README.md)
+- [Documentation: AGENTS.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/028780ad3a18c8a61648b6adf0619a56d8c7df0a/AGENTS.md)
+- [Documentation: docs/models.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/028780ad3a18c8a61648b6adf0619a56d8c7df0a/docs/models.md)
+- [Documentation: docs/component-stress.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/028780ad3a18c8a61648b6adf0619a56d8c7df0a/docs/component-stress.md)
+- [Documentation: docs/dab-simulation-models.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/028780ad3a18c8a61648b6adf0619a56d8c7df0a/docs/dab-simulation-models.md)
+- [Documentation: docs/dab-control.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/028780ad3a18c8a61648b6adf0619a56d8c7df0a/docs/dab-control.md)
+- [Documentation: docs/waveform-dataset.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/028780ad3a18c8a61648b6adf0619a56d8c7df0a/docs/waveform-dataset.md)
+- [Documentation: docs/validation.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/028780ad3a18c8a61648b6adf0619a56d8c7df0a/docs/validation.md)
+- [Documentation: docs/migration.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/028780ad3a18c8a61648b6adf0619a56d8c7df0a/docs/migration.md)
+- [Documentation: CHANGELOG.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/028780ad3a18c8a61648b6adf0619a56d8c7df0a/CHANGELOG.md)
 
 ## AIPE Field Simulation
 
@@ -424,15 +426,15 @@ Stage: **incubating**, no tagged release pinned. Group: periphery.
 
 Capabilities: engineering-document-templates, html-report-presentation.
 
-Licence: `NOASSERTION`. Validation: `schema_validated`.
+Licence: `MIT`. Validation: `schema_validated`.
 
 - [Node.js](https://nodejs.org/): open_source; optional; interfaces: cli.
 - Limitation: check.mjs validates local links, ids and language pairs of the shipped templates; it does not validate engineering content.
 - Limitation: PDF export relies on the browser print engine; no automated PDF generation is included.
 - Limitation: Repository content has no declared licence (NOASSERTION); brand assets are AIPE Labs material.
-- [Documentation: README.md](https://github.com/FulongLi/AIPE-Doc/blob/9d2863378d176e5228efed4a1eb88eb8859c0e26/README.md)
-- [Documentation: docs/guide.html](https://github.com/FulongLi/AIPE-Doc/blob/9d2863378d176e5228efed4a1eb88eb8859c0e26/docs/guide.html)
-- [Documentation: templates/report-engineering.html](https://github.com/FulongLi/AIPE-Doc/blob/9d2863378d176e5228efed4a1eb88eb8859c0e26/templates/report-engineering.html)
+- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Doc/blob/543d5e6a1c264cac2a81992900104fffc32e964e/README.md)
+- [Documentation: docs/guide.html](https://github.com/AIPE-Labs/AIPE-Doc/blob/543d5e6a1c264cac2a81992900104fffc32e964e/docs/guide.html)
+- [Documentation: templates/report-engineering.html](https://github.com/AIPE-Labs/AIPE-Doc/blob/543d5e6a1c264cac2a81992900104fffc32e964e/templates/report-engineering.html)
 
 ## AIPE IEEE Paper Agent
 

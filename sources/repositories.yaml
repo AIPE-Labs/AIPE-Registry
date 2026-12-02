@@ -26,9 +26,9 @@ repositories:
   - {id: aipe.presentation, repository: 'https://github.com/FulongLi/Spirit-Connect-AIPE-Labs', ref: 5662ca2c56e77d8382ea7cfedcb9e63105219800, state: pinned, path: aipe.yaml, group: periphery}
   - {id: aipe.open-source-catalogue, repository: 'https://github.com/FulongLi/awesome-open-source-power-electronics', ref: refs/pull/1/head, state: pending_pr, path: aipe.yaml, group: periphery}
   - {id: aipe.workflows, repository: 'https://github.com/AIPE-Labs/AIPE-Workflows', ref: 436d5dc8c1d6589d8380f4667e389a834fbf6e53, state: pinned, path: aipe.yaml, stage: graduated, release: v0.3.0}
-  - {id: aipe.doc, repository: 'https://github.com/FulongLi/AIPE-Doc', ref: 9d2863378d176e5228efed4a1eb88eb8859c0e26, state: pinned, path: aipe.yaml, group: periphery}
+  - {id: aipe.doc, repository: 'https://github.com/AIPE-Labs/AIPE-Doc', ref: 543d5e6a1c264cac2a81992900104fffc32e964e, state: pinned, path: aipe.yaml, group: periphery}
   - {id: aipe.field-simulation, repository: 'https://github.com/AIPE-Labs/AIPE-Field-Simulation', ref: 8c095c4b86af401ffaaf90324ee03cb42bc73371, state: pinned, path: aipe.yaml, stage: graduated, release: v0.2.0}
   - {id: aipe.cad-agent, repository: 'https://github.com/AIPE-Labs/AIPE-CAD-Agent', ref: a50d311b25c278e831e698a6731b33b7bf2e4e43, state: pinned, path: aipe.yaml, stage: graduated, release: v0.2.0}
   - {id: aipe.pcb-agent, repository: 'https://github.com/AIPE-Labs/AIPE-PCB-Agent', ref: 2d2f539e2bf4c0e3d98a116f4f208ad29ea43942, state: pinned, path: aipe.yaml, stage: graduated, release: v0.2.1}
-  - {id: aipe.electrical-design, repository: 'https://github.com/AIPE-Labs/AIPE-Electrical-Design', ref: 14cd9f90d942b16e8281449338cde05968b6c8a2, state: pinned, path: aipe.yaml, stage: graduated, release: v0.3.0}
+  - {id: aipe.electrical-design, repository: 'https://github.com/AIPE-Labs/AIPE-Electrical-Design', ref: 028780ad3a18c8a61648b6adf0619a56d8c7df0a, state: pinned, path: aipe.yaml, stage: graduated, release: v0.4.0}
   - {id: aipe.thermal-design, repository: 'https://github.com/AIPE-Labs/AIPE-Thermal-Design', ref: 84ad530aef29f2f9d0dcdc256881b40585f4be9d, state: pinned, path: aipe.yaml, stage: graduated, release: v0.3.0}

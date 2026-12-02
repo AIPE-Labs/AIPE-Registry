@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- AIPE-Doc is indexed at its AIPE-Labs address, now MIT-licensed; it stays incubating.
+- AIPE-Electrical-Design `v0.4.0` replaces `v0.3.0`.
+
 ## 0.2.1 — 2026-12-02
 
 - Validation of explicitly passed manifests (`validate.py a.yaml core.yaml`): with no
