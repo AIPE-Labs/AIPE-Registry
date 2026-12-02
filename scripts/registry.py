@@ -117,11 +117,13 @@ def group_of(provenance):
 
 
 def core_lines(entry):
-    """Contract lines served by the Core entry: from its pinned release, else from its own manifest."""
+    """Contract lines served by the Core entry: from its pinned release, else from the line its manifest declares."""
     release = (entry.get("provenance") or {}).get("release")
     if release:
         return CORE_SERVES.get(".".join(release.removeprefix("v").split(".")[:2]), ())
-    return (entry["manifest"]["compatibility"]["core"],)
+    # Explicit manifests carry no release (a repository validating itself next to a Core checkout). The line Core
+    # declares for itself then stands in for its release line and goes through the same table.
+    return CORE_SERVES.get(entry["manifest"]["compatibility"]["core"].removesuffix(".x"), ())
 RELEASE_TAG = r"v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?"
 
 

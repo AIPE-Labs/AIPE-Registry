@@ -31,7 +31,10 @@ as follows:
 - The indexed AIPE-Core release decides which lines are served. Core 0.1 serves
   `0.1.x`; Core 0.2 ships the 0.1.0 schemas frozen and serves `0.1.x` and `0.2.x`.
   The table is `CORE_SERVES` in `scripts/registry.py`; a Core release line that is
-  not in it serves nothing, so the table has to be extended on purpose.
+  not in it serves nothing, so the table has to be extended on purpose. When
+  manifests are passed to `validate.py` explicitly there is no pinned release, and
+  the line Core declares in its own `compatibility.core` is looked up in the same
+  table instead.
 - `compatibility.core` must be a served line (error `unserved_contract_line`).
 - A dependency on `aipe.core` must name a served line and the same line as
   `compatibility.core` (error `dependency_conflict`).

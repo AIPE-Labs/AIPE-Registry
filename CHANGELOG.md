@@ -1,7 +1,16 @@
 # Changelog
 
-## Unreleased
+## 0.2.1 — 2026-12-02
 
+- Validation of explicitly passed manifests (`validate.py a.yaml core.yaml`): with no
+  pinned release to go by, the line AIPE-Core declares in its own manifest is now
+  looked up in the same table as a release line, so a Core that declares `0.2.x`
+  serves `0.1.x` and `0.2.x`. It used to be taken literally as the only served
+  line. The index build and `refresh.py` were not affected.
+- AIPE-Registry's own record is pinned at `v0.2.0`.
+- AIPE-Thermal-Design `v0.3.0`, AIPE-Semiconductor-Database `v3.3.0` and
+  AIPE-Magnetics-Design `v0.4.0` replace `v0.2.0`, `v3.2.0` and `v0.3.0`.
+  Semiconductor-Database is the first capability on contract line `0.2.x`.
 - AIPE-PCB-Agent `v0.2.1` is graduated, with two recorded exceptions
   (`docs/graduation.md`).
 - AIPE-Electrical-Design `v0.3.0`, AIPE-Simulation-Skills `v0.3.0` and

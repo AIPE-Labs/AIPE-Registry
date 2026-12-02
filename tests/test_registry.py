@@ -1,6 +1,7 @@
 import copy
 import datetime as dt
 import json
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -325,6 +326,7 @@ def core_and(manifest, core_release=None, **dependent):
     """A Core entry (optionally pinned at a release) and one dependent manifest."""
     core = copy.deepcopy(manifest)
     core.update(id="aipe.core", name="Core", repository="https://github.com/AIPE-Labs/AIPE-Core", dependencies=[])
+    core["compatibility"].update(core=dependent.get("core_line", "0.1.x"))
     other = copy.deepcopy(manifest)
     line = dependent.get("line", "0.1.x")
     other["compatibility"].update(core=line, engineering_state=line)
@@ -353,9 +355,11 @@ def test_core_release_decides_which_contract_lines_are_served(manifest):
     assert codes(core_and(manifest, "v0.2.3", line="0.2.x")) == set()
     # A Core release line the Registry does not know serves nothing: fail closed until the table is extended.
     assert codes(core_and(manifest, "v0.3.0", line="0.2.x")) == {"unserved_contract_line", "dependency_conflict"}
-    # Without a pinned release the Core manifest's own line is the only one served.
+    # Without a pinned release the line Core declares for itself stands in for its release line.
     assert codes(core_and(manifest, None, line="0.1.x")) == set()
     assert codes(core_and(manifest, None, line="0.2.x")) == {"unserved_contract_line", "dependency_conflict"}
+    assert codes(core_and(manifest, None, line="0.1.x", core_line="0.2.x")) == set()
+    assert codes(core_and(manifest, None, line="0.2.x", core_line="0.2.x")) == set()
 
 
 def test_core_dependency_must_match_the_declared_compatibility_line(manifest):
@@ -414,4 +418,6 @@ def test_release_notes_pick_the_newest_released_section():
     assert release_notes.newest("# Changelog\n\n## Unreleased\n\n- pending\n") == (None, None)
     checked_in, _ = release_notes.newest((ROOT / "CHANGELOG.md").read_text(encoding="utf-8"))
     schema_id = json.loads((ROOT / "schema/capability-manifest.schema.json").read_text())["$id"]
-    assert f"/AIPE-Registry/v{checked_in}/" in schema_id, "the schema $id names the release that ships it"
+    released = set(re.findall(r"^## (\d+\.\d+\.\d+)", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"), re.M))
+    named = re.search(r"/AIPE-Registry/v(\d+\.\d+\.\d+)/", schema_id).group(1)
+    assert named in released and checked_in in released, "the schema $id names the release in which the schema last changed"
