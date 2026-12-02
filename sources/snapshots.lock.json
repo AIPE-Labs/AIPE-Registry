@@ -144,15 +144,15 @@
       "state": "pending_pr"
     },
     {
-      "commit": "b0e0710085e3f9d6dc622b52a774f7630633334d",
-      "committed_at": "2026-10-22T15:24:26+01:00",
+      "commit": "2d2f539e2bf4c0e3d98a116f4f208ad29ea43942",
+      "committed_at": "2026-12-01T16:57:04+00:00",
       "id": "aipe.pcb-agent",
       "manifest_dirty": false,
       "origin": "local_checkout",
       "path": "aipe.yaml",
-      "ref": "b0e0710085e3f9d6dc622b52a774f7630633334d",
-      "repository": "https://github.com/FulongLi/AIPE-PCB-Agent",
-      "sha256": "6e81baa1a6b229623b9d199fa021e1f05d9ccd921017923d81ecbe90426289e6",
+      "ref": "2d2f539e2bf4c0e3d98a116f4f208ad29ea43942",
+      "repository": "https://github.com/AIPE-Labs/AIPE-PCB-Agent",
+      "sha256": "a9d1b876f1e7a0a9ef454a4592db29720cbb568dc46d7f52d9641de30e0d8b60",
       "snapshot": "snapshots/aipe.pcb-agent.yaml",
       "state": "pinned"
     },
@@ -243,16 +243,16 @@
       "state": "pinned"
     },
     {
-      "commit": "8e1438d65e4d955e61b3411ba49abf63ba25b8db",
-      "committed_at": "2026-11-28T20:50:47+00:00",
+      "commit": "436d5dc8c1d6589d8380f4667e389a834fbf6e53",
+      "committed_at": "2026-11-30T14:08:36+00:00",
       "id": "aipe.workflows",
       "manifest_dirty": false,
       "origin": "local_checkout",
       "path": "aipe.yaml",
-      "ref": "8e1438d65e4d955e61b3411ba49abf63ba25b8db",
-      "release": "v0.2.1",
+      "ref": "436d5dc8c1d6589d8380f4667e389a834fbf6e53",
+      "release": "v0.3.0",
       "repository": "https://github.com/AIPE-Labs/AIPE-Workflows",
-      "sha256": "6c7f006d84722c44ab38e5f22720a8314de20d0a5bee642f1dd822f0860a78ee",
+      "sha256": "ee9a10419494886dbf767d5c6c3ffdb9e82fd456991e5a8e50dec0e6e5790f67",
       "snapshot": "snapshots/aipe.workflows.yaml",
       "stage": "graduated",
       "state": "pinned"

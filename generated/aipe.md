@@ -21,7 +21,7 @@ The same information is machine-readable in `graduation.json`.
 | AIPE Semiconductor Database (`aipe.semiconductor-database`) | database | usable | mapped | `v3.2.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database) |
 | AIPE Simulation Skills (`aipe.simulation-skills`) | skill_collection | usable | mapped | `v0.2.1` | [Repository](https://github.com/AIPE-Labs/AIPE-Simulation-Skills) |
 | AIPE Thermal Design (`aipe.thermal-design`) | tool | prototype | mapped | `v0.2.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Thermal-Design) |
-| AIPE Workflows (`aipe.workflows`) | agent | prototype | native | `v0.2.1` | [Repository](https://github.com/AIPE-Labs/AIPE-Workflows) |
+| AIPE Workflows (`aipe.workflows`) | agent | prototype | native | `v0.3.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Workflows) |
 
 ## Incubating capabilities
 
@@ -31,7 +31,7 @@ The same information is machine-readable in `graduation.json`.
 | AIPE Doc (`aipe.doc`) | presentation | prototype | none | untagged | [Repository](https://github.com/FulongLi/AIPE-Doc) |
 | AIPE IEEE Paper Agent (`aipe.ieee-paper-agent`) | agent | usable | mapped | untagged | [Repository](https://github.com/FulongLi/AIPE-IEEE-Paper-Agent) |
 | Open Engineering Tool Catalogue (`aipe.open-source-catalogue`) | catalogue | usable | none | untagged | [Repository](https://github.com/FulongLi/awesome-open-source-power-electronics) |
-| AIPE PCB Agent (`aipe.pcb-agent`) | agent | prototype | mapped | untagged | [Repository](https://github.com/FulongLi/AIPE-PCB-Agent) |
+| AIPE PCB Agent (`aipe.pcb-agent`) | agent | prototype | mapped | untagged | [Repository](https://github.com/AIPE-Labs/AIPE-PCB-Agent) |
 | AIPE Labs Presentation (`aipe.presentation`) | presentation | prototype | none | untagged | [Repository](https://github.com/FulongLi/Spirit-Connect-AIPE-Labs) |
 | AIPE Sketcher (`aipe.sketch`) | tool | usable | mapped | untagged | [Repository](https://github.com/FulongLi/AIPE-Sketcher) |
 
@@ -313,7 +313,7 @@ Licence: `MIT`. Validation: `tested`.
 
 System-level engineering workflow engine executing typed, checkpointed task graphs over AIPE specialist capabilities (electrical, thermal and magnetics design, simulation skills, semiconductor and magnetics databases, field simulation, CAD and PCB agents), with local tool qualification, Engineering State provenance, cross-module feedback iterations, verification gates and report assembly; first benchmark is the simulation-driven 10 kW dual-active-bridge converter.
 
-Stage: **graduated**, release `v0.2.1`.
+Stage: **graduated**, release `v0.3.0`.
 
 Capabilities: engineering-workflow-execution, workflow-task-graph, capability-discovery-client, environment-tool-qualification, engineering-state-provenance, verification-gate-ledger, engineering-report-assembly, workflow-run-comparison.
 
@@ -325,19 +325,20 @@ Licence: `MIT`. Validation: `tested`.
 - [KiCad](https://www.kicad.org/): open_source; optional; interfaces: cli.
 - [ngspice](https://ngspice.sourceforge.io/): open_source; optional; interfaces: cli.
 - [Python](https://www.python.org/): open_source; required; interfaces: cli, python.
-- Limitation: Continuous integration executes 9 of the 14 DAB tasks on a clean Linux runner against tagged releases (requirements, analytical SPS, ngspice Levels 1 and 2 with the convergence check, control baseline, waveform-informed magnetics, device screening and losses, cooling comparison and heat-sink screening). The Gmsh/Elmer FEM, FreeCAD geometry and KiCad ERC/DRC tasks depend on capabilities that have no tagged release yet; in CI they are reported as not executed. Their only evidence is the run recorded on one Windows machine on 2026-10-21 (examples/dab-10kw/results), which has not been reproduced elsewhere.
+- Limitation: Continuous integration executes 13 of the 14 DAB tasks on a clean Linux runner against tagged releases (requirements, analytical SPS, ngspice Levels 1 and 2 with the convergence check, control baseline, waveform-informed magnetics, device screening and losses, cooling comparison and heat-sink screening, Gmsh/Elmer window and heat-sink FEM, FreeCAD transformer and heat-sink geometry). The KiCad ERC/DRC task depends on AIPE-PCB-Agent, which has no tagged release; in CI it is reported as not executed. Its only evidence is the run recorded on one Windows machine on 2026-10-21 (examples/dab-10kw/results). It checks boards generated beforehand and is not driven by this run's design data.
+- Limitation: Elmer FEM in CI is a rolling nightly package that cannot be pinned; its version is recorded with every run and the FEM results are checked within the mesh-convergence spread, not bit for bit.
 - Limitation: CFD, manufacturer SPICE models (Level 3), measurement and hardware stages are not part of the task graph.
 - Limitation: Specialist results are analytical correlations, manufacturer data or executed numerical models with stated validity ranges; none is a measured value.
 - Limitation: A completed workflow run establishes software and simulation gates only; engineering review, experimental measurement and hardware qualification are separate statuses that this engine never asserts.
 - Limitation: Capability discovery reads manifests as data; it does not execute connectors or install software.
-- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/8e1438d65e4d955e61b3411ba49abf63ba25b8db/README.md)
-- [Documentation: AGENTS.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/8e1438d65e4d955e61b3411ba49abf63ba25b8db/AGENTS.md)
-- [Documentation: docs/usage.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/8e1438d65e4d955e61b3411ba49abf63ba25b8db/docs/usage.md)
-- [Documentation: docs/reproducibility.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/8e1438d65e4d955e61b3411ba49abf63ba25b8db/docs/reproducibility.md)
-- [Documentation: docs/architecture.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/8e1438d65e4d955e61b3411ba49abf63ba25b8db/docs/architecture.md)
-- [Documentation: docs/execution-envelope.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/8e1438d65e4d955e61b3411ba49abf63ba25b8db/docs/execution-envelope.md)
-- [Documentation: src/aipe_workflows/definitions/converter_dab/README.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/8e1438d65e4d955e61b3411ba49abf63ba25b8db/src/aipe_workflows/definitions/converter_dab/README.md)
-- [Documentation: examples/dab-10kw/README.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/8e1438d65e4d955e61b3411ba49abf63ba25b8db/examples/dab-10kw/README.md)
+- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/436d5dc8c1d6589d8380f4667e389a834fbf6e53/README.md)
+- [Documentation: AGENTS.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/436d5dc8c1d6589d8380f4667e389a834fbf6e53/AGENTS.md)
+- [Documentation: docs/usage.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/436d5dc8c1d6589d8380f4667e389a834fbf6e53/docs/usage.md)
+- [Documentation: docs/reproducibility.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/436d5dc8c1d6589d8380f4667e389a834fbf6e53/docs/reproducibility.md)
+- [Documentation: docs/architecture.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/436d5dc8c1d6589d8380f4667e389a834fbf6e53/docs/architecture.md)
+- [Documentation: docs/execution-envelope.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/436d5dc8c1d6589d8380f4667e389a834fbf6e53/docs/execution-envelope.md)
+- [Documentation: src/aipe_workflows/definitions/converter_dab/README.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/436d5dc8c1d6589d8380f4667e389a834fbf6e53/src/aipe_workflows/definitions/converter_dab/README.md)
+- [Documentation: examples/dab-10kw/README.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/436d5dc8c1d6589d8380f4667e389a834fbf6e53/examples/dab-10kw/README.md)
 
 ## AIPE Academy
 
@@ -424,19 +425,20 @@ Licence: `MIT`. Validation: `tested`.
 
 - [KiCad 10 (kicad-cli, pcbnew Python)](https://www.kicad.org/): open_source; required; interfaces: cli, python.
 - [Python](https://www.python.org/): open_source; required; interfaces: python, cli.
-- Limitation: Tested means: 392 host-side unit tests (unittest/pytest) plus native kicad-cli ERC/DRC runs recorded as hashed manifests under the examples; nothing has been fabricated, energised or measured.
+- Limitation: Tested means: the unit tests (pytest), run in CI both without KiCad and on a runner with KiCad 10 where no KiCad-dependent test may skip, plus the DAB boards regenerated from their requirement files in CI with native kicad-cli ERC/DRC; nothing has been fabricated, energised or measured.
 - Limitation: Zero native ERC/DRC findings are statements about the generated files under the recorded rule set; they establish neither electrical safety nor insulation compliance nor manufacturability. Insulation-coordination values are IEC 60664-1 reference inputs labelled to-be-reviewed.
 - Limitation: Routing is a deterministic grid-router proposal; incomplete routings are reported as unresolved connections and remain visible in the DRC reports (see docs/dab-10kw/review-report.md for the DAB-V1 status).
 - Limitation: Several pin tables and the controlCARD contact map of the DAB-V1 example are transcribed assumptions recorded in automation/dab_v1/parts.py and examples/dab-10kw/requirements/interfaces.yaml.
-- [Documentation: README.md](https://github.com/FulongLi/AIPE-PCB-Agent/blob/b0e0710085e3f9d6dc622b52a774f7630633334d/README.md)
-- [Documentation: docs/architecture.md](https://github.com/FulongLi/AIPE-PCB-Agent/blob/b0e0710085e3f9d6dc622b52a774f7630633334d/docs/architecture.md)
-- [Documentation: docs/agent-workflow.md](https://github.com/FulongLi/AIPE-PCB-Agent/blob/b0e0710085e3f9d6dc622b52a774f7630633334d/docs/agent-workflow.md)
-- [Documentation: docs/pcb-design-rules.md](https://github.com/FulongLi/AIPE-PCB-Agent/blob/b0e0710085e3f9d6dc622b52a774f7630633334d/docs/pcb-design-rules.md)
-- [Documentation: docs/knowledge-system.md](https://github.com/FulongLi/AIPE-PCB-Agent/blob/b0e0710085e3f9d6dc622b52a774f7630633334d/docs/knowledge-system.md)
-- [Documentation: docs/dab-10kw/architecture-review.md](https://github.com/FulongLi/AIPE-PCB-Agent/blob/b0e0710085e3f9d6dc622b52a774f7630633334d/docs/dab-10kw/architecture-review.md)
-- [Documentation: docs/dab-10kw/review-report.md](https://github.com/FulongLi/AIPE-PCB-Agent/blob/b0e0710085e3f9d6dc622b52a774f7630633334d/docs/dab-10kw/review-report.md)
-- [Documentation: examples/dab-10kw/README.md](https://github.com/FulongLi/AIPE-PCB-Agent/blob/b0e0710085e3f9d6dc622b52a774f7630633334d/examples/dab-10kw/README.md)
-- [Documentation: examples/sic-buck-400v-200v-5kw-v3/README.md](https://github.com/FulongLi/AIPE-PCB-Agent/blob/b0e0710085e3f9d6dc622b52a774f7630633334d/examples/sic-buck-400v-200v-5kw-v3/README.md)
+- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/2d2f539e2bf4c0e3d98a116f4f208ad29ea43942/README.md)
+- [Documentation: docs/architecture.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/2d2f539e2bf4c0e3d98a116f4f208ad29ea43942/docs/architecture.md)
+- [Documentation: docs/agent-workflow.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/2d2f539e2bf4c0e3d98a116f4f208ad29ea43942/docs/agent-workflow.md)
+- [Documentation: docs/pcb-design-rules.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/2d2f539e2bf4c0e3d98a116f4f208ad29ea43942/docs/pcb-design-rules.md)
+- [Documentation: docs/knowledge-system.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/2d2f539e2bf4c0e3d98a116f4f208ad29ea43942/docs/knowledge-system.md)
+- [Documentation: docs/agent-interface.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/2d2f539e2bf4c0e3d98a116f4f208ad29ea43942/docs/agent-interface.md)
+- [Documentation: docs/scope-and-limits.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/2d2f539e2bf4c0e3d98a116f4f208ad29ea43942/docs/scope-and-limits.md)
+- [Documentation: docs/dab-10kw/architecture-review.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/2d2f539e2bf4c0e3d98a116f4f208ad29ea43942/docs/dab-10kw/architecture-review.md)
+- [Documentation: docs/dab-10kw/review-report.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/2d2f539e2bf4c0e3d98a116f4f208ad29ea43942/docs/dab-10kw/review-report.md)
+- [Documentation: examples/dab-10kw/README.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/2d2f539e2bf4c0e3d98a116f4f208ad29ea43942/examples/dab-10kw/README.md)
 
 ## AIPE Labs Presentation
 
