@@ -119,16 +119,16 @@
       "state": "pinned"
     },
     {
-      "commit": "bce602a44e8fedcce921155d2010ca7354f52b0d",
-      "committed_at": "2026-12-02T11:12:59+00:00",
+      "commit": "856da9a3b0c52516892856d1ac74d366c1950175",
+      "committed_at": "2026-12-02T11:37:29+00:00",
       "id": "aipe.magnetics-design",
       "manifest_dirty": false,
       "origin": "local_checkout",
       "path": "aipe.yaml",
-      "ref": "bce602a44e8fedcce921155d2010ca7354f52b0d",
-      "release": "v0.4.0",
+      "ref": "856da9a3b0c52516892856d1ac74d366c1950175",
+      "release": "v0.5.0",
       "repository": "https://github.com/AIPE-Labs/AIPE-Magnetics-Design",
-      "sha256": "7e1c6fe125e349f2af22a6b97663b100a9f55be285c56844e8145101deecf69e",
+      "sha256": "fe21194f3a2821e76c17a46e9b88cb3e78d34d01f4eefbadd63f1f84413a4637",
       "snapshot": "snapshots/aipe.magnetics-design.yaml",
       "stage": "graduated",
       "state": "pinned"

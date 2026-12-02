@@ -1300,6 +1300,7 @@
         "docs/audit-v0.1.md",
         "docs/migration-v0.3.md",
         "docs/review-v0.3.0.md",
+        "docs/design-view.md",
         "docs/models.md",
         "docs/verification.md",
         "docs/api.md",
@@ -1428,7 +1429,7 @@
               "status": "reference-and-user-import"
             }
           ],
-          "package": "aipe-magnetics-design 0.4.0",
+          "package": "aipe-magnetics-design 0.5.0",
           "platforms": [
             "linux",
             "windows",
@@ -1473,7 +1474,7 @@
             "requires_registry_service": false
           },
           "verification_evidence": [
-            "src/aipe_magnetics_design/verification/evidence/v0.4.0.json"
+            "src/aipe_magnetics_design/verification/evidence/v0.5.0.json"
           ]
         }
       },
@@ -1658,9 +1659,9 @@
           "tests/mcp/test_server.py",
           "tests/integrations/test_core_roundtrip.py",
           "tests/plugins/test_packaging.py",
-          "docs/verification-report-v0.4.0.md",
-          "src/aipe_magnetics_design/verification/evidence/v0.4.0.json",
-          "docs/release-verification-v0.4.0.md",
+          "docs/verification-report-v0.5.0.md",
+          "src/aipe_magnetics_design/verification/evidence/v0.5.0.json",
+          "docs/release-verification-v0.5.0.md",
           ".github/workflows/ci.yml",
           "tests/test_database_integration.py"
         ],

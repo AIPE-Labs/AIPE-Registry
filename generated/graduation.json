@@ -54,9 +54,9 @@
       "stage": "graduated"
     },
     "aipe.magnetics-design": {
-      "commit": "bce602a44e8fedcce921155d2010ca7354f52b0d",
+      "commit": "856da9a3b0c52516892856d1ac74d366c1950175",
       "group": "design-flow",
-      "release": "v0.4.0",
+      "release": "v0.5.0",
       "repository": "https://github.com/AIPE-Labs/AIPE-Magnetics-Design",
       "stage": "graduated"
     },
