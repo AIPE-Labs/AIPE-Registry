@@ -19,13 +19,13 @@ The same information is machine-readable in `graduation.json`.
 | Capability | Type | Maturity | Integration | Release | Canonical repository |
 | --- | --- | --- | --- | --- | --- |
 | AIPE CAD Agent (`aipe.cad-agent`) | tool | prototype | none | `v0.2.0` | [Repository](https://github.com/AIPE-Labs/AIPE-CAD-Agent) |
-| AIPE Core (`aipe.core`) | standard | prototype | native | `v0.2.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Core) |
+| AIPE Core (`aipe.core`) | standard | prototype | native | `v0.2.1` | [Repository](https://github.com/AIPE-Labs/AIPE-Core) |
 | AIPE Electrical Design (`aipe.electrical-design`) | tool | prototype | mapped | `v0.4.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Electrical-Design) |
 | AIPE Field Simulation (`aipe.field-simulation`) | tool | prototype | mapped | `v0.2.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Field-Simulation) |
 | AIPE Magnetics Database (`aipe.magnetics-database`) | tool | prototype | native | `v0.4.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Magnetics-Database) |
 | AIPE Magnetics Design (`aipe.magnetics-design`) | tool | prototype | native | `v0.5.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Magnetics-Design) |
 | AIPE PCB Agent (`aipe.pcb-agent`) | agent | prototype | mapped | `v0.2.1` | [Repository](https://github.com/AIPE-Labs/AIPE-PCB-Agent) |
-| AIPE Registry (`aipe.registry`) | registry | prototype | none | `v0.2.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Registry) |
+| AIPE Registry (`aipe.registry`) | registry | prototype | none | `v0.2.1` | [Repository](https://github.com/AIPE-Labs/AIPE-Registry) |
 | AIPE Semiconductor Database (`aipe.semiconductor-database`) | database | usable | mapped | `v3.3.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database) |
 | AIPE Simulation Skills (`aipe.simulation-skills`) | skill_collection | usable | mapped | `v0.3.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Simulation-Skills) |
 | AIPE Thermal Design (`aipe.thermal-design`) | tool | prototype | mapped | `v0.3.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Thermal-Design) |
@@ -76,7 +76,7 @@ Licence: `MIT`. Validation: `tested`.
 
 Versioned SI Engineering State and Component Stress schemas, evidence conventions, validation package and semantic interoperability contracts.
 
-Stage: **graduated**, release `v0.2.0`. Group: design flow.
+Stage: **graduated**, release `v0.2.1`. Group: design flow.
 
 Capabilities: engineering-state-schema, component-stress-schema, engineering-evidence-contracts, offline-state-validation.
 
@@ -86,13 +86,13 @@ Licence: `MIT`. Validation: `tested`.
 - Limitation: Schema and semantic checks do not prove engineering correctness or authenticate artifacts.
 - Limitation: The checker resolves schemas from the files shipped with the package and never downloads them.
 - Limitation: The Component Stress examples are ideal-switch analytical fixtures, not designs.
-- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Core/blob/4aaf4d27aaab49ee23d286da5517ee5d5cc308cc/README.md)
-- [Documentation: docs/component-stress.md](https://github.com/AIPE-Labs/AIPE-Core/blob/4aaf4d27aaab49ee23d286da5517ee5d5cc308cc/docs/component-stress.md)
-- [Documentation: docs/adoption-guide.md](https://github.com/AIPE-Labs/AIPE-Core/blob/4aaf4d27aaab49ee23d286da5517ee5d5cc308cc/docs/adoption-guide.md)
-- [Documentation: docs/migration-0.2.md](https://github.com/AIPE-Labs/AIPE-Core/blob/4aaf4d27aaab49ee23d286da5517ee5d5cc308cc/docs/migration-0.2.md)
-- [Documentation: docs/metadata.md](https://github.com/AIPE-Labs/AIPE-Core/blob/4aaf4d27aaab49ee23d286da5517ee5d5cc308cc/docs/metadata.md)
-- [Documentation: docs/validation.md](https://github.com/AIPE-Labs/AIPE-Core/blob/4aaf4d27aaab49ee23d286da5517ee5d5cc308cc/docs/validation.md)
-- [Documentation: contracts/README.md](https://github.com/AIPE-Labs/AIPE-Core/blob/4aaf4d27aaab49ee23d286da5517ee5d5cc308cc/contracts/README.md)
+- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Core/blob/bd35d18fa8992112a0bd36db099b9c881165520b/README.md)
+- [Documentation: docs/component-stress.md](https://github.com/AIPE-Labs/AIPE-Core/blob/bd35d18fa8992112a0bd36db099b9c881165520b/docs/component-stress.md)
+- [Documentation: docs/adoption-guide.md](https://github.com/AIPE-Labs/AIPE-Core/blob/bd35d18fa8992112a0bd36db099b9c881165520b/docs/adoption-guide.md)
+- [Documentation: docs/migration-0.2.md](https://github.com/AIPE-Labs/AIPE-Core/blob/bd35d18fa8992112a0bd36db099b9c881165520b/docs/migration-0.2.md)
+- [Documentation: docs/metadata.md](https://github.com/AIPE-Labs/AIPE-Core/blob/bd35d18fa8992112a0bd36db099b9c881165520b/docs/metadata.md)
+- [Documentation: docs/validation.md](https://github.com/AIPE-Labs/AIPE-Core/blob/bd35d18fa8992112a0bd36db099b9c881165520b/docs/validation.md)
+- [Documentation: contracts/README.md](https://github.com/AIPE-Labs/AIPE-Core/blob/bd35d18fa8992112a0bd36db099b9c881165520b/contracts/README.md)
 
 ## AIPE Electrical Design
 
@@ -256,7 +256,7 @@ Licence: `MIT`. Validation: `tested`.
 
 Discover and validate canonical AIPE capabilities and publish reproducible machine-readable and Markdown indexes.
 
-Stage: **graduated**, release `v0.2.0`. Group: design flow.
+Stage: **graduated**, release `v0.2.1`. Group: design flow.
 
 Capabilities: capability-discovery, capability-manifest-validation, deterministic-registry-publication.
 
@@ -266,8 +266,8 @@ Licence: `MIT`. Validation: `tested`.
 - Limitation: Core and Engineering State version identifiers are recognized; Registry does not transform engineering states.
 - Limitation: Staging snapshots may precede upstream merge; inspect sources/snapshots.lock.json before deployment.
 - Limitation: Snapshot-only checks cannot verify repository-relative documentation existence; use --checkouts for that audit.
-- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/99bff86e7b1fe1aac85f9413a4fa9465c076670a/README.md)
-- [Documentation: CONTRIBUTING.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/99bff86e7b1fe1aac85f9413a4fa9465c076670a/CONTRIBUTING.md)
+- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/86c19ba8c5b5b5af0e3ab944e43e2933a5258c1c/README.md)
+- [Documentation: CONTRIBUTING.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/86c19ba8c5b5b5af0e3ab944e43e2933a5258c1c/CONTRIBUTING.md)
 
 ## AIPE Semiconductor Database
 

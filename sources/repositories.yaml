@@ -14,8 +14,8 @@ schema_version: 0.1.0
 # and HeatSinkOptimisation became AIPE-Thermal-Design (2026-10-21).
 # AIPE-Sketch was renamed AIPE-Sketcher (v0.2.0); the stable capability id aipe.sketch is unchanged.
 repositories:
-  - {id: aipe.core, repository: 'https://github.com/AIPE-Labs/AIPE-Core', ref: 4aaf4d27aaab49ee23d286da5517ee5d5cc308cc, state: pinned, path: aipe.yaml, stage: graduated, release: v0.2.0}
-  - {id: aipe.registry, repository: 'https://github.com/AIPE-Labs/AIPE-Registry', ref: 99bff86e7b1fe1aac85f9413a4fa9465c076670a, state: pinned, path: aipe.yaml, stage: graduated, release: v0.2.0}
+  - {id: aipe.core, repository: 'https://github.com/AIPE-Labs/AIPE-Core', ref: bd35d18fa8992112a0bd36db099b9c881165520b, state: pinned, path: aipe.yaml, stage: graduated, release: v0.2.1}
+  - {id: aipe.registry, repository: 'https://github.com/AIPE-Labs/AIPE-Registry', ref: 86c19ba8c5b5b5af0e3ab944e43e2933a5258c1c, state: pinned, path: aipe.yaml, stage: graduated, release: v0.2.1}
   - {id: aipe.magnetics-database, repository: 'https://github.com/AIPE-Labs/AIPE-Magnetics-Database', ref: 19237e14c3d0f3abe3228089b8b16330873078d3, state: pinned, path: aipe.yaml, stage: graduated, release: v0.4.0}
   - {id: aipe.semiconductor-database, repository: 'https://github.com/AIPE-Labs/AIPE-Semiconductor-Database', ref: 7c304eca818df8ce99c8e0fbaba6b94dc1b9c24b, state: pinned, path: aipe.yaml, stage: graduated, release: v3.3.0}
   - {id: aipe.magnetics-design, repository: 'https://github.com/AIPE-Labs/AIPE-Magnetics-Design', ref: 856da9a3b0c52516892856d1ac74d366c1950175, state: pinned, path: aipe.yaml, stage: graduated, release: v0.5.0}
