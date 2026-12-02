@@ -20,7 +20,7 @@ The same information is machine-readable in `graduation.json`.
 | --- | --- | --- | --- | --- | --- |
 | AIPE CAD Agent (`aipe.cad-agent`) | tool | prototype | none | `v0.2.0` | [Repository](https://github.com/AIPE-Labs/AIPE-CAD-Agent) |
 | AIPE Core (`aipe.core`) | standard | prototype | native | `v0.2.1` | [Repository](https://github.com/AIPE-Labs/AIPE-Core) |
-| AIPE Electrical Design (`aipe.electrical-design`) | tool | prototype | mapped | `v0.4.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Electrical-Design) |
+| AIPE Electrical Design (`aipe.electrical-design`) | tool | prototype | mapped | `v0.5.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Electrical-Design) |
 | AIPE Field Simulation (`aipe.field-simulation`) | tool | prototype | mapped | `v0.2.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Field-Simulation) |
 | AIPE Magnetics Database (`aipe.magnetics-database`) | tool | prototype | native | `v0.4.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Magnetics-Database) |
 | AIPE Magnetics Design (`aipe.magnetics-design`) | tool | prototype | native | `v0.5.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Magnetics-Design) |
@@ -96,11 +96,11 @@ Licence: `MIT`. Validation: `tested`.
 
 ## AIPE Electrical Design
 
-Circuit-level design of power converters, one unit per topology, packaged as aipe_electrical. For the dual active bridge with single-phase-shift modulation: the lossless analytical model, the executed ngspice switching simulation (ideal Level 1 and behavioural Level 2), the digital control baseline (modulator, cycle-averaged plant, PI and 2P2Z loops) and a cross-check of the analytical against the simulated results. Also CCM DC-DC sizing and first-order buck losses. The simulation and control code was moved here from AIPE-Simulation-Skills 0.2.1 in v0.3.0. Formerly the AIPE Design Agent (id aipe.design-agent); the legacy PEA application was retired in v0.2.0 (last revision: commit e19baaf).
+Circuit-level design of power converters, one unit per topology, packaged as aipe_electrical. For the dual active bridge with single-phase-shift modulation: the lossless analytical model, the executed ngspice switching simulation (ideal Level 1 and behavioural Level 2), the digital control baseline (modulator, cycle-averaged plant, PI and 2P2Z loops) and a cross-check of the analytical against the simulated results. For the three-phase two-level inverter with sine-triangle PWM (since v0.5.0): a switched ideal model with closed forms, the executed ngspice circuit with ideal elements, a cross-check and a dq current-loop design. Also CCM DC-DC sizing and first-order buck losses. The simulation and control code was moved here from AIPE-Simulation-Skills 0.2.1 in v0.3.0. Formerly the AIPE Design Agent (id aipe.design-agent); the legacy PEA application was retired in v0.2.0 (last revision: commit e19baaf).
 
-Stage: **graduated**, release `v0.4.0`. Group: design flow.
+Stage: **graduated**, release `v0.5.0`. Group: design flow.
 
-Capabilities: dab-sps-analysis, dab-sps-design-sweep, dcdc-ccm-sizing, buck-loss-first-order, switching-circuit-simulation, averaged-control-analysis, dab-switching-circuit-generation, waveform-analysis-engine, solver-tool-qualification, component-stress-production.
+Capabilities: dab-sps-analysis, dab-sps-design-sweep, dcdc-ccm-sizing, buck-loss-first-order, switching-circuit-simulation, averaged-control-analysis, dab-switching-circuit-generation, waveform-analysis-engine, solver-tool-qualification, component-stress-production, three-phase-inverter-spwm-analysis, three-phase-inverter-circuit-generation.
 
 Licence: `MIT`. Validation: `tested`.
 
@@ -108,7 +108,7 @@ Licence: `MIT`. Validation: `tested`.
 - [Python](https://www.python.org/): open_source; required; interfaces: cli, python.
 - Limitation: The SPS model assumes ideal switches, zero dead time, stiff DC ports, an ideal transformer with negligible magnetising current and no losses; \|phi\| &lt;= pi/2.
 - Limitation: ZVS results are necessary current-direction conditions of the lossless model, not charge-based ZVS verification.
-- Limitation: One modulation scheme (single phase shift) and one topology (dual active bridge). The analytical model neglects the magnetising current unless a magnetising inductance is passed - without it, at the 10 kW point with L_m = 1 mH, the simulated secondary switching current is 14 % above the analytical value (docs/validation.md).
+- Limitation: One modulation scheme per topology: single phase shift for the dual active bridge, sine-triangle PWM for the three-phase two-level inverter (no space-vector PWM, no dead time, no LCL filter; the inverter circuit runs in open loop and is nearly lossless on purpose, its current-loop baseline is a design on the averaged plant without a closed-loop switching simulation). The analytical DAB model neglects the magnetising current unless a magnetising inductance is passed - without it, at the 10 kW point with L_m = 1 mH, the simulated secondary switching current is 14 % above the analytical value (docs/validation.md).
 - Limitation: Component Stress from the analytical model marks every switching event as decided from the current direction (a necessary condition); only the reduction of a Level 2 run reads soft or hard from the drain-source voltage. Steady state only.
 - Limitation: Solver tests execute on every push against the ngspice package of the GitHub Ubuntu runner (ngspice 45.2 on 2026-12-01; 42 on Ubuntu 24.04) and CI fails if one is skipped; locally they are skipped when ngspice is absent. The simulated models are Level 1 ideal and Level 2 behavioural with datasheet-sourced or assumed parameters; no manufacturer SPICE model has been executed and there is no comparison with another simulator or with a measurement.
 - Limitation: The control baseline is a host-side model on a lossless cycle-averaged plant - no firmware was built, no loop gain was measured, and the loop margins are model margins.
@@ -116,16 +116,17 @@ Licence: `MIT`. Validation: `tested`.
 - Limitation: The design-space sweep screens the electrical operating point only; losses, magnetics, thermal behaviour and cost are not modelled.
 - Limitation: Mapping of results into Core engineering state is performed by the AIPE-Workflows adapter; this package emits unit-tagged quantities, not engineering-state documents.
 - Limitation: Thermal models formerly under pea.thermal are provided by AIPE-Thermal-Design (aipe_thermal), not by this package.
-- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/028780ad3a18c8a61648b6adf0619a56d8c7df0a/README.md)
-- [Documentation: AGENTS.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/028780ad3a18c8a61648b6adf0619a56d8c7df0a/AGENTS.md)
-- [Documentation: docs/models.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/028780ad3a18c8a61648b6adf0619a56d8c7df0a/docs/models.md)
-- [Documentation: docs/component-stress.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/028780ad3a18c8a61648b6adf0619a56d8c7df0a/docs/component-stress.md)
-- [Documentation: docs/dab-simulation-models.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/028780ad3a18c8a61648b6adf0619a56d8c7df0a/docs/dab-simulation-models.md)
-- [Documentation: docs/dab-control.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/028780ad3a18c8a61648b6adf0619a56d8c7df0a/docs/dab-control.md)
-- [Documentation: docs/waveform-dataset.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/028780ad3a18c8a61648b6adf0619a56d8c7df0a/docs/waveform-dataset.md)
-- [Documentation: docs/validation.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/028780ad3a18c8a61648b6adf0619a56d8c7df0a/docs/validation.md)
-- [Documentation: docs/migration.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/028780ad3a18c8a61648b6adf0619a56d8c7df0a/docs/migration.md)
-- [Documentation: CHANGELOG.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/028780ad3a18c8a61648b6adf0619a56d8c7df0a/CHANGELOG.md)
+- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/a0db5e010be4a20b42eea66431373ee9cfd573e9/README.md)
+- [Documentation: AGENTS.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/a0db5e010be4a20b42eea66431373ee9cfd573e9/AGENTS.md)
+- [Documentation: docs/models.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/a0db5e010be4a20b42eea66431373ee9cfd573e9/docs/models.md)
+- [Documentation: docs/component-stress.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/a0db5e010be4a20b42eea66431373ee9cfd573e9/docs/component-stress.md)
+- [Documentation: docs/three-phase-inverter.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/a0db5e010be4a20b42eea66431373ee9cfd573e9/docs/three-phase-inverter.md)
+- [Documentation: docs/dab-simulation-models.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/a0db5e010be4a20b42eea66431373ee9cfd573e9/docs/dab-simulation-models.md)
+- [Documentation: docs/dab-control.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/a0db5e010be4a20b42eea66431373ee9cfd573e9/docs/dab-control.md)
+- [Documentation: docs/waveform-dataset.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/a0db5e010be4a20b42eea66431373ee9cfd573e9/docs/waveform-dataset.md)
+- [Documentation: docs/validation.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/a0db5e010be4a20b42eea66431373ee9cfd573e9/docs/validation.md)
+- [Documentation: docs/migration.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/a0db5e010be4a20b42eea66431373ee9cfd573e9/docs/migration.md)
+- [Documentation: CHANGELOG.md](https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/a0db5e010be4a20b42eea66431373ee9cfd573e9/CHANGELOG.md)
 
 ## AIPE Field Simulation
 
