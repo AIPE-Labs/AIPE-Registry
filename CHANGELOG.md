@@ -4,7 +4,7 @@
 
 - AIPE-Doc is indexed at its AIPE-Labs address, now MIT-licensed; it stays incubating.
 - AIPE-Electrical-Design `v0.4.0` replaces `v0.3.0`.
-- AIPE-Magnetics-Design `v0.5.0` replaces `v0.4.0` (0.4.1 was merged but never tagged).
+- AIPE-Magnetics-Design `v0.5.0` replaces `v0.4.0`.
 
 ## 0.2.1 — 2026-12-02
 
