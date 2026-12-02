@@ -63,6 +63,22 @@ so work begun before the move is stranded on the old address.
       (DOI, document number with revision, or an archived URL), so that the
       exact file can be recognised again even though it is not stored.
 
+## Recorded exceptions
+
+A capability may graduate with a checklist item not fully met only when the
+exception is written down here with its reason and who accepted it.
+
+- **AIPE-PCB-Agent `v0.2.1`, "no large binaries".** Met for the working tree
+  (69 MB; the largest files are KiCad boards and STEP and Gerber exports of a few
+  MB each). Not met for the history: about 220 MB packed, including STEP exports
+  of 40 to 60 MB from earlier examples. Accepted by the planning session because
+  its review found no third-party material in the history and the owner chose
+  not to rewrite it.
+- **AIPE-PCB-Agent `v0.2.1`, scope of the capability.** The three DAB boards
+  pass ERC but are not fully routed (26, 23 and 61 open connections). The
+  capability generates routing candidates, not finished boards, and its status
+  stays experimental.
+
 ## Groups
 
 A source record may also carry `group: periphery`. It marks a capability that is
