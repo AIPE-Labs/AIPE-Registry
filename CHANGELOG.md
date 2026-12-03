@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- AIPE-Doc is indexed at its AIPE-Labs address, now MIT-licensed; it stays incubating.
+- AIPE-Electrical-Design `v0.5.0` replaces `v0.3.0`; it adds a three-phase inverter and moves to
+  contract line `0.2.x`.
+- AIPE-Magnetics-Design `v0.5.0` replaces `v0.4.0`.
+- AIPE-Core `v0.2.1` replaces `v0.2.0`; its manifest now declares contract line `0.2.x`.
+- AIPE-Registry's own record is pinned at `v0.2.1`.
+
 ## 0.2.1 — 2026-12-02
 
 - Validation of explicitly passed manifests (`validate.py a.yaml core.yaml`): with no

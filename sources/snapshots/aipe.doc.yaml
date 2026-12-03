@@ -6,8 +6,8 @@ domains: [power-engineering, power-electronics]
 description: AIPE-branded HTML document and slide templates (A4 and 16:9 print layouts) with shared stylesheets, a link/asset validator and a preview server; the engineering review package of AIPE-Workflows is rendered in the document layout.
 status: active
 maturity: prototype
-repository: https://github.com/FulongLi/AIPE-Doc
-license: NOASSERTION
+repository: https://github.com/AIPE-Labs/AIPE-Doc
+license: MIT
 capabilities: [engineering-document-templates, html-report-presentation]
 inputs:
   - name: report-data
