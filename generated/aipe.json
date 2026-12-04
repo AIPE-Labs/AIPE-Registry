@@ -1083,7 +1083,7 @@
             ],
             "python_api": "aipe_magnetics_database.api"
           },
-          "package": "aipe-magnetics-database 0.4.0",
+          "package": "aipe-magnetics-database 0.4.1",
           "platforms": [
             "linux",
             "windows",
@@ -1281,7 +1281,7 @@
         "magnetics-core-state-export"
       ],
       "compatibility": {
-        "core": "0.1.x",
+        "core": "0.2.x",
         "engineering_state": "0.1.x",
         "integration": "native"
       },
@@ -1317,7 +1317,7 @@
         {
           "id": "aipe.core",
           "optional": false,
-          "version": "0.1.x"
+          "version": "0.2.x"
         }
       ],
       "description": "Evidence-first magnetic component design: consumes AIPE-Magnetics-Database (data standard v0.2), loss and hysteresis models with per-capability verification evidence, inductor/transformer design calculations, local MCP server and standalone Codex / Claude Code plugins.",
@@ -1365,6 +1365,11 @@
               "family": "engineering",
               "maturity": "usable",
               "verification": "L2"
+            },
+            "aipe.magnetics.design_magnetic_slot": {
+              "family": "engineering",
+              "maturity": "prototype",
+              "notes": "no verification level claimed: one entry that dispatches on the slot of an AIPE-Core Component Stress record (two windings: waveform-informed transformer design; one winding: a gapped ferrite inductor on an E or ETD pair, or a ring-core powder inductor from the stored B-H curve, as the request names; the gapped design takes turns and ranking from a 2-D field solution that is an order of magnitude and has no independent reference; pytest-covered on the AIPE-Core example records; the manufacturer loss fits used for powder cores are not confirmed against a manufacturer document"
             },
             "aipe.magnetics.design_transformer": {
               "family": "engineering",
@@ -1457,7 +1462,7 @@
               "status": "reference-and-user-import"
             }
           ],
-          "package": "aipe-magnetics-design 0.5.0",
+          "package": "aipe-magnetics-design 0.6.0",
           "platforms": [
             "linux",
             "windows",
@@ -1502,7 +1507,7 @@
             "requires_registry_service": false
           },
           "verification_evidence": [
-            "src/aipe_magnetics_design/verification/evidence/v0.5.0.json"
+            "src/aipe_magnetics_design/verification/evidence/v0.6.0.json"
           ]
         }
       },
@@ -1687,9 +1692,9 @@
           "tests/mcp/test_server.py",
           "tests/integrations/test_core_roundtrip.py",
           "tests/plugins/test_packaging.py",
-          "docs/verification-report-v0.5.0.md",
-          "src/aipe_magnetics_design/verification/evidence/v0.5.0.json",
-          "docs/release-verification-v0.5.0.md",
+          "docs/verification-report-v0.6.0.md",
+          "src/aipe_magnetics_design/verification/evidence/v0.6.0.json",
+          "docs/release-verification-v0.6.0.md",
           ".github/workflows/ci.yml",
           "tests/test_database_integration.py"
         ],

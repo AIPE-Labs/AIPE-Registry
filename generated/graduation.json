@@ -14,9 +14,9 @@
       "stage": "graduated"
     },
     "aipe.core": {
-      "commit": "bd35d18fa8992112a0bd36db099b9c881165520b",
+      "commit": "eef13bfc8c93f049354f4701b799d1e9ca9a6d11",
       "group": "design-flow",
-      "release": "v0.2.1",
+      "release": "v0.2.2",
       "repository": "https://github.com/AIPE-Labs/AIPE-Core",
       "stage": "graduated"
     },
@@ -47,16 +47,16 @@
       "stage": "incubating"
     },
     "aipe.magnetics-database": {
-      "commit": "19237e14c3d0f3abe3228089b8b16330873078d3",
+      "commit": "84c86b7a688de5299e02dfa1ac5cac1ddb486241",
       "group": "design-flow",
-      "release": "v0.4.0",
+      "release": "v0.4.1",
       "repository": "https://github.com/AIPE-Labs/AIPE-Magnetics-Database",
       "stage": "graduated"
     },
     "aipe.magnetics-design": {
-      "commit": "856da9a3b0c52516892856d1ac74d366c1950175",
+      "commit": "d79ce92095bdcf5b890c000e1c9d6a152cad7919",
       "group": "design-flow",
-      "release": "v0.5.0",
+      "release": "v0.6.0",
       "repository": "https://github.com/AIPE-Labs/AIPE-Magnetics-Design",
       "stage": "graduated"
     },

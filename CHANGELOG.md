@@ -8,6 +8,8 @@
 - AIPE-Magnetics-Design `v0.5.0` replaces `v0.4.0`.
 - AIPE-Core `v0.2.1` replaces `v0.2.0`; its manifest now declares contract line `0.2.x`.
 - AIPE-Registry's own record is pinned at `v0.2.1`.
+- AIPE-Core `v0.2.2` and AIPE-Magnetics-Database `v0.4.1`, the first two AIPE packages on PyPI,
+  replace `v0.2.1` and `v0.4.0`. AIPE-Magnetics-Design `v0.6.0` replaces `v0.5.0`.
 
 ## 0.2.1 — 2026-12-02
 
