@@ -40,6 +40,14 @@ tasks:
 
 - `install` is one command that works from a clean environment. A capability that needs several commands
   writes them joined with `&&`; if it cannot be written, the field is left out.
+- `install` is an opaque command. The Registry and the weekly job do not care where the package comes from:
+  `pip install aipe-core` from PyPI and a `git+https://…@v0.2.1` URL are treated alike. The owner has
+  decided to publish to PyPI, starting with `aipe-core` and `aipe-magnetics-database`; a repository changes
+  its `install` line when its package is there, and nothing in the Registry changes.
+- A package that depends on another AIPE package installs in one line only when that dependency can be
+  resolved by the installer, in practice when both are on PyPI. Until then its honest `install` is the
+  several commands joined with `&&`, in dependency order (the AIPE-Magnetics-Design row of the worked
+  example is this case).
 - `tasks` are declared by the capability, in its own words, because a task phrase is a claim about what the
   capability is for and only its repository can make it. `next` is declared too.
 - The Registry also derives a second, weaker list of next steps: capabilities that declare a dependency on
@@ -57,8 +65,12 @@ pull request, so the result is reviewed like any other change. The index prints 
 command: "verified 2026-12-04" or "not verified".
 
 - A failure does not block the index. It changes one word on the page.
-- Rule for recommendation: the task table lists a capability under "how to start" only when `install` and
-  `self_test` are declared. Without them the cell is empty and says so.
+- Rule for recommendation: the task table shows a command under "how to start" only when `install` and
+  `self_test` are declared. A capability without them stays in the table, and its cell says what is
+  missing; it is never hidden.
+- For a data capability, `self_test` must prove that data are present, for example by looking up one known
+  record and failing when it is absent. A self-test that passes on an empty database is not accepted (the
+  AIPE-Semiconductor-Database row of the worked example is this case).
 - Cost, measured here on 2026-12-04 (table below): ten installs from tags took 4 to 14 s each, about 90 s in
   all, plus self-tests of a few seconds. One runner, a few minutes a week.
 - Limit: this proves that the package installs and answers, on Linux, with the Python of the runner. It does
@@ -141,10 +153,13 @@ command and a self-test that pass (the two databases), and one of those answers 
 Four more install in one command and lack only a self-test. Six cannot be started by one command, each for
 a reason that is now written down. That is the list of small pull requests decision 4 would schedule.
 
-## Open questions for the owner
+## Decisions taken
 
-1. Is "how to start" allowed to be empty in the published table, as above, or should a capability without
-   it be left out of the task table until it has one? The proposal shows them, empty.
-2. Weekly is proposed for the runnable check. Is a stale "verified" date of up to seven days acceptable?
-3. The semiconductor package answers with no data after a plain install. Should the rule require
-   `self_test` to prove that data are present, for data capabilities? Proposed: yes.
+The three questions this draft left open were put to the owner by the planning session, which relayed the
+answer on 2026-12-04; it was not given in this repository's own session.
+
+1. Capabilities whose "how to start" is empty are shown in the task table, and the cell says what is missing.
+2. The runnable check runs weekly; a "verified" date up to seven days old is acceptable.
+3. A data capability's `self_test` must prove that data are present.
+
+Implementation has not started and waits for the owner's agreement.
