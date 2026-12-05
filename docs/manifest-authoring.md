@@ -43,6 +43,46 @@ as follows:
   It does not stop the build, because repositories move from one line to the next
   one at a time; whether the two interoperate is for their own tests to show.
 
+## How to start, and tasks
+
+Both blocks are optional. They exist so that an agent reading the index can act without opening a README.
+The Registry prints them and never writes them.
+
+```yaml
+quickstart:
+  install: 'python -m pip install "aipe-magnetics-database[mcp]==0.4.1"'
+  requires: [python>=3.10]
+  self_test: aipe-magnetics-db-mcp --self-test
+  first_command: aipe-magnetics-db materials list
+  mcp: {command: aipe-magnetics-db-mcp, transport: stdio}
+  plugins:
+    - {host: claude-code, commands: ['claude plugin marketplace add AIPE-Labs/AIPE-Magnetics-Database',
+                                     'claude plugin install aipe-magnetics-database@aipe-magnetics-database']}
+  entry_points:
+    - {kind: explorer, url: 'https://aipe-labs.github.io/AIPE-Magnetics-Database/'}
+tasks:
+  - task: Look up a magnetic material or core and its measured loss data
+    capability: magnetics-material-lookup
+    next: [aipe.magnetics-design]
+```
+
+- `install` is one line that works from an empty environment. Where the package comes from does not matter:
+  PyPI or a `git+https://…@vX.Y.Z` address. A package that depends on another AIPE package installs in one
+  line only when the installer can resolve that dependency; until then write the commands in dependency
+  order joined with `&&`. If no such line exists, leave `install` out: the index then says so.
+- `requires` lists what `install` cannot bring (ngspice, FreeCAD, KiCad, a Python version).
+- `self_test` must exit 0 after `install`, from an empty directory, with no checkout. For a data capability
+  it must prove that data are present, for example by looking up one known record: a self-test that passes
+  on an empty database is a defect.
+- `entry_points` kinds: `explorer`, `dataset`, `documentation`, `api`, `llms_txt`. A data server links its
+  own `llms.txt` here; the Registry's `llms.txt` says nothing about that server's entities or API.
+- A `task` is a short phrase in the repository's own words, without `|`. `capability` is one of the
+  manifest's capability ids. `next` lists Registry ids of what usually follows; the index also shows who
+  depends on the capability, labelled as derived.
+
+The index shows a command under "how to start" only when `install` and `self_test` are both declared, and
+"verified" only after the weekly check passed both for the pinned release (`scripts/check_quickstart.py`).
+
 ## Tools and connectors
 
 Tool `licence_class` distinguishes `open_source`, `free_proprietary`, `commercial`.

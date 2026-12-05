@@ -1,48 +1,28 @@
-# AIPE — AI for Power Engineering
+# AIPE Labs
 
-Generated from validated capability manifests. Open-source first, commercial compatible.
+AIPE Labs publishes open engineering data, tools and agent workflows for power electronics.
+This index lists what exists today, how to start each one, and what usually comes next.
+12 of 18 capabilities are released and pinned at a version; the others are work in progress and are marked so.
 
-Capabilities are **graduated** or **incubating**. The Registry assigns the stage; a repository cannot
-declare itself graduated. Graduated means: reviewed, living under https://github.com/AIPE-Labs/ and pinned
-here at a tagged release. Incubating capabilities are work in progress and may change or move.
+Generated from validated capability manifests. Shorter forms of this file: `llms.txt` (this opening and
+the task table) and `capabilities/<id>.md` (one capability each).
 
-Capabilities are also listed in two groups. The **design flow** is what a converter design passes
-through: contracts, data, design, simulation, CAD, PCB and the workflow that connects them.
-**Periphery** is everything around it: teaching, publishing, presentation and catalogues. The group
-says nothing about quality or stage.
-The same information is machine-readable in `graduation.json`.
+## Find by task
 
-## Graduated capabilities
-
-### Design flow
-
-| Capability | Type | Maturity | Integration | Release | Canonical repository |
-| --- | --- | --- | --- | --- | --- |
-| AIPE CAD Agent (`aipe.cad-agent`) | tool | prototype | none | `v0.2.0` | [Repository](https://github.com/AIPE-Labs/AIPE-CAD-Agent) |
-| AIPE Core (`aipe.core`) | standard | prototype | native | `v0.2.2` | [Repository](https://github.com/AIPE-Labs/AIPE-Core) |
-| AIPE Electrical Design (`aipe.electrical-design`) | tool | prototype | mapped | `v0.5.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Electrical-Design) |
-| AIPE Field Simulation (`aipe.field-simulation`) | tool | prototype | mapped | `v0.2.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Field-Simulation) |
-| AIPE Magnetics Database (`aipe.magnetics-database`) | tool | prototype | native | `v0.4.1` | [Repository](https://github.com/AIPE-Labs/AIPE-Magnetics-Database) |
-| AIPE Magnetics Design (`aipe.magnetics-design`) | tool | prototype | native | `v0.6.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Magnetics-Design) |
-| AIPE PCB Agent (`aipe.pcb-agent`) | agent | prototype | mapped | `v0.2.1` | [Repository](https://github.com/AIPE-Labs/AIPE-PCB-Agent) |
-| AIPE Registry (`aipe.registry`) | registry | prototype | none | `v0.2.1` | [Repository](https://github.com/AIPE-Labs/AIPE-Registry) |
-| AIPE Semiconductor Database (`aipe.semiconductor-database`) | database | usable | mapped | `v3.3.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database) |
-| AIPE Simulation Skills (`aipe.simulation-skills`) | skill_collection | usable | mapped | `v0.3.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Simulation-Skills) |
-| AIPE Thermal Design (`aipe.thermal-design`) | tool | prototype | mapped | `v0.3.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Thermal-Design) |
-| AIPE Workflows (`aipe.workflows`) | agent | prototype | native | `v0.3.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Workflows) |
-
-## Incubating capabilities
-
-### Periphery
-
-| Capability | Type | Maturity | Integration | Release | Canonical repository |
-| --- | --- | --- | --- | --- | --- |
-| AIPE Academy (`aipe.academy`) | education | prototype | mapped | untagged | [Repository](https://github.com/FulongLi/AIPE-Academy) |
-| AIPE Doc (`aipe.doc`) | presentation | prototype | none | untagged | [Repository](https://github.com/AIPE-Labs/AIPE-Doc) |
-| AIPE IEEE Paper Agent (`aipe.ieee-paper-agent`) | agent | usable | mapped | untagged | [Repository](https://github.com/FulongLi/AIPE-IEEE-Paper-Agent) |
-| Open Engineering Tool Catalogue (`aipe.open-source-catalogue`) | catalogue | usable | none | untagged | [Repository](https://github.com/FulongLi/awesome-open-source-power-electronics) |
-| AIPE Labs Presentation (`aipe.presentation`) | presentation | prototype | none | untagged | [Repository](https://github.com/FulongLi/Spirit-Connect-AIPE-Labs) |
-| AIPE Sketcher (`aipe.sketch`) | tool | usable | mapped | untagged | [Repository](https://github.com/FulongLi/AIPE-Sketcher) |
+| Task | Capability | How to start | Usual next step |
+| --- | --- | --- | --- |
+| *No task declared; from its description:* Parametric FreeCAD geometry for power-converter transformers, plate-fin heat sinks, liquid cold plates and full converter assemblies, with STEP/FCStd ... | AIPE CAD Agent (`aipe.cad-agent`), `v0.2.0` | Not ready to start with one command. Missing: `quickstart.install`, `quickstart.self_test`. | not declared |
+| *No task declared; from its description:* Versioned SI Engineering State and Component Stress schemas, evidence conventions, validation package and semantic interoperability contracts. | AIPE Core (`aipe.core`), `v0.2.2` | Not ready to start with one command. Missing: `quickstart.install`, `quickstart.self_test`. | not declared |
+| *No task declared; from its description:* Circuit-level design of power converters, one unit per topology, packaged as aipe_electrical. | AIPE Electrical Design (`aipe.electrical-design`), `v0.5.0` | Not ready to start with one command. Missing: `quickstart.install`, `quickstart.self_test`. | not declared |
+| *No task declared; from its description:* Reproducible open-source field-simulation workflows (Gmsh meshing, ElmerGrid conversion, ElmerSolver FEM) for power-electronics thermal conduction, 2-D ... | AIPE Field Simulation (`aipe.field-simulation`), `v0.2.0` | Not ready to start with one command. Missing: `quickstart.install`, `quickstart.self_test`. | not declared |
+| *No task declared; from its description:* Standardised, provenance-tracked magnetic data: material properties, core geometries and parts, measured core-loss tables, complex permeability / ... | AIPE Magnetics Database (`aipe.magnetics-database`), `v0.4.1` | Not ready to start with one command. Missing: `quickstart.install`, `quickstart.self_test`. | not declared |
+| *No task declared; from its description:* Evidence-first magnetic component design: consumes AIPE-Magnetics-Database (data standard v0.2), loss and hysteresis models with per-capability verification ... | AIPE Magnetics Design (`aipe.magnetics-design`), `v0.6.0` | Not ready to start with one command. Missing: `quickstart.install`, `quickstart.self_test`. | not declared |
+| *No task declared; from its description:* Reproducible KiCad 10 automation for power-electronics PCBs - deterministic hierarchical schematic and footprint-library generation from a shared part ... | AIPE PCB Agent (`aipe.pcb-agent`), `v0.2.1` | Not ready to start with one command. Missing: `quickstart.install`, `quickstart.self_test`. | not declared |
+| *No task declared; from its description:* Discover and validate canonical AIPE capabilities and publish reproducible machine-readable and Markdown indexes. | AIPE Registry (`aipe.registry`), `v0.2.1` | Not ready to start with one command. Missing: `quickstart.install`, `quickstart.self_test`. | not declared |
+| *No task declared; from its description:* Canonical V3 power semiconductor records with SI curves, source rights, evidence lineage, a conservative Core candidate adapter, DAB switch loss evaluation ... | AIPE Semiconductor Database (`aipe.semiconductor-database`), `v3.3.0` | Not ready to start with one command. Missing: `quickstart.install`, `quickstart.self_test`. | not declared |
+| *No task declared; from its description:* Simulation-tool usage skills for power electronics: procedural workflows for circuit simulation, control analysis, digital-control debugging, CAD packaging, ... | AIPE Simulation Skills (`aipe.simulation-skills`), `v0.3.0` | Not ready to start with one command. Missing: `quickstart.install`, `quickstart.self_test`. | not declared |
+| *No task declared; from its description:* Analytical thermal design evaluation for power semiconductors and their cooling (SI units), independent of the converter topology: switch positions with ... | AIPE Thermal Design (`aipe.thermal-design`), `v0.3.0` | Not ready to start with one command. Missing: `quickstart.install`, `quickstart.self_test`. | not declared |
+| *No task declared; from its description:* System-level engineering workflow engine executing typed, checkpointed task graphs over AIPE specialist capabilities (electrical, thermal and magnetics ... | AIPE Workflows (`aipe.workflows`), `v0.3.0` | Not ready to start with one command. Missing: `quickstart.install`, `quickstart.self_test`. | not declared |
 
 ## AIPE CAD Agent
 
@@ -50,9 +30,15 @@ Parametric FreeCAD geometry for power-converter transformers, plate-fin heat sin
 
 Stage: **graduated**, release `v0.2.0`. Group: design flow.
 
+Repository: https://github.com/AIPE-Labs/AIPE-CAD-Agent. Licence: `MIT`. Validation: `tested`.
+
 Capabilities: parametric-transformer-cad, heat-sink-cad, cold-plate-cad, converter-assembly-cad, cad-interference-clearance-check.
 
-Licence: `MIT`. Validation: `tested`.
+How to start:
+
+- Not ready to start with one command. Missing in the manifest: `quickstart.install`, `quickstart.self_test`.
+
+Used by (derived from declared dependencies): `aipe.workflows`.
 
 - [CadQuery](https://cadquery.readthedocs.io/): open_source; optional; interfaces: python.
 - [FreeCAD](https://www.freecad.org/): open_source; required; interfaces: cli, python.
@@ -78,9 +64,15 @@ Versioned SI Engineering State and Component Stress schemas, evidence convention
 
 Stage: **graduated**, release `v0.2.2`. Group: design flow.
 
+Repository: https://github.com/AIPE-Labs/AIPE-Core. Licence: `MIT`. Validation: `tested`.
+
 Capabilities: engineering-state-schema, component-stress-schema, engineering-evidence-contracts, offline-state-validation.
 
-Licence: `MIT`. Validation: `tested`.
+How to start:
+
+- Not ready to start with one command. Missing in the manifest: `quickstart.install`, `quickstart.self_test`.
+
+Used by (derived from declared dependencies): `aipe.academy`, `aipe.field-simulation`, `aipe.ieee-paper-agent`, `aipe.magnetics-design`, `aipe.pcb-agent`, `aipe.registry`, `aipe.semiconductor-database`, `aipe.simulation-skills`, `aipe.sketch`, `aipe.thermal-design`, `aipe.workflows`.
 
 - [Python](https://www.python.org/): open_source; required; interfaces: cli, python.
 - Limitation: Schema and semantic checks do not prove engineering correctness or authenticate artifacts.
@@ -100,9 +92,15 @@ Circuit-level design of power converters, one unit per topology, packaged as aip
 
 Stage: **graduated**, release `v0.5.0`. Group: design flow.
 
+Repository: https://github.com/AIPE-Labs/AIPE-Electrical-Design. Licence: `MIT`. Validation: `tested`.
+
 Capabilities: dab-sps-analysis, dab-sps-design-sweep, dcdc-ccm-sizing, buck-loss-first-order, switching-circuit-simulation, averaged-control-analysis, dab-switching-circuit-generation, waveform-analysis-engine, solver-tool-qualification, component-stress-production, three-phase-inverter-spwm-analysis, three-phase-inverter-circuit-generation.
 
-Licence: `MIT`. Validation: `tested`.
+How to start:
+
+- Not ready to start with one command. Missing in the manifest: `quickstart.install`, `quickstart.self_test`.
+
+Used by (derived from declared dependencies): `aipe.workflows`.
 
 - [ngspice](https://ngspice.sourceforge.io/): open_source; optional; interfaces: cli, netlist.
 - [Python](https://www.python.org/): open_source; required; interfaces: cli, python.
@@ -134,9 +132,15 @@ Reproducible open-source field-simulation workflows (Gmsh meshing, ElmerGrid con
 
 Stage: **graduated**, release `v0.2.0`. Group: design flow.
 
+Repository: https://github.com/AIPE-Labs/AIPE-Field-Simulation. Licence: `MIT`. Validation: `tested`.
+
 Capabilities: fem-thermal-conduction, fem-magnetostatics-2d, fem-eddy-current-2d, analytic-benchmark-verification, simulation-case-provenance.
 
-Licence: `MIT`. Validation: `tested`.
+How to start:
+
+- Not ready to start with one command. Missing in the manifest: `quickstart.install`, `quickstart.self_test`.
+
+Used by (derived from declared dependencies): `aipe.workflows`.
 
 - [Elmer FEM (ElmerSolver, ElmerGrid)](https://www.elmerfem.org/): open_source; required; interfaces: cli, sif.
 - [Gmsh](https://gmsh.info/): open_source; required; interfaces: python, cli.
@@ -165,9 +169,15 @@ Standardised, provenance-tracked magnetic data: material properties, core geomet
 
 Stage: **graduated**, release `v0.4.1`. Group: design flow.
 
+Repository: https://github.com/AIPE-Labs/AIPE-Magnetics-Database. Licence: `MIT`. Validation: `tested`.
+
 Capabilities: magnetics-record-schema, magnetics-data-import, magnetics-data-validation, magnetics-data-migration, magnetics-waveform-storage, magnetics-source-adapters, magnetics-material-lookup, magnetics-measurement-query, magnetics-data-provenance, magnetics-data-mcp-server, magnetics-data-agent-plugin.
 
-Licence: `MIT`. Validation: `tested`.
+How to start:
+
+- Not ready to start with one command. Missing in the manifest: `quickstart.install`, `quickstart.self_test`.
+
+Used by (derived from declared dependencies): `aipe.magnetics-design`, `aipe.workflows`.
 
 - [Claude Code](https://code.claude.com/): free_proprietary; optional; interfaces: cli.
 - [OpenAI Codex CLI](https://github.com/openai/codex): open_source; optional; interfaces: cli.
@@ -195,9 +205,15 @@ Evidence-first magnetic component design: consumes AIPE-Magnetics-Database (data
 
 Stage: **graduated**, release `v0.6.0`. Group: design flow.
 
+Repository: https://github.com/AIPE-Labs/AIPE-Magnetics-Design. Licence: `MIT`. Validation: `tested`.
+
 Capabilities: magnetics-material-comparison, magnetics-core-loss-estimation, magnetics-hysteresis-evaluation, magnetics-inductor-design, magnetics-transformer-design, magnetics-waveform-informed-transformer-design, magnetics-measurement-requests, magnetics-design-validation, magnetics-engineering-report, magnetics-verification-suite, magnetics-design-mcp-server, magnetics-design-agent-plugin, magnetics-core-state-export.
 
-Licence: `MIT`. Validation: `tested`.
+How to start:
+
+- Not ready to start with one command. Missing in the manifest: `quickstart.install`, `quickstart.self_test`.
+
+Used by (derived from declared dependencies): `aipe.workflows`.
 
 - [Claude Code](https://code.claude.com/): free_proprietary; optional; interfaces: cli.
 - [OpenAI Codex CLI](https://github.com/openai/codex): open_source; optional; interfaces: cli.
@@ -232,9 +248,13 @@ Reproducible KiCad 10 automation for power-electronics PCBs - deterministic hier
 
 Stage: **graduated**, release `v0.2.1`. Group: design flow.
 
+Repository: https://github.com/AIPE-Labs/AIPE-PCB-Agent. Licence: `MIT`. Validation: `tested`.
+
 Capabilities: kicad-schematic-generation, kicad-footprint-library-preparation, kicad-board-placement, grid-routing, native-erc-drc-verification, manufacturing-export-manifests, pcb-layout-metrics, insulation-coordination-rules, power-electronics-knowledge-retrieval, requirement-driven-pcb-generation.
 
-Licence: `MIT`. Validation: `tested`.
+How to start:
+
+- Not ready to start with one command. Missing in the manifest: `quickstart.install`, `quickstart.self_test`.
 
 - [KiCad 10 (kicad-cli, pcbnew Python)](https://www.kicad.org/): open_source; required; interfaces: cli, python.
 - [Python](https://www.python.org/): open_source; required; interfaces: python, cli.
@@ -259,9 +279,15 @@ Discover and validate canonical AIPE capabilities and publish reproducible machi
 
 Stage: **graduated**, release `v0.2.1`. Group: design flow.
 
+Repository: https://github.com/AIPE-Labs/AIPE-Registry. Licence: `MIT`. Validation: `tested`.
+
 Capabilities: capability-discovery, capability-manifest-validation, deterministic-registry-publication.
 
-Licence: `MIT`. Validation: `tested`.
+How to start:
+
+- Not ready to start with one command. Missing in the manifest: `quickstart.install`, `quickstart.self_test`.
+
+Used by (derived from declared dependencies): `aipe.presentation`, `aipe.workflows`.
 
 - [Python](https://www.python.org/): open_source; required; interfaces: cli, python.
 - Limitation: Core and Engineering State version identifiers are recognized; Registry does not transform engineering states.
@@ -276,9 +302,15 @@ Canonical V3 power semiconductor records with SI curves, source rights, evidence
 
 Stage: **graduated**, release `v3.3.0`. Group: design flow.
 
+Repository: https://github.com/AIPE-Labs/AIPE-Semiconductor-Database. Licence: `MIT`. Validation: `tested`.
+
 Capabilities: semiconductor-data, semiconductor-query, semiconductor-core-candidate-export, semiconductor-loss-evaluation, semiconductor-switch-loss-evaluation, semiconductor-position-screening, semiconductor-dab-screening, semiconductor-measurement-requests, candidate-device-import, semiconductor-mcp-server, semiconductor-agent-plugin, semiconductor-data-contribution.
 
-Licence: `MIT`. Validation: `tested`.
+How to start:
+
+- Not ready to start with one command. Missing in the manifest: `quickstart.install`, `quickstart.self_test`.
+
+Used by (derived from declared dependencies): `aipe.workflows`.
 
 - [Claude Code](https://claude.com/claude-code): commercial; optional; interfaces: mcp.
 - [Codex](https://developers.openai.com/codex): commercial; optional; interfaces: mcp.
@@ -309,9 +341,15 @@ Simulation-tool usage skills for power electronics: procedural workflows for cir
 
 Stage: **graduated**, release `v0.3.0`. Group: design flow.
 
+Repository: https://github.com/AIPE-Labs/AIPE-Simulation-Skills. Licence: `MIT`. Validation: `tested`.
+
 Capabilities: circuit-simulation-tool-usage, control-analysis-tool-usage, mechanical-packaging, pcb-power-stage-review, field-analysis-problem-setup, digital-control-debugging.
 
-Licence: `MIT`. Validation: `tested`.
+How to start:
+
+- Not ready to start with one command. Missing in the manifest: `quickstart.install`, `quickstart.self_test`.
+
+Used by (derived from declared dependencies): `aipe.workflows`.
 
 - [ANSYS](https://www.ansys.com/): commercial; optional; interfaces: scripting.
 - [CalculiX](https://www.calculix.de/): open_source; optional; interfaces: cli, inp.
@@ -349,9 +387,15 @@ Analytical thermal design evaluation for power semiconductors and their cooling 
 
 Stage: **graduated**, release `v0.3.0`. Group: design flow.
 
+Repository: https://github.com/AIPE-Labs/AIPE-Thermal-Design. Licence: `MIT`. Validation: `tested`.
+
 Capabilities: thermal-system-evaluation, junction-temperature-ripple, operating-set-thermal-evaluation, thermal-network-steady-state, thermal-network-transient-foster-cauer, electrothermal-iteration, cooling-concept-comparison, heatsink-correlation-model, heatsink-pareto-optimisation, heatsink-stage-a-screening, thermal-design-constraints.
 
-Licence: `MIT`. Validation: `tested`.
+How to start:
+
+- Not ready to start with one command. Missing in the manifest: `quickstart.install`, `quickstart.self_test`.
+
+Used by (derived from declared dependencies): `aipe.workflows`.
 
 - [Python with NumPy and SciPy](https://www.python.org/): open_source; required; interfaces: python, cli.
 - Limitation: The optional adapter aipe_thermal.stress reads AIPE-Core 0.2.0 Component Stress documents; the compatibility fields of this manifest still say 0.1.x because the Registry schema does not accept 0.2.x yet. The Engineering State mapping is done by the caller (AIPE-Workflows).
@@ -373,9 +417,13 @@ System-level engineering workflow engine executing typed, checkpointed task grap
 
 Stage: **graduated**, release `v0.3.0`. Group: design flow.
 
+Repository: https://github.com/AIPE-Labs/AIPE-Workflows. Licence: `MIT`. Validation: `tested`.
+
 Capabilities: engineering-workflow-execution, workflow-task-graph, capability-discovery-client, environment-tool-qualification, engineering-state-provenance, verification-gate-ledger, engineering-report-assembly, workflow-run-comparison.
 
-Licence: `MIT`. Validation: `tested`.
+How to start:
+
+- Not ready to start with one command. Missing in the manifest: `quickstart.install`, `quickstart.self_test`.
 
 - [Elmer FEM](https://github.com/ElmerCSC/elmerfem): open_source; optional; interfaces: cli, sif.
 - [FreeCAD](https://www.freecad.org/): open_source; optional; interfaces: cli, python.
@@ -404,9 +452,15 @@ Original, AI-native Power and Energy Engineering curriculum in four domains (Fou
 
 Stage: **incubating**, no tagged release pinned. Group: periphery.
 
+Repository: https://github.com/FulongLi/AIPE-Academy. Licence: `CC-BY-4.0`. Validation: `tested`.
+
 Capabilities: guided-engineering-education, open-source-converter-labs, reproducible-engineering-labs, academic-reference-baseline, codex-skill, claude-code-plugin.
 
-Licence: `CC-BY-4.0`. Validation: `tested`.
+How to start:
+
+- Not ready to start with one command. Missing in the manifest: `quickstart.install`, `quickstart.self_test`.
+
+Used by (derived from declared dependencies): `aipe.presentation`.
 
 - [Matplotlib](https://matplotlib.org/): open_source; optional; interfaces: python.
 - [Python](https://www.python.org/): open_source; required; interfaces: cli, python.
@@ -426,9 +480,13 @@ AIPE-branded HTML document and slide templates (A4 and 16:9 print layouts) with 
 
 Stage: **incubating**, no tagged release pinned. Group: periphery.
 
+Repository: https://github.com/AIPE-Labs/AIPE-Doc. Licence: `MIT`. Validation: `schema_validated`.
+
 Capabilities: engineering-document-templates, html-report-presentation.
 
-Licence: `MIT`. Validation: `schema_validated`.
+How to start:
+
+- Not ready to start with one command. Missing in the manifest: `quickstart.install`, `quickstart.self_test`.
 
 - [Node.js](https://nodejs.org/): open_source; optional; interfaces: cli.
 - Limitation: check.mjs validates local links, ids and language pairs of the shipped templates; it does not validate engineering content.
@@ -444,9 +502,13 @@ Evidence-linked research planning and IEEE venue-specific manuscript production.
 
 Stage: **incubating**, no tagged release pinned. Group: periphery.
 
+Repository: https://github.com/FulongLi/AIPE-IEEE-Paper-Agent. Licence: `NOASSERTION`. Validation: `tested`.
+
 Capabilities: research-evidence-planning, ieee-manuscript-production.
 
-Licence: `NOASSERTION`. Validation: `tested`.
+How to start:
+
+- Not ready to start with one command. Missing in the manifest: `quickstart.install`, `quickstart.self_test`.
 
 - [Python](https://www.python.org/): open_source; required; interfaces: cli, python.
 - Limitation: Semantic Core mapping only; no automatic state converter.
@@ -461,9 +523,13 @@ Community-curated external engineering tools with dated maintenance, licence and
 
 Stage: **incubating**, no tagged release pinned. Group: periphery.
 
+Repository: https://github.com/FulongLi/awesome-open-source-power-electronics. Licence: `NOASSERTION`. Validation: `tested`.
+
 Capabilities: external-tool-discovery, external-tool-maintenance-audit.
 
-Licence: `NOASSERTION`. Validation: `tested`.
+How to start:
+
+- Not ready to start with one command. Missing in the manifest: `quickstart.install`, `quickstart.self_test`.
 
 - [Python](https://www.python.org/): open_source; required; interfaces: cli.
 - Limitation: No external solver or MCP execution validated. Catalogue inclusion does not imply AIPE support.
@@ -477,9 +543,13 @@ Jekyll presentation and stable public URLs for Registry capabilities and Academy
 
 Stage: **incubating**, no tagged release pinned. Group: periphery.
 
+Repository: https://github.com/FulongLi/Spirit-Connect-AIPE-Labs. Licence: `CC-BY-4.0`. Validation: `tested`.
+
 Capabilities: ecosystem-presentation, academy-publication.
 
-Licence: `CC-BY-4.0`. Validation: `tested`.
+How to start:
+
+- Not ready to start with one command. Missing in the manifest: `quickstart.install`, `quickstart.self_test`.
 
 - [Jekyll](https://jekyllrb.com/): open_source; required; interfaces: cli.
 - [Python](https://www.python.org/): open_source; required; interfaces: cli, python.
@@ -495,9 +565,13 @@ AI-powered electrical schematic generation for power electronics and circuit eng
 
 Stage: **incubating**, no tagged release pinned. Group: periphery.
 
+Repository: https://github.com/FulongLi/AIPE-Sketcher. Licence: `LicenseRef-AIPE-Sketcher-Personal-NonCommercial-0.1 AND CC0-1.0`. Validation: `tested`.
+
 Capabilities: schematic-generation, circuit-connectivity-validation.
 
-Licence: `LicenseRef-AIPE-Sketcher-Personal-NonCommercial-0.1 AND CC0-1.0`. Validation: `tested`.
+How to start:
+
+- Not ready to start with one command. Missing in the manifest: `quickstart.install`, `quickstart.self_test`.
 
 - [Claude Code](https://code.claude.com/): free_proprietary; optional; interfaces: cli, gui.
 - [OpenAI Codex](https://github.com/openai/codex): open_source; optional; interfaces: cli, gui.
@@ -512,3 +586,47 @@ Licence: `LicenseRef-AIPE-Sketcher-Personal-NonCommercial-0.1 AND CC0-1.0`. Vali
 - [Documentation: docs/architecture.md](https://github.com/FulongLi/AIPE-Sketcher/blob/57a343e91b4005b14f57e2bc51685de6a5f4a983/docs/architecture.md)
 - [Documentation: LICENSE](https://github.com/FulongLi/AIPE-Sketcher/blob/57a343e91b4005b14f57e2bc51685de6a5f4a983/LICENSE)
 - [Documentation: THIRD_PARTY_NOTICES.md](https://github.com/FulongLi/AIPE-Sketcher/blob/57a343e91b4005b14f57e2bc51685de6a5f4a983/THIRD_PARTY_NOTICES.md)
+
+## Stages and groups
+
+Capabilities are **graduated** or **incubating**. The Registry assigns the stage; a repository cannot
+declare itself graduated. Graduated means: reviewed, living under https://github.com/AIPE-Labs/ and pinned
+here at a tagged release. Incubating capabilities are work in progress and may change or move.
+
+Capabilities are also listed in two groups. The **design flow** is what a converter design passes
+through: contracts, data, design, simulation, CAD, PCB and the workflow that connects them.
+**Periphery** is everything around it: teaching, publishing, presentation and catalogues. The group
+says nothing about quality or stage.
+The same information is machine-readable in `graduation.json`.
+
+### Graduated capabilities
+
+#### Design flow
+
+| Capability | Type | Maturity | Integration | Release | Canonical repository |
+| --- | --- | --- | --- | --- | --- |
+| AIPE CAD Agent (`aipe.cad-agent`) | tool | prototype | none | `v0.2.0` | [Repository](https://github.com/AIPE-Labs/AIPE-CAD-Agent) |
+| AIPE Core (`aipe.core`) | standard | prototype | native | `v0.2.2` | [Repository](https://github.com/AIPE-Labs/AIPE-Core) |
+| AIPE Electrical Design (`aipe.electrical-design`) | tool | prototype | mapped | `v0.5.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Electrical-Design) |
+| AIPE Field Simulation (`aipe.field-simulation`) | tool | prototype | mapped | `v0.2.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Field-Simulation) |
+| AIPE Magnetics Database (`aipe.magnetics-database`) | tool | prototype | native | `v0.4.1` | [Repository](https://github.com/AIPE-Labs/AIPE-Magnetics-Database) |
+| AIPE Magnetics Design (`aipe.magnetics-design`) | tool | prototype | native | `v0.6.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Magnetics-Design) |
+| AIPE PCB Agent (`aipe.pcb-agent`) | agent | prototype | mapped | `v0.2.1` | [Repository](https://github.com/AIPE-Labs/AIPE-PCB-Agent) |
+| AIPE Registry (`aipe.registry`) | registry | prototype | none | `v0.2.1` | [Repository](https://github.com/AIPE-Labs/AIPE-Registry) |
+| AIPE Semiconductor Database (`aipe.semiconductor-database`) | database | usable | mapped | `v3.3.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database) |
+| AIPE Simulation Skills (`aipe.simulation-skills`) | skill_collection | usable | mapped | `v0.3.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Simulation-Skills) |
+| AIPE Thermal Design (`aipe.thermal-design`) | tool | prototype | mapped | `v0.3.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Thermal-Design) |
+| AIPE Workflows (`aipe.workflows`) | agent | prototype | native | `v0.3.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Workflows) |
+
+### Incubating capabilities
+
+#### Periphery
+
+| Capability | Type | Maturity | Integration | Release | Canonical repository |
+| --- | --- | --- | --- | --- | --- |
+| AIPE Academy (`aipe.academy`) | education | prototype | mapped | untagged | [Repository](https://github.com/FulongLi/AIPE-Academy) |
+| AIPE Doc (`aipe.doc`) | presentation | prototype | none | untagged | [Repository](https://github.com/AIPE-Labs/AIPE-Doc) |
+| AIPE IEEE Paper Agent (`aipe.ieee-paper-agent`) | agent | usable | mapped | untagged | [Repository](https://github.com/FulongLi/AIPE-IEEE-Paper-Agent) |
+| Open Engineering Tool Catalogue (`aipe.open-source-catalogue`) | catalogue | usable | none | untagged | [Repository](https://github.com/FulongLi/awesome-open-source-power-electronics) |
+| AIPE Labs Presentation (`aipe.presentation`) | presentation | prototype | none | untagged | [Repository](https://github.com/FulongLi/Spirit-Connect-AIPE-Labs) |
+| AIPE Sketcher (`aipe.sketch`) | tool | usable | mapped | untagged | [Repository](https://github.com/FulongLi/AIPE-Sketcher) |

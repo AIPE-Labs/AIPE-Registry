@@ -327,6 +327,12 @@ def validate(entries, today=None, stale_days=365, check_links=False):
         if manifest["license"] == "NOASSERTION":
             report("warning", "unresolved_license", ident, "rights remain unconfirmed; no open-source licence inferred")
     for ident, manifest in sorted(ids.items()):
+        for task in manifest.get("tasks", []):
+            if task["capability"] not in manifest["capabilities"]:
+                report("error", "unknown_task_capability", ident, f"task names {task['capability']}, which this manifest does not declare")
+            for target in task.get("next", []):
+                if target == ident or target not in ids:
+                    report("error", "unknown_next_step", ident, f"task '{task['task']}' names next step {target}")
         line = manifest["compatibility"]["core"]
         if served is not None and ident != CORE_ID and line not in served:
             report("error", "unserved_contract_line", ident, f"compatibility.core {line} is not served by the indexed {CORE_ID} ({', '.join(served) or 'none'})")
@@ -405,20 +411,146 @@ def graduation(entries):
             "capabilities": dict(sorted(result.items()))}
 
 
-def markdown(payload, provenance=None):
-    provenance = provenance or {}
+OPENING = ("AIPE Labs publishes open engineering data, tools and agent workflows for power electronics.",
+           "This index lists what exists today, how to start each one, and what usually comes next.")
+SUBTITLES = {"design-flow": "Design flow", "periphery": "Periphery"}
 
-    def escape(value):
-        return str(value).replace("&", "&amp;").replace("<", "&lt;").replace("|", "\\|").replace("\n", " ")
 
-    def release(m):
-        return provenance.get(m["id"], {}).get("release")
+def _escape(value):
+    return str(value).replace("&", "&amp;").replace("<", "&lt;").replace("|", "\\|").replace("\n", " ")
 
+
+def _code(value):
+    """Inline code that survives a Markdown table cell."""
+    return "`" + str(value).replace("`", "'").replace("|", "\\|") + "`"
+
+
+def quickstart_status(status, manifest, source):
+    """'verified YYYY-MM-DD' when the weekly job passed install and self-test for the pinned release, else None."""
+    record = ((status or {}).get("capabilities") or {}).get(manifest["id"])
+    if not record or record.get("release") != (source or {}).get("release"):
+        return None
+    if record.get("install") == "passed" and record.get("self_test") == "passed":
+        return f"verified {record['checked_at'][:10]}"
+    return None
+
+
+def how_to_start(manifest, source, status):
+    """One table cell: the command when install and self-test are declared, otherwise what is missing."""
+    quick = manifest.get("quickstart") or {}
+    missing = [f"`quickstart.{field}`" for field in ("install", "self_test") if field not in quick]
+    if missing:
+        return "Not ready to start with one command. Missing: " + ", ".join(missing) + "."
+    verified = quickstart_status(status, manifest, source) or "not verified"
+    parts = [_code(quick["install"]), f"self-test {_code(quick['self_test'])} ({verified})"]
+    if "mcp" in quick:
+        parts.append(f"MCP server {_code(quick['mcp']['command'])}")
+    for entry in quick.get("entry_points", []):
+        parts.append(f"[{entry['kind'].replace('_', ' ')}]({entry['url']})")
+    return "; ".join(parts)
+
+
+def _ordered(payload, provenance):
+    """Graduated before incubating, design flow before periphery, then by id (the payload order)."""
+    return [m for stage in STAGES for group in GROUPS for m in payload["capabilities"]
+            if stage_of(provenance.get(m["id"])) == stage and group_of(provenance.get(m["id"])) == group]
+
+
+def _dependents(payload):
+    result = {}
+    for m in payload["capabilities"]:
+        for dependency in m["dependencies"]:
+            result.setdefault(dependency["id"], []).append(m["id"])
+    return result
+
+
+def opening_lines(payload, provenance):
+    released = sum(1 for m in payload["capabilities"] if stage_of(provenance.get(m["id"])) == "graduated")
+    count = f"{released} of {len(payload['capabilities'])} capabilities are released and pinned at a version; the others are work in progress and are marked so."
+    return [*OPENING, count]
+
+
+def task_table(payload, provenance, status=None, card_link=None):
+    """Find-by-task table of the design flow. Rows are never hidden: an empty start says what is missing."""
+    card_link = card_link or (lambda m: None)
+    names = {m["id"]: m["name"] for m in payload["capabilities"]}
+    lines = ["| Task | Capability | How to start | Usual next step |", "| --- | --- | --- | --- |"]
+    for m in _ordered(payload, provenance):
+        source = provenance.get(m["id"])
+        if group_of(source) != "design-flow":
+            continue
+        release = (source or {}).get("release")
+        label = f"{_escape(m['name'])} (`{m['id']}`), " + (f"`{release}`" if release else "work in progress")
+        if card_link(m):
+            label = f"[{_escape(m['name'])}]({card_link(m)}) (`{m['id']}`), " + (f"`{release}`" if release else "work in progress")
+        start = how_to_start(m, source, status)
+        tasks = m.get("tasks") or [None]
+        for task in tasks:
+            # Without declared tasks the capability's own description stands in, marked as such.
+            summary = m["description"].split(". ")[0].rstrip(".")
+            summary = summary if len(summary) <= 160 else summary[:157].rsplit(" ", 1)[0] + " ..."
+            phrase = _escape(task["task"]) if task else "*No task declared; from its description:* " + _escape(summary) + ("" if summary.endswith("...") else ".")
+            following = ", ".join(f"{_escape(names[i])} (`{i}`)" for i in (task or {}).get("next", [])) or "not declared"
+            lines.append(f"| {phrase} | {label} | {start} | {following} |")
+    return lines
+
+
+def capability_card(m, provenance, status=None, payload=None, heading="##"):
+    """Everything the index knows about one capability; used in aipe.md and as capabilities/<id>.md."""
+    source = provenance.get(m["id"])
+    stage, release = stage_of(source), (source or {}).get("release")
+    label = f"Stage: **{stage}**" + (f", release `{release}`." if release else ", no tagged release pinned.") + f" Group: {SUBTITLES[group_of(source)].lower()}."
+    lines = [f"{heading} {_escape(m['name'])}", "", _escape(m["description"]), "", label, "",
+             f"Repository: {m['repository']}. Licence: `{_escape(m['license'])}`. Validation: `{m['validation']['status']}`.", "",
+             f"Capabilities: {', '.join(m['capabilities'])}.", ""]
+    quick = m.get("quickstart") or {}
+    lines += ["How to start:", ""]
+    if "install" in quick:
+        lines.append(f"- Install: `{quick['install']}`")
+    for requirement in quick.get("requires", []):
+        lines.append(f"- Needs, not installed by the command above: {_escape(requirement)}")
+    if "self_test" in quick:
+        lines.append(f"- Self-test: `{quick['self_test']}` ({quickstart_status(status, m, source) or 'not verified'})")
+    if "first_command" in quick:
+        lines.append(f"- First command: `{quick['first_command']}`")
+    if "mcp" in quick:
+        lines.append(f"- MCP server: `{quick['mcp']['command']}`" + (f" ({quick['mcp']['transport']})" if "transport" in quick["mcp"] else ""))
+    for plugin in quick.get("plugins", []):
+        lines.append(f"- Plugin for {plugin['host']}: " + " then ".join(f"`{c}`" for c in plugin["commands"]))
+    for entry in quick.get("entry_points", []):
+        lines.append(f"- {entry['kind'].replace('_', ' ').capitalize()}: {entry['url']}")
+    missing = [f"`quickstart.{field}`" for field in ("install", "self_test") if field not in quick]
+    if missing:
+        lines.append("- Not ready to start with one command. Missing in the manifest: " + ", ".join(missing) + ".")
+    lines.append("")
+    if m.get("tasks"):
+        lines += ["Tasks:", ""]
+        for task in m["tasks"]:
+            following = (" Usual next step: " + ", ".join(f"`{i}`" for i in task["next"]) + ".") if task.get("next") else ""
+            lines.append(f"- {_escape(task['task'])} (`{task['capability']}`).{following}")
+        lines.append("")
+    users = sorted(_dependents(payload).get(m["id"], [])) if payload else []
+    if users:
+        lines += ["Used by (derived from declared dependencies): " + ", ".join(f"`{i}`" for i in users) + ".", ""]
+    for tool in sorted(m["tools"], key=lambda t: t["id"]):
+        lines.append(f"- [{_escape(tool['name'])}]({tool['url']}): {tool['licence_class']}; {'optional' if tool['optional'] else 'required'}; interfaces: {', '.join(tool['interfaces']) or 'none declared'}.")
+    for limitation in m["validation"]["limitations"]:
+        lines.append(f"- Limitation: {_escape(limitation)}")
+    for ref in m["documentation"]:
+        if not ref.startswith('https://') and source and source.get('state') == 'pending_pr' and not source.get('ref', '').startswith('refs/pull/'):
+            lines.append(f"- Documentation staged locally (publication pending): `{_escape(ref)}`")
+            continue
+        revision = source['commit'] if source else 'HEAD'
+        url = ref if ref.startswith("https://") else f"{m['repository']}/blob/{revision}/{ref}"
+        lines.append(f"- [Documentation: {_escape(ref)}]({url})")
+    return lines
+
+
+def governance(payload, provenance):
     def members(stage, group):
         return [m for m in payload["capabilities"] if stage_of(provenance.get(m["id"])) == stage and group_of(provenance.get(m["id"])) == group]
 
-    groups = {stage: [m for group in GROUPS for m in members(stage, group)] for stage in STAGES}
-    lines = ["# AIPE — AI for Power Engineering", "", "Generated from validated capability manifests. Open-source first, commercial compatible.", "",
+    lines = ["## Stages and groups", "",
              "Capabilities are **graduated** or **incubating**. The Registry assigns the stage; a repository cannot",
              f"declare itself graduated. Graduated means: reviewed, living under {GRADUATED_ORGANISATION} and pinned",
              "here at a tagged release. Incubating capabilities are work in progress and may change or move.",
@@ -429,33 +561,57 @@ def markdown(payload, provenance=None):
              "says nothing about quality or stage.",
              "The same information is machine-readable in `graduation.json`."]
     titles = {"graduated": "Graduated capabilities", "incubating": "Incubating capabilities"}
-    subtitles = {"design-flow": "Design flow", "periphery": "Periphery"}
     for stage in STAGES:
-        lines += ["", f"## {titles[stage]}"]
-        if not groups[stage]:
+        lines += ["", f"### {titles[stage]}"]
+        if not any(members(stage, group) for group in GROUPS):
             lines += ["", "None."]
             continue
         for group in GROUPS:
             if not members(stage, group):
                 continue
-            lines += ["", f"### {subtitles[group]}", "", "| Capability | Type | Maturity | Integration | Release | Canonical repository |", "| --- | --- | --- | --- | --- | --- |"]
+            lines += ["", f"#### {SUBTITLES[group]}", "", "| Capability | Type | Maturity | Integration | Release | Canonical repository |", "| --- | --- | --- | --- | --- | --- |"]
             for m in members(stage, group):
-                tag = f"`{release(m)}`" if release(m) else "untagged"
-                lines.append(f"| {escape(m['name'])} (`{m['id']}`) | {m['type']} | {m['maturity']} | {m['compatibility']['integration']} | {tag} | [Repository]({m['repository']}) |")
-    for m in groups["graduated"] + groups["incubating"]:
-        source = provenance.get(m['id'])
-        stage = stage_of(source)
-        label = f"Stage: **{stage}**" + (f", release `{release(m)}`." if release(m) else ", no tagged release pinned.") + f" Group: {subtitles[group_of(source)].lower()}."
-        lines += ["", f"## {escape(m['name'])}", "", escape(m["description"]), "", label, "", f"Capabilities: {', '.join(m['capabilities'])}.", "", f"Licence: `{escape(m['license'])}`. Validation: `{m['validation']['status']}`.", ""]
-        for tool in sorted(m["tools"], key=lambda t: t["id"]):
-            lines.append(f"- [{escape(tool['name'])}]({tool['url']}): {tool['licence_class']}; {'optional' if tool['optional'] else 'required'}; interfaces: {', '.join(tool['interfaces']) or 'none declared'}.")
-        for limitation in m["validation"]["limitations"]:
-            lines.append(f"- Limitation: {escape(limitation)}")
-        for ref in m["documentation"]:
-            if not ref.startswith('https://') and source and source.get('state') == 'pending_pr' and not source.get('ref', '').startswith('refs/pull/'):
-                lines.append(f"- Documentation staged locally (publication pending): `{escape(ref)}`")
-                continue
-            revision = source['commit'] if source else 'HEAD'
-            url = ref if ref.startswith("https://") else f"{m['repository']}/blob/{revision}/{ref}"
-            lines.append(f"- [Documentation: {escape(ref)}]({url})")
+                tag = f"`{provenance.get(m['id'], {}).get('release')}`" if provenance.get(m["id"], {}).get("release") else "untagged"
+                lines.append(f"| {_escape(m['name'])} (`{m['id']}`) | {m['type']} | {m['maturity']} | {m['compatibility']['integration']} | {tag} | [Repository]({m['repository']}) |")
+    return lines
+
+
+def _text(lines):
     return "\n".join(lines).rstrip() + "\n"
+
+
+def markdown(payload, provenance=None, status=None):
+    """The full index: opening, find-by-task table, every capability card, then stages and groups."""
+    provenance = provenance or {}
+    lines = ["# AIPE Labs", "", *opening_lines(payload, provenance), "",
+             "Generated from validated capability manifests. Shorter forms of this file: `llms.txt` (this opening and",
+             "the task table) and `capabilities/<id>.md` (one capability each).", "",
+             "## Find by task", "", *task_table(payload, provenance, status)]
+    for m in _ordered(payload, provenance):
+        lines += ["", *capability_card(m, provenance, status, payload)]
+    lines += ["", *governance(payload, provenance)]
+    return _text(lines)
+
+
+def entry_file(payload, provenance=None, status=None):
+    """llms.txt: what AIPE Labs is, the task table and where to read more. Says nothing about a data server's own API."""
+    provenance = provenance or {}
+    lines = ["# AIPE Labs", "", "> " + " ".join(opening_lines(payload, provenance)), "",
+             "## Find by task", "", *task_table(payload, provenance, status, card_link=lambda m: f"capabilities/{m['id']}.md"), "",
+             "## Capability cards", ""]
+    for m in _ordered(payload, provenance):
+        summary = m["description"].split(". ")[0].rstrip(".")
+        summary = summary if len(summary) <= 160 else summary[:157].rsplit(" ", 1)[0] + " ..."
+        lines.append(f"- [{_escape(m['name'])}](capabilities/{m['id']}.md): {_escape(summary)}" + ("" if summary.endswith("...") else "."))
+    servers = [(m, e) for m in _ordered(payload, provenance) for e in (m.get("quickstart") or {}).get("entry_points", []) if e["kind"] == "llms_txt"]
+    if servers:
+        lines += ["", "## Data servers with their own llms.txt", ""]
+        lines += [f"- [{_escape(m['name'])}]({e['url']})" for m, e in servers]
+    lines += ["", "## Optional", "", "- [Full index](aipe.md): every card in one file, then stages and groups.",
+              "- [Machine-readable manifests](aipe.json) and [stages](graduation.json)."]
+    return _text(lines)
+
+
+def capability_files(payload, provenance=None, status=None):
+    provenance = provenance or {}
+    return {f"capabilities/{m['id']}.md": _text(capability_card(m, provenance, status, payload, heading="#")) for m in payload["capabilities"]}

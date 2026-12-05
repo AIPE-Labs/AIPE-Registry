@@ -1,0 +1,46 @@
+# AIPE Labs
+
+> AIPE Labs publishes open engineering data, tools and agent workflows for power electronics. This index lists what exists today, how to start each one, and what usually comes next. 12 of 18 capabilities are released and pinned at a version; the others are work in progress and are marked so.
+
+## Find by task
+
+| Task | Capability | How to start | Usual next step |
+| --- | --- | --- | --- |
+| *No task declared; from its description:* Parametric FreeCAD geometry for power-converter transformers, plate-fin heat sinks, liquid cold plates and full converter assemblies, with STEP/FCStd ... | [AIPE CAD Agent](capabilities/aipe.cad-agent.md) (`aipe.cad-agent`), `v0.2.0` | Not ready to start with one command. Missing: `quickstart.install`, `quickstart.self_test`. | not declared |
+| *No task declared; from its description:* Versioned SI Engineering State and Component Stress schemas, evidence conventions, validation package and semantic interoperability contracts. | [AIPE Core](capabilities/aipe.core.md) (`aipe.core`), `v0.2.2` | Not ready to start with one command. Missing: `quickstart.install`, `quickstart.self_test`. | not declared |
+| *No task declared; from its description:* Circuit-level design of power converters, one unit per topology, packaged as aipe_electrical. | [AIPE Electrical Design](capabilities/aipe.electrical-design.md) (`aipe.electrical-design`), `v0.5.0` | Not ready to start with one command. Missing: `quickstart.install`, `quickstart.self_test`. | not declared |
+| *No task declared; from its description:* Reproducible open-source field-simulation workflows (Gmsh meshing, ElmerGrid conversion, ElmerSolver FEM) for power-electronics thermal conduction, 2-D ... | [AIPE Field Simulation](capabilities/aipe.field-simulation.md) (`aipe.field-simulation`), `v0.2.0` | Not ready to start with one command. Missing: `quickstart.install`, `quickstart.self_test`. | not declared |
+| *No task declared; from its description:* Standardised, provenance-tracked magnetic data: material properties, core geometries and parts, measured core-loss tables, complex permeability / ... | [AIPE Magnetics Database](capabilities/aipe.magnetics-database.md) (`aipe.magnetics-database`), `v0.4.1` | Not ready to start with one command. Missing: `quickstart.install`, `quickstart.self_test`. | not declared |
+| *No task declared; from its description:* Evidence-first magnetic component design: consumes AIPE-Magnetics-Database (data standard v0.2), loss and hysteresis models with per-capability verification ... | [AIPE Magnetics Design](capabilities/aipe.magnetics-design.md) (`aipe.magnetics-design`), `v0.6.0` | Not ready to start with one command. Missing: `quickstart.install`, `quickstart.self_test`. | not declared |
+| *No task declared; from its description:* Reproducible KiCad 10 automation for power-electronics PCBs - deterministic hierarchical schematic and footprint-library generation from a shared part ... | [AIPE PCB Agent](capabilities/aipe.pcb-agent.md) (`aipe.pcb-agent`), `v0.2.1` | Not ready to start with one command. Missing: `quickstart.install`, `quickstart.self_test`. | not declared |
+| *No task declared; from its description:* Discover and validate canonical AIPE capabilities and publish reproducible machine-readable and Markdown indexes. | [AIPE Registry](capabilities/aipe.registry.md) (`aipe.registry`), `v0.2.1` | Not ready to start with one command. Missing: `quickstart.install`, `quickstart.self_test`. | not declared |
+| *No task declared; from its description:* Canonical V3 power semiconductor records with SI curves, source rights, evidence lineage, a conservative Core candidate adapter, DAB switch loss evaluation ... | [AIPE Semiconductor Database](capabilities/aipe.semiconductor-database.md) (`aipe.semiconductor-database`), `v3.3.0` | Not ready to start with one command. Missing: `quickstart.install`, `quickstart.self_test`. | not declared |
+| *No task declared; from its description:* Simulation-tool usage skills for power electronics: procedural workflows for circuit simulation, control analysis, digital-control debugging, CAD packaging, ... | [AIPE Simulation Skills](capabilities/aipe.simulation-skills.md) (`aipe.simulation-skills`), `v0.3.0` | Not ready to start with one command. Missing: `quickstart.install`, `quickstart.self_test`. | not declared |
+| *No task declared; from its description:* Analytical thermal design evaluation for power semiconductors and their cooling (SI units), independent of the converter topology: switch positions with ... | [AIPE Thermal Design](capabilities/aipe.thermal-design.md) (`aipe.thermal-design`), `v0.3.0` | Not ready to start with one command. Missing: `quickstart.install`, `quickstart.self_test`. | not declared |
+| *No task declared; from its description:* System-level engineering workflow engine executing typed, checkpointed task graphs over AIPE specialist capabilities (electrical, thermal and magnetics ... | [AIPE Workflows](capabilities/aipe.workflows.md) (`aipe.workflows`), `v0.3.0` | Not ready to start with one command. Missing: `quickstart.install`, `quickstart.self_test`. | not declared |
+
+## Capability cards
+
+- [AIPE CAD Agent](capabilities/aipe.cad-agent.md): Parametric FreeCAD geometry for power-converter transformers, plate-fin heat sinks, liquid cold plates and full converter assemblies, with STEP/FCStd ...
+- [AIPE Core](capabilities/aipe.core.md): Versioned SI Engineering State and Component Stress schemas, evidence conventions, validation package and semantic interoperability contracts.
+- [AIPE Electrical Design](capabilities/aipe.electrical-design.md): Circuit-level design of power converters, one unit per topology, packaged as aipe_electrical.
+- [AIPE Field Simulation](capabilities/aipe.field-simulation.md): Reproducible open-source field-simulation workflows (Gmsh meshing, ElmerGrid conversion, ElmerSolver FEM) for power-electronics thermal conduction, 2-D ...
+- [AIPE Magnetics Database](capabilities/aipe.magnetics-database.md): Standardised, provenance-tracked magnetic data: material properties, core geometries and parts, measured core-loss tables, complex permeability / ...
+- [AIPE Magnetics Design](capabilities/aipe.magnetics-design.md): Evidence-first magnetic component design: consumes AIPE-Magnetics-Database (data standard v0.2), loss and hysteresis models with per-capability verification ...
+- [AIPE PCB Agent](capabilities/aipe.pcb-agent.md): Reproducible KiCad 10 automation for power-electronics PCBs - deterministic hierarchical schematic and footprint-library generation from a shared part ...
+- [AIPE Registry](capabilities/aipe.registry.md): Discover and validate canonical AIPE capabilities and publish reproducible machine-readable and Markdown indexes.
+- [AIPE Semiconductor Database](capabilities/aipe.semiconductor-database.md): Canonical V3 power semiconductor records with SI curves, source rights, evidence lineage, a conservative Core candidate adapter, DAB switch loss evaluation ...
+- [AIPE Simulation Skills](capabilities/aipe.simulation-skills.md): Simulation-tool usage skills for power electronics: procedural workflows for circuit simulation, control analysis, digital-control debugging, CAD packaging, ...
+- [AIPE Thermal Design](capabilities/aipe.thermal-design.md): Analytical thermal design evaluation for power semiconductors and their cooling (SI units), independent of the converter topology: switch positions with ...
+- [AIPE Workflows](capabilities/aipe.workflows.md): System-level engineering workflow engine executing typed, checkpointed task graphs over AIPE specialist capabilities (electrical, thermal and magnetics ...
+- [AIPE Academy](capabilities/aipe.academy.md): Original, AI-native Power and Energy Engineering curriculum in four domains (Foundations, Power Electronics, Power Systems, Renewable Energy) with ...
+- [AIPE Doc](capabilities/aipe.doc.md): AIPE-branded HTML document and slide templates (A4 and 16:9 print layouts) with shared stylesheets, a link/asset validator and a preview server; the ...
+- [AIPE IEEE Paper Agent](capabilities/aipe.ieee-paper-agent.md): Evidence-linked research planning and IEEE venue-specific manuscript production.
+- [Open Engineering Tool Catalogue](capabilities/aipe.open-source-catalogue.md): Community-curated external engineering tools with dated maintenance, licence and automation evidence.
+- [AIPE Labs Presentation](capabilities/aipe.presentation.md): Jekyll presentation and stable public URLs for Registry capabilities and Academy lessons.
+- [AIPE Sketcher](capabilities/aipe.sketch.md): AI-powered electrical schematic generation for power electronics and circuit engineering.
+
+## Optional
+
+- [Full index](aipe.md): every card in one file, then stages and groups.
+- [Machine-readable manifests](aipe.json) and [stages](graduation.json).

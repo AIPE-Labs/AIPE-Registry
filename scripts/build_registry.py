@@ -4,7 +4,9 @@ import argparse
 from pathlib import Path
 import sys
 
-from registry import ROOT, RegistryError, discover, document, graduation, json_text, markdown, require_valid
+import json
+
+from registry import ROOT, RegistryError, capability_files, discover, document, entry_file, graduation, json_text, markdown, require_valid
 
 
 def main(argv=None):
@@ -19,16 +21,28 @@ def main(argv=None):
         require_valid(entries)
         payload = document(entries)
         provenance = {e['manifest']['id']: e['provenance'] for e in entries}
-        outputs = {"aipe.json": json_text(payload), "aipe.md": markdown(payload, provenance),
-                   "graduation.json": json_text(graduation(entries))}
+        # The weekly quickstart job writes this file; it is an input of the build, never produced by it.
+        status_path = args.output_dir / "quickstart-status.json"
+        status = json.loads(status_path.read_text(encoding="utf-8")) if status_path.is_file() else None
+        outputs = {"aipe.json": json_text(payload), "aipe.md": markdown(payload, provenance, status),
+                   "llms.txt": entry_file(payload, provenance, status),
+                   "graduation.json": json_text(graduation(entries)),
+                   **capability_files(payload, provenance, status)}
+        cards = args.output_dir / "capabilities"
+        stale = sorted(f"capabilities/{path.name}" for path in cards.glob("*.md") if f"capabilities/{path.name}" not in outputs) if cards.is_dir() else []
         if args.check:
             for name, content in outputs.items():
                 if not (args.output_dir / name).is_file() or (args.output_dir / name).read_bytes() != content.encode("utf-8"):
                     raise RegistryError(f"generated output drift: {name}")
+            if stale:
+                raise RegistryError(f"generated output drift: {', '.join(stale)} no longer in the index")
         else:
-            args.output_dir.mkdir(parents=True, exist_ok=True)
             for name, content in outputs.items():
-                (args.output_dir / name).write_text(content, encoding="utf-8", newline="\n")
+                target = args.output_dir / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(content, encoding="utf-8", newline="\n")
+            for name in stale:
+                (args.output_dir / name).unlink()
         print(f"{'Verified' if args.check else 'Built'} {len(entries)} capabilities")
     except (RegistryError, OSError, UnicodeError) as exc:
         print(str(exc), file=sys.stderr)
