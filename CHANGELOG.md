@@ -1,7 +1,26 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 — 2026-12-05
 
+A task-first index that says how to start (`docs/proposals/0001-task-first-index.md`).
+
+- Manifest schema: two optional blocks. `quickstart` holds one install command, what that command cannot
+  bring, a self-test, a first command, the MCP server command, plugin commands and entry points for people.
+  `tasks` holds task phrases, each naming one of the manifest's own capability ids and the usual next
+  step. Every manifest that was valid before is still valid. The schema `$id` moves to the `v0.3.0` address.
+- Validation: a task must name a capability its manifest declares, and a next step must be another
+  capability in the index. Nothing declared in `quickstart` is executed by the build or by pull-request CI.
+- Generated files. `generated/llms.txt` is new: what AIPE Labs is, the find-by-task table and links.
+  `generated/capabilities/<id>.md` is new: one card per capability. `generated/aipe.md` keeps its name and
+  changes its content: opening, task table, cards, and the stage and group tables at the end, as
+  "Stages and groups". `aipe.json` and `graduation.json` keep their shape.
+- The task table lists the design flow and never hides a capability: without `quickstart.install` and
+  `quickstart.self_test` the cell says which is missing; without `tasks` the first sentence of the
+  description stands in and is marked as such.
+- `scripts/check_quickstart.py` and the weekly workflow `quickstart.yml` install each graduated capability
+  as its manifest says, in a fresh environment, run its self-test and write
+  `generated/quickstart-status.json` through a pull request. The index prints "verified" with the date only
+  when both steps passed for the pinned release. A failure never blocks the index.
 - AIPE-Doc is indexed at its AIPE-Labs address, now MIT-licensed; it stays incubating.
 - AIPE-Electrical-Design `v0.5.0` replaces `v0.3.0`; it adds a three-phase inverter and moves to
   contract line `0.2.x`.

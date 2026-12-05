@@ -282,7 +282,8 @@ def test_graduated_listed_first_and_index_envelope_unchanged(sources, manifest, 
     assert stages["capabilities"] == {manifest["id"]: {"stage": "graduated", "group": "design-flow", "release": "v0.1.0", "commit": "a" * 40, "repository": LABS}}
     text = (out / "aipe.md").read_text()
     assert "Stage: **graduated**, release `v0.1.0`." in text
-    assert text.index("## Graduated capabilities") < text.index(f"(`{manifest['id']}`)") < text.index("## Incubating capabilities")
+    assert text.index("## Find by task") < text.index("## AIPE Registry") < text.index("## Stages and groups")
+    assert text.index("### Graduated capabilities") < text.rindex(f"(`{manifest['id']}`)") < text.index("### Incubating capabilities")
 
     other = copy.deepcopy(manifest)
     other.update(id="aipe.aaa", name="Earlier Name", repository="https://github.com/FulongLi/AIPE-Other")
@@ -399,7 +400,7 @@ def test_group_is_set_in_the_source_list_and_never_changes_the_stage(sources, ma
     assert any(e["code"] == "schema" for e in errors([{**manifest, "group": "periphery"}]))
     payload = registry.document([entry(manifest)])
     text = registry.markdown(payload, {manifest["id"]: {"group": "periphery", "commit": "a" * 40}})
-    assert "### Periphery" in text and "### Design flow" not in text
+    assert "#### Periphery" in text and "#### Design flow" not in text
     assert "Stage: **incubating**, no tagged release pinned. Group: periphery." in text
     stages = registry.graduation([entry(manifest, provenance={"group": "periphery"})])["capabilities"][manifest["id"]]
     assert stages["stage"] == "incubating" and stages["group"] == "periphery"
@@ -421,3 +422,111 @@ def test_release_notes_pick_the_newest_released_section():
     released = set(re.findall(r"^## (\d+\.\d+\.\d+)", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"), re.M))
     named = re.search(r"/AIPE-Registry/v(\d+\.\d+\.\d+)/", schema_id).group(1)
     assert named in released and checked_in in released, "the schema $id names the release in which the schema last changed"
+
+
+QUICK = {"install": 'python -m pip install "aipe-registry==0.3.0"', "self_test": "aipe-registry --self-test",
+         "first_command": "aipe-registry validate", "requires": ["python>=3.10"],
+         "mcp": {"command": "aipe-registry-mcp", "transport": "stdio"},
+         "plugins": [{"host": "claude-code", "commands": ["claude plugin install aipe-registry"]}],
+         "entry_points": [{"kind": "explorer", "url": "https://example.org/explorer/"}, {"kind": "llms_txt", "url": "https://example.org/llms.txt"}]}
+
+
+def test_quickstart_and_tasks_are_optional_and_validated(manifest):
+    assert errors([manifest]) == []  # a manifest without the new fields stays valid
+    manifest["quickstart"] = copy.deepcopy(QUICK)
+    manifest["tasks"] = [{"task": "Validate a capability manifest", "capability": manifest["capabilities"][0]}]
+    assert errors([manifest]) == []
+    for mutate in (lambda m: m["quickstart"].update(install="two\nlines"),
+                   lambda m: m["quickstart"].pop("install"),                      # self_test needs install
+                   lambda m: m["quickstart"]["entry_points"][0].update(url="http://example.org/"),
+                   lambda m: m["quickstart"]["entry_points"][0].update(kind="blog"),
+                   lambda m: m["quickstart"].update(unknown="x"),
+                   lambda m: m.update(quickstart={}),
+                   lambda m: m["tasks"][0].update(task="a | b in a table"),
+                   lambda m: m["tasks"][0].pop("capability")):
+        broken = copy.deepcopy(manifest)
+        mutate(broken)
+        assert any(e["code"] == "schema" for e in errors([broken])), mutate
+
+
+def test_task_must_name_own_capability_and_known_next_step(manifest):
+    other = copy.deepcopy(manifest)
+    other.update(id="aipe.other", repository="https://github.com/FulongLi/AIPE-Other")
+    manifest["tasks"] = [{"task": "Validate a capability manifest", "capability": manifest["capabilities"][0], "next": ["aipe.other"]}]
+    assert errors([manifest, other]) == []
+    manifest["tasks"][0]["capability"] = "not-declared-here"
+    assert {e["code"] for e in errors([manifest, other])} == {"unknown_task_capability"}
+    manifest["tasks"][0].update(capability=manifest["capabilities"][0], next=["aipe.missing"])
+    assert {e["code"] for e in errors([manifest, other])} == {"unknown_next_step"}
+    manifest["tasks"][0]["next"] = [manifest["id"]]  # a capability is not its own next step
+    assert {e["code"] for e in errors([manifest, other])} == {"unknown_next_step"}
+
+
+def test_task_table_never_hides_a_capability_and_says_what_is_missing(manifest):
+    payload = registry.document([entry(manifest)])
+    table = "\n".join(registry.task_table(payload, {}))
+    assert f"(`{manifest['id']}`)" in table and "No task declared" in table
+    assert "Missing: `quickstart.install`, `quickstart.self_test`." in table
+    manifest["quickstart"] = {"install": QUICK["install"]}
+    table = "\n".join(registry.task_table(registry.document([entry(manifest)]), {}))
+    assert "Missing: `quickstart.self_test`." in table and "pip install" not in table
+    # periphery is listed in cards and governance, not in the task table
+    assert registry.task_table(payload, {manifest["id"]: {"group": "periphery"}})[2:] == []
+
+
+def test_verified_only_for_the_pinned_release_with_both_steps_passed(manifest):
+    manifest["quickstart"] = copy.deepcopy(QUICK)
+    manifest["tasks"] = [{"task": "Validate a capability manifest", "capability": manifest["capabilities"][0]}]
+    payload = registry.document([entry(manifest)])
+    source = {manifest["id"]: {"stage": "graduated", "release": "v0.3.0", "commit": "a" * 40}}
+    record = {"release": "v0.3.0", "install": "passed", "self_test": "passed", "checked_at": "2026-12-05T05:17:00Z", "seconds": 4.0}
+
+    def cell(**changes):
+        status = {"capabilities": {manifest["id"]: {**record, **changes}}}
+        return "\n".join(registry.task_table(payload, source, status))
+
+    assert "(verified 2026-12-05)" in cell() and "Validate a capability manifest" in cell()
+    assert "(not verified)" in "\n".join(registry.task_table(payload, source, None))
+    assert "(not verified)" in cell(release="v0.2.9")          # checked for another release
+    assert "(not verified)" in cell(self_test="failed")
+    assert "(not verified)" in cell(install="failed", self_test="not_run")
+
+
+def test_build_writes_entry_file_and_one_card_per_capability(sources, manifest, tmp_path):
+    out = tmp_path / "out"
+    assert build_registry.main(["--sources", str(sources), "--output-dir", str(out)]) == 0
+    assert sorted(p.name for p in out.iterdir()) == ["aipe.json", "aipe.md", "capabilities", "graduation.json", "llms.txt"]
+    card = (out / "capabilities" / f"{manifest['id']}.md").read_text()
+    entry_text = (out / "llms.txt").read_text()
+    assert card.startswith("# AIPE Registry\n") and "How to start:" in card
+    assert entry_text.startswith("# AIPE Labs\n\n> AIPE Labs publishes open engineering data, tools and agent workflows for power electronics.")
+    assert f"](capabilities/{manifest['id']}.md)" in entry_text and "Spirit Connect" not in entry_text
+    assert len(entry_text.encode()) < len((out / "aipe.md").read_text().encode())
+    assert build_registry.main(["--sources", str(sources), "--output-dir", str(out), "--check"]) == 0
+    (out / "capabilities" / "aipe.gone.md").write_text("stale")
+    assert build_registry.main(["--sources", str(sources), "--output-dir", str(out), "--check"]) == 1  # stale card is drift
+    assert build_registry.main(["--sources", str(sources), "--output-dir", str(out)]) == 0
+    assert not (out / "capabilities" / "aipe.gone.md").exists()
+
+
+def test_quickstart_status_file_is_an_input_of_the_build(sources, manifest, tmp_path):
+    out = tmp_path / "out"
+    out.mkdir()
+    (out / "quickstart-status.json").write_text(json.dumps({"schema_version": "0.1.0", "capabilities": {}}))
+    assert build_registry.main(["--sources", str(sources), "--output-dir", str(out)]) == 0
+    assert json.loads((out / "quickstart-status.json").read_text())["capabilities"] == {}  # read, never rewritten
+
+
+def test_check_quickstart_records_pass_fail_and_skips_self_test_after_a_failed_install(manifest, tmp_path):
+    import check_quickstart
+    manifest["quickstart"] = {"install": "python -c \"print('installed')\"", "self_test": "python -c \"import sys; sys.exit(0)\""}
+    passed = check_quickstart.check(manifest, "v0.3.0", tmp_path / "a", 120, "2026-12-05T00:00:00Z") if (tmp_path / "a").mkdir() is None else None
+    assert (passed["install"], passed["self_test"], passed["release"]) == ("passed", "passed", "v0.3.0") and "detail" not in passed
+    manifest["quickstart"]["self_test"] = "python -c \"import sys; print('no data'); sys.exit(3)\""
+    (tmp_path / "b").mkdir()
+    failed = check_quickstart.check(manifest, "v0.3.0", tmp_path / "b", 120, "2026-12-05T00:00:00Z")
+    assert (failed["install"], failed["self_test"]) == ("passed", "failed") and "no data" in failed["detail"]
+    manifest["quickstart"]["install"] = "python -c \"import sys; sys.exit(1)\""
+    (tmp_path / "c").mkdir()
+    broken = check_quickstart.check(manifest, "v0.3.0", tmp_path / "c", 120, "2026-12-05T00:00:00Z")
+    assert (broken["install"], broken["self_test"]) == ("failed", "not_run")

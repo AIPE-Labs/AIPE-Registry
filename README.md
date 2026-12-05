@@ -69,6 +69,7 @@ documentation below.
 - [Source repositories](sources/repositories.yaml) and
   [snapshot lock](sources/snapshots.lock.json)
 - [Graduated and incubating capabilities](docs/graduation.md)
-- Generated index: [aipe.json](generated/aipe.json) · [aipe.md](generated/aipe.md) ·
-  [graduation.json](generated/graduation.json)
+- Generated index: [llms.txt](generated/llms.txt) (short entry for agents) ·
+  [capabilities/](generated/capabilities) (one card each) · [aipe.md](generated/aipe.md) (everything) ·
+  [aipe.json](generated/aipe.json) · [graduation.json](generated/graduation.json)
 - [CHANGELOG.md](CHANGELOG.md) · [CONTRIBUTING.md](CONTRIBUTING.md)
