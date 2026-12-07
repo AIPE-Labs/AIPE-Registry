@@ -1,0 +1,48 @@
+name: Quickstart check
+# Weekly and on demand, never on pull requests: install each graduated capability as its manifest says, run its
+# self-test, record the result in generated/quickstart-status.json, rebuild the index and propose the change as a
+# pull request. Nothing here blocks the index; a failed capability reads "not verified" on the page.
+on:
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: quickstart
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-dev.txt
+      - name: Install and self-test each graduated capability
+        run: python scripts/check_quickstart.py
+      - name: Rebuild the index with the new status
+        run: |
+          python scripts/build_registry.py
+          python scripts/build_registry.py --check
+      - name: Propose the result
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- generated; then
+            echo "No change in the quickstart status."
+            exit 0
+          fi
+          branch="quickstart-status/$(date -u +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add generated
+          git commit -m "Quickstart status $(date -u +%Y-%m-%d)"
+          git push --force origin "$branch"
+          gh pr create --base main --head "$branch" --title "Quickstart status $(date -u +%Y-%m-%d)" \
+            --body "Result of the weekly install and self-test of graduated capabilities. Review generated/quickstart-status.json; merging changes the 'verified' dates in the index." \
+            || echo "::warning::The branch $branch was pushed but the pull request could not be opened; open it by hand or allow GitHub Actions to create pull requests in the repository settings."
