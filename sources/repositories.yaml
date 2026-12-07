@@ -18,7 +18,7 @@ repositories:
   - {id: aipe.registry, repository: 'https://github.com/AIPE-Labs/AIPE-Registry', ref: 86c19ba8c5b5b5af0e3ab944e43e2933a5258c1c, state: pinned, path: aipe.yaml, stage: graduated, release: v0.2.1}
   - {id: aipe.magnetics-database, repository: 'https://github.com/AIPE-Labs/AIPE-Magnetics-Database', ref: 84c86b7a688de5299e02dfa1ac5cac1ddb486241, state: pinned, path: aipe.yaml, stage: graduated, release: v0.4.1}
   - {id: aipe.semiconductor-database, repository: 'https://github.com/AIPE-Labs/AIPE-Semiconductor-Database', ref: 7c304eca818df8ce99c8e0fbaba6b94dc1b9c24b, state: pinned, path: aipe.yaml, stage: graduated, release: v3.3.0}
-  - {id: aipe.magnetics-design, repository: 'https://github.com/AIPE-Labs/AIPE-Magnetics-Design', ref: d79ce92095bdcf5b890c000e1c9d6a152cad7919, state: pinned, path: aipe.yaml, stage: graduated, release: v0.6.0}
+  - {id: aipe.magnetics-design, repository: 'https://github.com/AIPE-Labs/AIPE-Magnetics-Design', ref: 5b043968c399c6d2cc57aadab9c689007e8617c0, state: pinned, path: aipe.yaml, stage: graduated, release: v0.6.1}
   - {id: aipe.simulation-skills, repository: 'https://github.com/AIPE-Labs/AIPE-Simulation-Skills', ref: 4b444974814c3f1da97859ab1f95913a30a41fef, state: pinned, path: aipe.yaml, stage: graduated, release: v0.3.0}
   - {id: aipe.sketch, repository: 'https://github.com/FulongLi/AIPE-Sketcher', ref: 57a343e91b4005b14f57e2bc51685de6a5f4a983, state: pinned, path: aipe.yaml, group: periphery}
   - {id: aipe.academy, repository: 'https://github.com/FulongLi/AIPE-Academy', ref: d98428c21ff6a77e4b8d16d9690a077efaa639c3, state: pinned, path: aipe.yaml, group: periphery}
@@ -31,4 +31,4 @@ repositories:
   - {id: aipe.cad-agent, repository: 'https://github.com/AIPE-Labs/AIPE-CAD-Agent', ref: a50d311b25c278e831e698a6731b33b7bf2e4e43, state: pinned, path: aipe.yaml, stage: graduated, release: v0.2.0}
   - {id: aipe.pcb-agent, repository: 'https://github.com/AIPE-Labs/AIPE-PCB-Agent', ref: 2d2f539e2bf4c0e3d98a116f4f208ad29ea43942, state: pinned, path: aipe.yaml, stage: graduated, release: v0.2.1}
   - {id: aipe.electrical-design, repository: 'https://github.com/AIPE-Labs/AIPE-Electrical-Design', ref: a0db5e010be4a20b42eea66431373ee9cfd573e9, state: pinned, path: aipe.yaml, stage: graduated, release: v0.5.0}
-  - {id: aipe.thermal-design, repository: 'https://github.com/AIPE-Labs/AIPE-Thermal-Design', ref: 84ad530aef29f2f9d0dcdc256881b40585f4be9d, state: pinned, path: aipe.yaml, stage: graduated, release: v0.3.0}
+  - {id: aipe.thermal-design, repository: 'https://github.com/AIPE-Labs/AIPE-Thermal-Design', ref: e422e6b48c39cb92a23d47011e8707a92d08e008, state: pinned, path: aipe.yaml, stage: graduated, release: v0.3.1}

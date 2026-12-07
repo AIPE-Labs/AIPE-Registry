@@ -1369,7 +1369,8 @@
             "aipe.magnetics.design_magnetic_slot": {
               "family": "engineering",
               "maturity": "prototype",
-              "notes": "no verification level claimed: one entry that dispatches on the slot of an AIPE-Core Component Stress record (two windings: waveform-informed transformer design; one winding: a gapped ferrite inductor on an E or ETD pair, or a ring-core powder inductor from the stored B-H curve, as the request names; the gapped design takes turns and ranking from a 2-D field solution that is an order of magnitude and has no independent reference; pytest-covered on the AIPE-Core example records; the manufacturer loss fits used for powder cores are not confirmed against a manufacturer document"
+              "notes": "L1 is software correctness only (the slot entry equals the direct transformer design, quantities of the stress record cannot be overridden, invalid input is rejected). One entry that dispatches on the slot of an AIPE-Core Component Stress record: two windings run the waveform-informed transformer design; one winding runs a gapped ferrite inductor on an E or ETD pair or a ring-core powder inductor, as the request names. No loss, temperature or gap figure of the inductor designs has been compared with an independent reference; the gapped design takes turns and ranking from a 2-D field solution that is an order of magnitude; the manufacturer loss fits used for powder cores are not confirmed against a manufacturer document",
+              "verification": "L1"
             },
             "aipe.magnetics.design_transformer": {
               "family": "engineering",
@@ -1462,7 +1463,7 @@
               "status": "reference-and-user-import"
             }
           ],
-          "package": "aipe-magnetics-design 0.6.0",
+          "package": "aipe-magnetics-design 0.6.1",
           "platforms": [
             "linux",
             "windows",
@@ -1507,7 +1508,7 @@
             "requires_registry_service": false
           },
           "verification_evidence": [
-            "src/aipe_magnetics_design/verification/evidence/v0.6.0.json"
+            "src/aipe_magnetics_design/verification/evidence/v0.6.1.json"
           ]
         }
       },
@@ -1692,9 +1693,9 @@
           "tests/mcp/test_server.py",
           "tests/integrations/test_core_roundtrip.py",
           "tests/plugins/test_packaging.py",
-          "docs/verification-report-v0.6.0.md",
-          "src/aipe_magnetics_design/verification/evidence/v0.6.0.json",
-          "docs/release-verification-v0.6.0.md",
+          "docs/verification-report-v0.6.1.md",
+          "src/aipe_magnetics_design/verification/evidence/v0.6.1.json",
+          "docs/release-verification-v0.6.1.md",
           ".github/workflows/ci.yml",
           "tests/test_database_integration.py"
         ],
@@ -3180,8 +3181,8 @@
         "thermal-design-constraints"
       ],
       "compatibility": {
-        "core": "0.1.x",
-        "engineering_state": "0.1.x",
+        "core": "0.2.x",
+        "engineering_state": "0.2.x",
         "integration": "mapped"
       },
       "connectors": [],
@@ -3189,7 +3190,7 @@
         {
           "id": "aipe.core",
           "optional": true,
-          "version": "0.1.x"
+          "version": "0.2.x"
         }
       ],
       "description": "Analytical thermal design evaluation for power semiconductors and their cooling (SI units), independent of the converter topology: switch positions with paralleled devices on shared heat sinks or cold plates, junction / case / sink temperatures with the electrothermal loop closed, junction-temperature ripple over the repetition period from a loss profile and a Foster or Cauer impedance, sets of operating points (sized on the worst, weighted means); plate-fin heat-sink correlation model (natural and forced convection, pressure drop and fan operating point, fin efficiency, spreading resistance, heat-load solve, seeded Pareto optimiser), steady-state shared-sink thermal networks with Foster/Cauer transient impedances, loss(Tj) <-> Tj electrothermal iteration, natural / forced-air / liquid cold-plate comparison with explicit review items, Stage A heat-sink geometry screening with junction-limit checks, the AIPE 10 kW DAB case and a 100 kW inverter case with placeholder devices. No CFD, FEM or measured values.",
@@ -3209,7 +3210,7 @@
         "aipe.thermal-design": {
           "cli": "aipe-thermal",
           "heatsink_model_version": "1.0.0",
-          "package": "aipe-thermal 0.3.0",
+          "package": "aipe-thermal 0.3.1",
           "python": ">=3.10",
           "python_package": "aipe_thermal",
           "replaces": {
@@ -3217,6 +3218,7 @@
             "pea.thermal": "aipe_thermal"
           },
           "result_schemas": [
+            "aipe-thermal-self-test/0.1",
             "aipe-thermal-system/0.1",
             "aipe-thermal-system-set/0.1",
             "aipe-inverter-thermal-case/0.1",
@@ -3240,7 +3242,7 @@
           "name": "switch-positions"
         },
         {
-          "description": "AIPE-Core 0.2.0 Component Stress document or set (Python, aipe_thermal.stress): slots and groups become positions and sinks; the caller supplies the part's thermal data and a loss law, or the loss profile from a device-loss model.",
+          "description": "AIPE-Core 0.2 Component Stress document or set (Python, aipe_thermal.stress): slots and groups become positions and sinks; the caller supplies the part's thermal data and a loss law, or the loss profile from a device-loss model.",
           "name": "component-stress",
           "schema": "https://raw.githubusercontent.com/AIPE-Labs/AIPE-Core/v0.2.0/schemas/component-stress.schema.json"
         },
@@ -3259,7 +3261,7 @@
         {
           "description": "Optional AIPE-Core Engineering State whose semiconductor losses, ambient temperature and limits are mapped to the device paths by the caller (AIPE-Workflows thermal adapter).",
           "name": "engineering-state",
-          "schema": "https://raw.githubusercontent.com/AIPE-Labs/AIPE-Core/v0.1.0/schemas/engineering-state.schema.json"
+          "schema": "https://raw.githubusercontent.com/AIPE-Labs/AIPE-Core/v0.2.0/schemas/engineering-state.schema.json"
         }
       ],
       "license": "MIT",
@@ -3342,10 +3344,11 @@
           "tests/test_regression_recorded.py",
           "tests/test_manifest.py",
           "tests/test_system.py",
+          "tests/test_selftest.py",
           "docs/validation.md"
         ],
         "limitations": [
-          "The optional adapter aipe_thermal.stress reads AIPE-Core 0.2.0 Component Stress documents; the compatibility fields of this manifest still say 0.1.x because the Registry schema does not accept 0.2.x yet. The Engineering State mapping is done by the caller (AIPE-Workflows).",
+          "AIPE-Core is optional: aipe_thermal.stress and the inverter case read Component Stress documents with aipe-core 0.2.1 or later (the schema identifiers are those of Core 0.2.0, unchanged in 0.2.1); the rest of the package runs without it. The Engineering State mapping is done by the caller (AIPE-Workflows).",
           "The 100 kW inverter case uses placeholder device and cold-plate data to show the ripple calculation; it is not a design result. docs/high-power.md lists what a liquid-cooled module design needs that the models do not have (chip cross-coupling, pin-fin coolers, coolant heating along the flow path, pump curves, lifetime).",
           "Ripple model: junction-to-case impedance only, case and sink at their mean temperature, loss profile evaluated at the mean junction temperature, equal sharing between parallel devices. Cost is not modelled.",
           "Tested means: analytic limit checks of every correlation, migrated unit tests of the networks, electrothermal loop, cooling comparison, screening and CLI, and regression comparisons against the numbers recorded by the AIPE DAB workflow run of 2026-10-21 (cooling 63.0 / 64.3 / 79.2 degC, Stage A knee 0.4405 K/W and 0.2783 kg, heat-sink model 1.426012 K/W and 1.609200 kg).",
