@@ -2,7 +2,7 @@
 
 Evidence-first magnetic component design: consumes AIPE-Magnetics-Database (data standard v0.2), loss and hysteresis models with per-capability verification evidence, inductor/transformer design calculations, local MCP server and standalone Codex / Claude Code plugins.
 
-Stage: **graduated**, release `v0.6.0`. Group: design flow.
+Stage: **graduated**, release `v0.6.1`. Group: design flow.
 
 Repository: https://github.com/AIPE-Labs/AIPE-Magnetics-Design. Licence: `MIT`. Validation: `tested`.
 
@@ -23,20 +23,20 @@ Used by (derived from declared dependencies): `aipe.workflows`.
 - Limitation: Model implementations are verified against analytical, independent-numerical and published references (L2); no experimental (L3) validation is bundled.
 - Limitation: Material and core parameters are datasheet-derived with locators and remain review_status unreviewed until an owner review.
 - Limitation: No magnetic datasets are stored in this repository; all data come from AIPE-Magnetics-Database under its per-source licences.
-- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/d79ce92095bdcf5b890c000e1c9d6a152cad7919/README.md)
-- [Documentation: CHANGELOG.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/d79ce92095bdcf5b890c000e1c9d6a152cad7919/CHANGELOG.md)
-- [Documentation: docs/architecture.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/d79ce92095bdcf5b890c000e1c9d6a152cad7919/docs/architecture.md)
-- [Documentation: docs/audit-v0.1.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/d79ce92095bdcf5b890c000e1c9d6a152cad7919/docs/audit-v0.1.md)
-- [Documentation: docs/migration-v0.3.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/d79ce92095bdcf5b890c000e1c9d6a152cad7919/docs/migration-v0.3.md)
-- [Documentation: docs/review-v0.3.0.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/d79ce92095bdcf5b890c000e1c9d6a152cad7919/docs/review-v0.3.0.md)
-- [Documentation: docs/design-view.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/d79ce92095bdcf5b890c000e1c9d6a152cad7919/docs/design-view.md)
-- [Documentation: docs/models.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/d79ce92095bdcf5b890c000e1c9d6a152cad7919/docs/models.md)
-- [Documentation: docs/verification.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/d79ce92095bdcf5b890c000e1c9d6a152cad7919/docs/verification.md)
-- [Documentation: docs/api.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/d79ce92095bdcf5b890c000e1c9d6a152cad7919/docs/api.md)
-- [Documentation: docs/mcp.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/d79ce92095bdcf5b890c000e1c9d6a152cad7919/docs/mcp.md)
-- [Documentation: docs/plugins.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/d79ce92095bdcf5b890c000e1c9d6a152cad7919/docs/plugins.md)
-- [Documentation: docs/core-integration.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/d79ce92095bdcf5b890c000e1c9d6a152cad7919/docs/core-integration.md)
-- [Documentation: docs/sources.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/d79ce92095bdcf5b890c000e1c9d6a152cad7919/docs/sources.md)
-- [Documentation: docs/demo-dab-10kw.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/d79ce92095bdcf5b890c000e1c9d6a152cad7919/docs/demo-dab-10kw.md)
-- [Documentation: docs/waveform-informed-design.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/d79ce92095bdcf5b890c000e1c9d6a152cad7919/docs/waveform-informed-design.md)
-- [Documentation: LICENSING.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/d79ce92095bdcf5b890c000e1c9d6a152cad7919/LICENSING.md)
+- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/5b043968c399c6d2cc57aadab9c689007e8617c0/README.md)
+- [Documentation: CHANGELOG.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/5b043968c399c6d2cc57aadab9c689007e8617c0/CHANGELOG.md)
+- [Documentation: docs/architecture.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/5b043968c399c6d2cc57aadab9c689007e8617c0/docs/architecture.md)
+- [Documentation: docs/audit-v0.1.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/5b043968c399c6d2cc57aadab9c689007e8617c0/docs/audit-v0.1.md)
+- [Documentation: docs/migration-v0.3.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/5b043968c399c6d2cc57aadab9c689007e8617c0/docs/migration-v0.3.md)
+- [Documentation: docs/review-v0.3.0.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/5b043968c399c6d2cc57aadab9c689007e8617c0/docs/review-v0.3.0.md)
+- [Documentation: docs/design-view.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/5b043968c399c6d2cc57aadab9c689007e8617c0/docs/design-view.md)
+- [Documentation: docs/models.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/5b043968c399c6d2cc57aadab9c689007e8617c0/docs/models.md)
+- [Documentation: docs/verification.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/5b043968c399c6d2cc57aadab9c689007e8617c0/docs/verification.md)
+- [Documentation: docs/api.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/5b043968c399c6d2cc57aadab9c689007e8617c0/docs/api.md)
+- [Documentation: docs/mcp.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/5b043968c399c6d2cc57aadab9c689007e8617c0/docs/mcp.md)
+- [Documentation: docs/plugins.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/5b043968c399c6d2cc57aadab9c689007e8617c0/docs/plugins.md)
+- [Documentation: docs/core-integration.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/5b043968c399c6d2cc57aadab9c689007e8617c0/docs/core-integration.md)
+- [Documentation: docs/sources.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/5b043968c399c6d2cc57aadab9c689007e8617c0/docs/sources.md)
+- [Documentation: docs/demo-dab-10kw.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/5b043968c399c6d2cc57aadab9c689007e8617c0/docs/demo-dab-10kw.md)
+- [Documentation: docs/waveform-informed-design.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/5b043968c399c6d2cc57aadab9c689007e8617c0/docs/waveform-informed-design.md)
+- [Documentation: LICENSING.md](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/5b043968c399c6d2cc57aadab9c689007e8617c0/LICENSING.md)

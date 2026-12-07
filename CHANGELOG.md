@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- AIPE-Thermal-Design `v0.3.1` and AIPE-Magnetics-Design `v0.6.1` replace `v0.3.0` and `v0.6.0`.
+
 ## 0.3.0 — 2026-12-05
 
 A task-first index that says how to start (`docs/proposals/0001-task-first-index.md`).

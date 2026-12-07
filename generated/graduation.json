@@ -54,9 +54,9 @@
       "stage": "graduated"
     },
     "aipe.magnetics-design": {
-      "commit": "d79ce92095bdcf5b890c000e1c9d6a152cad7919",
+      "commit": "5b043968c399c6d2cc57aadab9c689007e8617c0",
       "group": "design-flow",
-      "release": "v0.6.0",
+      "release": "v0.6.1",
       "repository": "https://github.com/AIPE-Labs/AIPE-Magnetics-Design",
       "stage": "graduated"
     },
@@ -107,9 +107,9 @@
       "stage": "incubating"
     },
     "aipe.thermal-design": {
-      "commit": "84ad530aef29f2f9d0dcdc256881b40585f4be9d",
+      "commit": "e422e6b48c39cb92a23d47011e8707a92d08e008",
       "group": "design-flow",
-      "release": "v0.3.0",
+      "release": "v0.3.1",
       "repository": "https://github.com/AIPE-Labs/AIPE-Thermal-Design",
       "stage": "graduated"
     },

@@ -119,16 +119,16 @@
       "state": "pinned"
     },
     {
-      "commit": "d79ce92095bdcf5b890c000e1c9d6a152cad7919",
-      "committed_at": "2026-12-03T15:59:23+00:00",
+      "commit": "5b043968c399c6d2cc57aadab9c689007e8617c0",
+      "committed_at": "2026-12-05T21:08:18+00:00",
       "id": "aipe.magnetics-design",
       "manifest_dirty": false,
       "origin": "local_checkout",
       "path": "aipe.yaml",
-      "ref": "d79ce92095bdcf5b890c000e1c9d6a152cad7919",
-      "release": "v0.6.0",
+      "ref": "5b043968c399c6d2cc57aadab9c689007e8617c0",
+      "release": "v0.6.1",
       "repository": "https://github.com/AIPE-Labs/AIPE-Magnetics-Design",
-      "sha256": "28fdf682f4c9d38836b6e30e7da1f6f76527d32956f381ecd97af88148379622",
+      "sha256": "f8dbacf34249dc48db4c99ac998ce1da2af60da0f08712f48683a61c31438ef7",
       "snapshot": "snapshots/aipe.magnetics-design.yaml",
       "stage": "graduated",
       "state": "pinned"
@@ -236,16 +236,16 @@
       "state": "pinned"
     },
     {
-      "commit": "84ad530aef29f2f9d0dcdc256881b40585f4be9d",
-      "committed_at": "2026-12-02T11:14:45+00:00",
+      "commit": "e422e6b48c39cb92a23d47011e8707a92d08e008",
+      "committed_at": "2026-12-05T21:01:04+00:00",
       "id": "aipe.thermal-design",
       "manifest_dirty": false,
       "origin": "local_checkout",
       "path": "aipe.yaml",
-      "ref": "84ad530aef29f2f9d0dcdc256881b40585f4be9d",
-      "release": "v0.3.0",
+      "ref": "e422e6b48c39cb92a23d47011e8707a92d08e008",
+      "release": "v0.3.1",
       "repository": "https://github.com/AIPE-Labs/AIPE-Thermal-Design",
-      "sha256": "62054a379000f696fc7b69f2792883864531bb136292c0b746b8ea845d634813",
+      "sha256": "a0291032a78a5c6341204c7ce8ebed6e90ee255648d3ae76750f8513b99b3bc9",
       "snapshot": "snapshots/aipe.thermal-design.yaml",
       "stage": "graduated",
       "state": "pinned"
