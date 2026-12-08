@@ -458,6 +458,8 @@ def test_task_must_name_own_capability_and_known_next_step(manifest):
     assert {e["code"] for e in errors([manifest, other])} == {"unknown_task_capability"}
     manifest["tasks"][0].update(capability=manifest["capabilities"][0], next=["aipe.missing"])
     assert {e["code"] for e in errors([manifest, other])} == {"unknown_next_step"}
+    manifest["tasks"][0]["next"] = ["aipe.magnetic-design"]  # misspelt: still an error for a manifest validated alone
+    assert {e["code"] for e in errors([manifest])} == {"unknown_next_step"}
     manifest["tasks"][0]["next"] = [manifest["id"]]  # a capability is not its own next step
     assert {e["code"] for e in errors([manifest, other])} == {"unknown_next_step"}
 
@@ -530,3 +532,29 @@ def test_check_quickstart_records_pass_fail_and_skips_self_test_after_a_failed_i
     (tmp_path / "c").mkdir()
     broken = check_quickstart.check(manifest, "v0.3.0", tmp_path / "c", 120, "2026-12-05T00:00:00Z")
     assert (broken["install"], broken["self_test"]) == ("failed", "not_run")
+
+
+def test_next_step_may_point_downstream_when_a_repository_validates_alone():
+    """The AIPE-Magnetics-Database case: its tasks name aipe.magnetics-design, which is never in its own CI set."""
+    database = registry.read_yaml(ROOT / "sources/snapshots/aipe.magnetics-database.yaml")
+    core = registry.read_yaml(ROOT / "sources/snapshots/aipe.core.yaml")
+    database["tasks"] = [{"task": f"Look up magnetic data, case {n}", "capability": "magnetics-material-lookup", "next": ["aipe.magnetics-design"]} for n in range(4)]
+    assert errors([database]) == []                       # alone
+    assert errors([database, core]) == []                 # with its usual companion
+    design = registry.read_yaml(ROOT / "sources/snapshots/aipe.magnetics-design.yaml")
+    assert errors([database, core, design]) == []         # and with the downstream manifest present
+    database["tasks"][0]["next"] = ["aipe.magnetics-desing"]
+    assert [e["code"] for e in errors([database, core])] == ["unknown_next_step"]
+    database["tasks"][0]["next"] = [database["id"]]
+    assert [e["code"] for e in errors([database, core])] == ["unknown_next_step"]
+
+
+def test_next_step_check_of_the_full_index_is_still_strict(monkeypatch):
+    entries = registry.discover()
+    assert registry.indexed_ids() == {e["manifest"]["id"] for e in entries}
+    first = copy.deepcopy(entries[0])
+    first["manifest"]["tasks"] = [{"task": "A task with a next step outside the index", "capability": first["manifest"]["capabilities"][0], "next": ["aipe.not-indexed"]}]
+    codes_found = {d["code"] for d in registry.validate([first, *entries[1:]]) if d["severity"] == "error"}
+    assert codes_found == {"unknown_next_step"}
+    monkeypatch.setattr(registry, "source_records", lambda *a, **k: (_ for _ in ()).throw(registry.RegistryError("unreadable")))
+    assert registry.indexed_ids() == set()                # an unreadable source list narrows the check, never widens it

@@ -1,8 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.3.1 — 2026-12-08
 
-- AIPE-Thermal-Design `v0.3.1` and AIPE-Magnetics-Design `v0.6.1` replace `v0.3.0` and `v0.6.0`.
+- Fix: a repository validating its own manifest (`validate.py aipe.yaml`, alone or with its dependencies)
+  got `unknown_next_step` for every task whose `next` named a capability outside the given set. `next`
+  points downstream, so that capability is never in the set. A `next` id is now accepted when it is one of
+  the manifests given or any capability id in the Registry's source list; a misspelt or unindexed id and a
+  capability naming itself are still errors. The check of the full index is unchanged.
+- AIPE-Thermal-Design `v0.3.1` and AIPE-Magnetics-Design `v0.6.1` replace `v0.3.0` and `v0.6.0`. These two
+  records are already in the tree tagged `v0.3.0`, which was cut one commit after its changelog section.
 
 ## 0.3.0 — 2026-12-05
 

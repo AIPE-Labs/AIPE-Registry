@@ -242,6 +242,14 @@ def discover(sources=ROOT / "sources/repositories.yaml", checkouts=None):
     return result
 
 
+def indexed_ids():
+    """Ids of every capability in this checkout's source list; empty if the list cannot be read."""
+    try:
+        return {record["id"] for record in source_records()}
+    except (RegistryError, OSError, UnicodeError):
+        return set()
+
+
 def validate(entries, today=None, stale_days=365, check_links=False):
     schema = json.loads((ROOT / "schema/capability-manifest.schema.json").read_text(encoding="utf-8"))
     checker = FormatChecker()
@@ -326,12 +334,16 @@ def validate(entries, today=None, stale_days=365, check_links=False):
             report("warning", "legacy_replacement", ident, "review replacement/migration documentation before use")
         if manifest["license"] == "NOASSERTION":
             report("warning", "unresolved_license", ident, "rights remain unconfirmed; no open-source licence inferred")
+    # A next step points downstream, at a capability that is not a dependency and so is usually absent when a
+    # repository validates its own manifest. It is therefore checked against every id the Registry indexes as well
+    # as the manifests given. For the full index the two sets are the same, so that check is unchanged.
+    known = set(ids) | indexed_ids()
     for ident, manifest in sorted(ids.items()):
         for task in manifest.get("tasks", []):
             if task["capability"] not in manifest["capabilities"]:
                 report("error", "unknown_task_capability", ident, f"task names {task['capability']}, which this manifest does not declare")
             for target in task.get("next", []):
-                if target == ident or target not in ids:
+                if target == ident or target not in known:
                     report("error", "unknown_next_step", ident, f"task '{task['task']}' names next step {target}")
         line = manifest["compatibility"]["core"]
         if served is not None and ident != CORE_ID and line not in served:

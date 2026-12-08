@@ -77,8 +77,13 @@ tasks:
 - `entry_points` kinds: `explorer`, `dataset`, `documentation`, `api`, `llms_txt`. A data server links its
   own `llms.txt` here; the Registry's `llms.txt` says nothing about that server's entities or API.
 - A `task` is a short phrase in the repository's own words, without `|`. `capability` is one of the
-  manifest's capability ids. `next` lists Registry ids of what usually follows; the index also shows who
-  depends on the capability, labelled as derived.
+  manifest's capability ids. `next` is optional and lists Registry ids of what usually follows; the index
+  also shows who depends on the capability, labelled as derived.
+- `next` points downstream, at capabilities that are not dependencies. A repository therefore validates
+  its manifest alone or with its dependencies, as before, and does **not** add downstream manifests to its
+  CI: a `next` id is accepted when it is one of the manifests given or any capability id in the source
+  list of the Registry checkout that runs the validator. A misspelt id, an id the Registry does not index,
+  and the capability naming itself are errors (`unknown_next_step`).
 
 The index shows a command under "how to start" only when `install` and `self_test` are both declared, and
 "verified" only after the weekly check passed both for the pinned release (`scripts/check_quickstart.py`).
