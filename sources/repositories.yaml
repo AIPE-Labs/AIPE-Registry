@@ -16,8 +16,8 @@ schema_version: 0.1.0
 repositories:
   - {id: aipe.core, repository: 'https://github.com/AIPE-Labs/AIPE-Core', ref: eef13bfc8c93f049354f4701b799d1e9ca9a6d11, state: pinned, path: aipe.yaml, stage: graduated, release: v0.2.2}
   - {id: aipe.registry, repository: 'https://github.com/AIPE-Labs/AIPE-Registry', ref: 86c19ba8c5b5b5af0e3ab944e43e2933a5258c1c, state: pinned, path: aipe.yaml, stage: graduated, release: v0.2.1}
-  - {id: aipe.magnetics-database, repository: 'https://github.com/AIPE-Labs/AIPE-Magnetics-Database', ref: 84c86b7a688de5299e02dfa1ac5cac1ddb486241, state: pinned, path: aipe.yaml, stage: graduated, release: v0.4.1}
-  - {id: aipe.semiconductor-database, repository: 'https://github.com/AIPE-Labs/AIPE-Semiconductor-Database', ref: 7c304eca818df8ce99c8e0fbaba6b94dc1b9c24b, state: pinned, path: aipe.yaml, stage: graduated, release: v3.3.0}
+  - {id: aipe.magnetics-database, repository: 'https://github.com/AIPE-Labs/AIPE-Magnetics-Database', ref: 8794bd208068b1469156361ac56217334f445e26, state: pinned, path: aipe.yaml, stage: graduated, release: v0.4.2}
+  - {id: aipe.semiconductor-database, repository: 'https://github.com/AIPE-Labs/AIPE-Semiconductor-Database', ref: 3af36832a493c5e103f8ec1e14460e5ee1b18ccd, state: pinned, path: aipe.yaml, stage: graduated, release: v3.4.0}
   - {id: aipe.magnetics-design, repository: 'https://github.com/AIPE-Labs/AIPE-Magnetics-Design', ref: 5b043968c399c6d2cc57aadab9c689007e8617c0, state: pinned, path: aipe.yaml, stage: graduated, release: v0.6.1}
   - {id: aipe.simulation-skills, repository: 'https://github.com/AIPE-Labs/AIPE-Simulation-Skills', ref: 4b444974814c3f1da97859ab1f95913a30a41fef, state: pinned, path: aipe.yaml, stage: graduated, release: v0.3.0}
   - {id: aipe.sketch, repository: 'https://github.com/FulongLi/AIPE-Sketcher', ref: 57a343e91b4005b14f57e2bc51685de6a5f4a983, state: pinned, path: aipe.yaml, group: periphery}

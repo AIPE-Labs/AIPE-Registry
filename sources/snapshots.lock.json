@@ -104,16 +104,16 @@
       "state": "pinned"
     },
     {
-      "commit": "84c86b7a688de5299e02dfa1ac5cac1ddb486241",
-      "committed_at": "2026-12-04T16:29:06+00:00",
+      "commit": "8794bd208068b1469156361ac56217334f445e26",
+      "committed_at": "2026-12-08T11:52:34+00:00",
       "id": "aipe.magnetics-database",
       "manifest_dirty": false,
       "origin": "local_checkout",
       "path": "aipe.yaml",
-      "ref": "84c86b7a688de5299e02dfa1ac5cac1ddb486241",
-      "release": "v0.4.1",
+      "ref": "8794bd208068b1469156361ac56217334f445e26",
+      "release": "v0.4.2",
       "repository": "https://github.com/AIPE-Labs/AIPE-Magnetics-Database",
-      "sha256": "ceafb0c7f436bd4ceb64aa93dbea1ffeed4cdde092f21c5d8d29ef8635bc138e",
+      "sha256": "67aa4df23b1683d5c9f534582cd795c0a977ab76a1664cb4ad881f569141807e",
       "snapshot": "snapshots/aipe.magnetics-database.yaml",
       "stage": "graduated",
       "state": "pinned"
@@ -192,16 +192,16 @@
       "state": "pinned"
     },
     {
-      "commit": "7c304eca818df8ce99c8e0fbaba6b94dc1b9c24b",
-      "committed_at": "2026-12-02T11:23:55+00:00",
+      "commit": "3af36832a493c5e103f8ec1e14460e5ee1b18ccd",
+      "committed_at": "2026-12-08T11:53:37+00:00",
       "id": "aipe.semiconductor-database",
       "manifest_dirty": false,
       "origin": "local_checkout",
       "path": "aipe.yaml",
-      "ref": "7c304eca818df8ce99c8e0fbaba6b94dc1b9c24b",
-      "release": "v3.3.0",
+      "ref": "3af36832a493c5e103f8ec1e14460e5ee1b18ccd",
+      "release": "v3.4.0",
       "repository": "https://github.com/AIPE-Labs/AIPE-Semiconductor-Database",
-      "sha256": "9d3c39a0c7676dbbfe959b35444503d165ff52ba4b7786a0b407c82b8d9523ee",
+      "sha256": "d36987cec37e45c4ef19e8099fdbd843fb167ca74dac5d3fe9201ae21c06540b",
       "snapshot": "snapshots/aipe.semiconductor-database.yaml",
       "stage": "graduated",
       "state": "pinned"

@@ -47,9 +47,9 @@
       "stage": "incubating"
     },
     "aipe.magnetics-database": {
-      "commit": "84c86b7a688de5299e02dfa1ac5cac1ddb486241",
+      "commit": "8794bd208068b1469156361ac56217334f445e26",
       "group": "design-flow",
-      "release": "v0.4.1",
+      "release": "v0.4.2",
       "repository": "https://github.com/AIPE-Labs/AIPE-Magnetics-Database",
       "stage": "graduated"
     },
@@ -87,9 +87,9 @@
       "stage": "graduated"
     },
     "aipe.semiconductor-database": {
-      "commit": "7c304eca818df8ce99c8e0fbaba6b94dc1b9c24b",
+      "commit": "3af36832a493c5e103f8ec1e14460e5ee1b18ccd",
       "group": "design-flow",
-      "release": "v3.3.0",
+      "release": "v3.4.0",
       "repository": "https://github.com/AIPE-Labs/AIPE-Semiconductor-Database",
       "stage": "graduated"
     },
