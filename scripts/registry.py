@@ -350,7 +350,11 @@ def validate(entries, today=None, stale_days=365, check_links=False):
             report("error", "unserved_contract_line", ident, f"compatibility.core {line} is not served by the indexed {CORE_ID} ({', '.join(served) or 'none'})")
         for dependency in manifest["dependencies"]:
             target = ids.get(dependency["id"])
-            if target is None:
+            if target is None and dependency["id"] in known:
+                # Indexed by the Registry but not among the manifests given: the id is real, its contract line
+                # cannot be compared here. Say so instead of failing a repository that validates its manifest alone.
+                report("warning", "dependency_not_given", ident, f"{dependency['id']} is indexed but its manifest was not given; its contract line was not checked")
+            elif target is None:
                 report("error", "unknown_dependency", ident, dependency["id"])
             elif dependency["id"] == CORE_ID:
                 # A dependency on Core names the contract line the dependent is written against.
@@ -605,16 +609,56 @@ def markdown(payload, provenance=None, status=None):
     return _text(lines)
 
 
+def start_table(payload, provenance, status=None):
+    """How to start, once per design-flow capability. A missing or unverified start is stated, never left out."""
+    lines = ["| Capability | Install | Self-test | First command | Status |", "| --- | --- | --- | --- | --- |"]
+    for m in _ordered(payload, provenance):
+        source = provenance.get(m["id"])
+        if group_of(source) != "design-flow":
+            continue
+        quick = m.get("quickstart") or {}
+        release = (source or {}).get("release")
+        label = f"[`{m['id']}`](capabilities/{m['id']}.md) " + (f"`{release}`" if release else "work in progress")
+        missing = [field for field in ("install", "self_test") if field not in quick]
+        state = ("missing: " + ", ".join(missing)) if missing else (quickstart_status(status, m, source) or "not verified")
+        cells = [_code(quick[field]) if field in quick else "" for field in ("install", "self_test", "first_command")]
+        lines.append(f"| {label} | {cells[0]} | {cells[1]} | {cells[2]} | {state} |")
+    return lines
+
+
+def short_task_table(payload, provenance):
+    """Task, capability, usual next step. The capability links to its card; its start is one row in the start table."""
+    lines = ["| Task | Capability | Usual next step |", "| --- | --- | --- |"]
+    for m in _ordered(payload, provenance):
+        if group_of(provenance.get(m["id"])) != "design-flow":
+            continue
+        link = f"[`{m['id']}`](capabilities/{m['id']}.md)"
+        for task in m.get("tasks") or [None]:
+            if task:
+                phrase = _escape(task["task"])
+            else:
+                summary = m["description"].split(". ")[0].rstrip(".")
+                summary = summary if len(summary) <= 100 else summary[:97].rsplit(" ", 1)[0] + " ..."
+                phrase = "*No task declared.* " + _escape(summary)
+            following = ", ".join(f"`{i}`" for i in (task or {}).get("next", []))
+            lines.append(f"| {phrase} | {link} | {following} |")
+    return lines
+
+
 def entry_file(payload, provenance=None, status=None):
-    """llms.txt: what AIPE Labs is, the task table and where to read more. Says nothing about a data server's own API."""
+    """llms.txt: what AIPE Labs is, tasks, and each capability's start once. Says nothing about a data server's own API."""
     provenance = provenance or {}
     lines = ["# AIPE Labs", "", "> " + " ".join(opening_lines(payload, provenance)), "",
-             "## Find by task", "", *task_table(payload, provenance, status, card_link=lambda m: f"capabilities/{m['id']}.md"), "",
-             "## Capability cards", ""]
-    for m in _ordered(payload, provenance):
-        summary = m["description"].split(". ")[0].rstrip(".")
-        summary = summary if len(summary) <= 160 else summary[:157].rsplit(" ", 1)[0] + " ..."
-        lines.append(f"- [{_escape(m['name'])}](capabilities/{m['id']}.md): {_escape(summary)}" + ("" if summary.endswith("...") else "."))
+             "Find the task, follow the capability to its row under \"How to start\", or open its card for everything else.", "",
+             "## Find by task", "", *short_task_table(payload, provenance), "",
+             "## How to start", "",
+             "\"verified\" with a date: install and self-test passed in a clean environment for that release. "
+             "\"missing\": the capability has not declared that command.", "",
+             *start_table(payload, provenance, status)]
+    others = [m for m in _ordered(payload, provenance) if group_of(provenance.get(m["id"])) != "design-flow"]
+    if others:
+        lines += ["", "## Around the design flow", "",
+                  "Teaching, publishing, presentation and catalogues: " + ", ".join(f"[{_escape(m['name'])}](capabilities/{m['id']}.md)" for m in others) + "."]
     servers = [(m, e) for m in _ordered(payload, provenance) for e in (m.get("quickstart") or {}).get("entry_points", []) if e["kind"] == "llms_txt"]
     if servers:
         lines += ["", "## Data servers with their own llms.txt", ""]

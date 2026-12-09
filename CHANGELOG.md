@@ -1,10 +1,22 @@
 # Changelog
 
-## Unreleased
+## 0.3.2 — 2026-12-09
 
-- AIPE-Magnetics-Database `v0.4.2` and AIPE-Semiconductor-Database `v3.4.0` replace `v0.4.1` and `v3.3.0`.
-  They are the first two capabilities that declare `quickstart` and `tasks`.
-- First `generated/quickstart-status.json`, from a run of `scripts/check_quickstart.py` on 2026-12-09.
+- `generated/llms.txt` is about half the size for the same content (13.9 kB to 6.7 kB with two capabilities
+  declaring a start; 10.2 kB now that six do). "Find by task" is now a short table (task, capability, usual next
+  step), and "How to start" states each capability's install, self-test and first command once, with the
+  result of the last check. A capability that has not declared a start stays visible as `missing: …`.
+  `generated/aipe.md` keeps the full table.
+- Validation: a dependency on a capability that the Registry indexes, but whose manifest was not given, is
+  now the warning `dependency_not_given` instead of the error `unknown_dependency`. A repository can validate
+  its own manifest alone; the contract line of that dependency is then not checked. An id the Registry does
+  not index is still an error, and the check of the full index is unchanged.
+- AIPE-Core `v0.2.3`, AIPE-Semiconductor-Database `v3.4.1`, AIPE-Magnetics-Design `v0.7.0`,
+  AIPE-Thermal-Design `v0.3.2` and AIPE-Electrical-Design `v0.6.0` replace `v0.2.2`, `v3.4.0`, `v0.6.1`,
+  `v0.3.1` and `v0.5.0`. AIPE-Magnetics-Database `v0.4.2` replaced `v0.4.1` earlier. Six capabilities now
+  declare `quickstart` and `tasks`.
+- `generated/quickstart-status.json`: `scripts/check_quickstart.py` run on 2026-12-09 over all six; every
+  install and self-test passed in a fresh environment and an empty directory (Linux, Python 3.13).
 
 ## 0.3.1 — 2026-12-08
 

@@ -558,3 +558,41 @@ def test_next_step_check_of_the_full_index_is_still_strict(monkeypatch):
     assert codes_found == {"unknown_next_step"}
     monkeypatch.setattr(registry, "source_records", lambda *a, **k: (_ for _ in ()).throw(registry.RegistryError("unreadable")))
     assert registry.indexed_ids() == set()                # an unreadable source list narrows the check, never widens it
+
+
+def test_entry_file_states_each_start_once_and_keeps_missing_starts_visible(manifest):
+    declared = copy.deepcopy(manifest)
+    declared.update(id="aipe.declared", name="Declared", repository="https://github.com/AIPE-Labs/AIPE-Declared")
+    declared["quickstart"] = copy.deepcopy(QUICK)
+    declared["tasks"] = [{"task": f"Do the declared thing number {n}", "capability": declared["capabilities"][0], "next": [manifest["id"]]} for n in range(3)]
+    payload = registry.document([entry(manifest), entry(declared)])
+    source = {"aipe.declared": {"stage": "graduated", "release": "v1.0.0", "commit": "a" * 40}}
+    status = {"capabilities": {"aipe.declared": {"release": "v1.0.0", "install": "passed", "self_test": "passed", "checked_at": "2026-12-09T00:00:00Z"}}}
+    text = registry.entry_file(payload, source, status)
+    assert text.index("## Find by task") < text.index("## How to start")
+    assert text.count(QUICK["install"].replace("|", "\\|")) == 1, "three tasks, one statement of the install command"
+    assert text.count("Do the declared thing number") == 3
+    assert text.count("](capabilities/aipe.declared.md)") == 4, "every task row and the start row link to the card"
+    assert "| verified 2026-12-09 |" in text
+    assert f"[`{manifest['id']}`](capabilities/{manifest['id']}.md) work in progress |  |  |  | missing: install, self_test |" in text
+    assert "*No task declared.*" in text
+    assert "| not verified |" in registry.entry_file(payload, source, None)
+    # the full index keeps one self-contained row per task
+    assert registry.markdown(payload, source, status).count(QUICK["install"]) >= 3
+
+
+def test_dependency_on_an_indexed_capability_may_be_validated_without_its_manifest():
+    """The AIPE-Thermal-Design case: validated alone, its dependency on aipe.core is known to the Registry."""
+    thermal = registry.read_yaml(ROOT / "sources/snapshots/aipe.thermal-design.yaml")
+    core = registry.read_yaml(ROOT / "sources/snapshots/aipe.core.yaml")
+    assert [d["id"] for d in thermal["dependencies"]] == ["aipe.core"]
+    alone = registry.validate([entry(thermal)])
+    assert codes(alone) == set() and "dependency_not_given" in codes(alone, "warning")
+    together = registry.validate([entry(thermal), entry(core)])
+    assert codes(together) == set() and "dependency_not_given" not in codes(together, "warning")
+    thermal["dependencies"][0]["id"] = "aipe.cor"           # misspelt: still an error
+    assert codes(registry.validate([entry(thermal)])) == {"unknown_dependency"}
+    # given together, the contract line is still compared: a line Core does not serve is an error
+    thermal["dependencies"][0].update(id="aipe.core", version="0.1.x")
+    thermal["compatibility"]["core"] = "0.2.x"
+    assert "dependency_conflict" in codes(registry.validate([entry(thermal), entry(core)]))
