@@ -350,7 +350,11 @@ def validate(entries, today=None, stale_days=365, check_links=False):
             report("error", "unserved_contract_line", ident, f"compatibility.core {line} is not served by the indexed {CORE_ID} ({', '.join(served) or 'none'})")
         for dependency in manifest["dependencies"]:
             target = ids.get(dependency["id"])
-            if target is None:
+            if target is None and dependency["id"] in known:
+                # Indexed by the Registry but not among the manifests given: the id is real, its contract line
+                # cannot be compared here. Say so instead of failing a repository that validates its manifest alone.
+                report("warning", "dependency_not_given", ident, f"{dependency['id']} is indexed but its manifest was not given; its contract line was not checked")
+            elif target is None:
                 report("error", "unknown_dependency", ident, dependency["id"])
             elif dependency["id"] == CORE_ID:
                 # A dependency on Core names the contract line the dependent is written against.

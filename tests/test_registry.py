@@ -579,3 +579,20 @@ def test_entry_file_states_each_start_once_and_keeps_missing_starts_visible(mani
     assert "| not verified |" in registry.entry_file(payload, source, None)
     # the full index keeps one self-contained row per task
     assert registry.markdown(payload, source, status).count(QUICK["install"]) >= 3
+
+
+def test_dependency_on_an_indexed_capability_may_be_validated_without_its_manifest():
+    """The AIPE-Thermal-Design case: validated alone, its dependency on aipe.core is known to the Registry."""
+    thermal = registry.read_yaml(ROOT / "sources/snapshots/aipe.thermal-design.yaml")
+    core = registry.read_yaml(ROOT / "sources/snapshots/aipe.core.yaml")
+    assert [d["id"] for d in thermal["dependencies"]] == ["aipe.core"]
+    alone = registry.validate([entry(thermal)])
+    assert codes(alone) == set() and "dependency_not_given" in codes(alone, "warning")
+    together = registry.validate([entry(thermal), entry(core)])
+    assert codes(together) == set() and "dependency_not_given" not in codes(together, "warning")
+    thermal["dependencies"][0]["id"] = "aipe.cor"           # misspelt: still an error
+    assert codes(registry.validate([entry(thermal)])) == {"unknown_dependency"}
+    # given together, the contract line is still compared: a line Core does not serve is an error
+    thermal["dependencies"][0].update(id="aipe.core", version="0.1.x")
+    thermal["compatibility"]["core"] = "0.2.x"
+    assert "dependency_conflict" in codes(registry.validate([entry(thermal), entry(core)]))

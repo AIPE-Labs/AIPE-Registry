@@ -25,7 +25,11 @@ executed adapter or physically validated result.
 
 Dependencies reference Registry IDs with a contract line as `version`; external
 tools and connectors belong in their dedicated arrays. Required dependencies must
-be acyclic; optional dependencies still need known IDs. The validator checks lines
+be acyclic; optional dependencies still need known IDs. A dependency id must be one
+of the manifests given to the validator or a capability the Registry indexes; in the
+second case the validator warns `dependency_not_given`, because it cannot compare
+contract lines without that manifest. Pass the dependency's manifest to have the
+lines checked. The validator checks lines
 as follows:
 
 - The indexed AIPE-Core release decides which lines are served. Core 0.1 serves
