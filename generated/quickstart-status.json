@@ -1,17 +1,45 @@
 {
   "capabilities": {
+    "aipe.core": {
+      "checked_at": "2026-12-09T18:42:34Z",
+      "install": "passed",
+      "release": "v0.2.3",
+      "seconds": 2.9,
+      "self_test": "passed"
+    },
+    "aipe.electrical-design": {
+      "checked_at": "2026-12-09T18:42:34Z",
+      "install": "passed",
+      "release": "v0.6.0",
+      "seconds": 6.1,
+      "self_test": "passed"
+    },
     "aipe.magnetics-database": {
-      "checked_at": "2026-12-09T18:01:50Z",
+      "checked_at": "2026-12-09T18:42:34Z",
       "install": "passed",
       "release": "v0.4.2",
-      "seconds": 10.6,
+      "seconds": 7.1,
+      "self_test": "passed"
+    },
+    "aipe.magnetics-design": {
+      "checked_at": "2026-12-09T18:42:34Z",
+      "install": "passed",
+      "release": "v0.7.0",
+      "seconds": 18.7,
       "self_test": "passed"
     },
     "aipe.semiconductor-database": {
-      "checked_at": "2026-12-09T18:01:50Z",
+      "checked_at": "2026-12-09T18:42:34Z",
       "install": "passed",
-      "release": "v3.4.0",
-      "seconds": 7.3,
+      "release": "v3.4.1",
+      "seconds": 6.4,
+      "self_test": "passed"
+    },
+    "aipe.thermal-design": {
+      "checked_at": "2026-12-09T18:42:34Z",
+      "install": "passed",
+      "release": "v0.3.2",
+      "seconds": 5.3,
       "self_test": "passed"
     }
   },

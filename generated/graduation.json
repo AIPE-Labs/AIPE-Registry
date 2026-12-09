@@ -14,9 +14,9 @@
       "stage": "graduated"
     },
     "aipe.core": {
-      "commit": "eef13bfc8c93f049354f4701b799d1e9ca9a6d11",
+      "commit": "d1d2de7c032775d761cf32dec61a716f77f168ff",
       "group": "design-flow",
-      "release": "v0.2.2",
+      "release": "v0.2.3",
       "repository": "https://github.com/AIPE-Labs/AIPE-Core",
       "stage": "graduated"
     },
@@ -27,9 +27,9 @@
       "stage": "incubating"
     },
     "aipe.electrical-design": {
-      "commit": "a0db5e010be4a20b42eea66431373ee9cfd573e9",
+      "commit": "31d76ee037376651ac481f7f40103d3864a9b8f2",
       "group": "design-flow",
-      "release": "v0.5.0",
+      "release": "v0.6.0",
       "repository": "https://github.com/AIPE-Labs/AIPE-Electrical-Design",
       "stage": "graduated"
     },
@@ -54,9 +54,9 @@
       "stage": "graduated"
     },
     "aipe.magnetics-design": {
-      "commit": "5b043968c399c6d2cc57aadab9c689007e8617c0",
+      "commit": "77019980818ff2225c6676027f802b9d972d4437",
       "group": "design-flow",
-      "release": "v0.6.1",
+      "release": "v0.7.0",
       "repository": "https://github.com/AIPE-Labs/AIPE-Magnetics-Design",
       "stage": "graduated"
     },
@@ -87,9 +87,9 @@
       "stage": "graduated"
     },
     "aipe.semiconductor-database": {
-      "commit": "3af36832a493c5e103f8ec1e14460e5ee1b18ccd",
+      "commit": "1812ed13b1f50b11b4b3377e80daed84989d22c5",
       "group": "design-flow",
-      "release": "v3.4.0",
+      "release": "v3.4.1",
       "repository": "https://github.com/AIPE-Labs/AIPE-Semiconductor-Database",
       "stage": "graduated"
     },
@@ -107,9 +107,9 @@
       "stage": "incubating"
     },
     "aipe.thermal-design": {
-      "commit": "e422e6b48c39cb92a23d47011e8707a92d08e008",
+      "commit": "8d3d846d7bf93bd64e2a47a4c142864fa757efe1",
       "group": "design-flow",
-      "release": "v0.3.1",
+      "release": "v0.3.2",
       "repository": "https://github.com/AIPE-Labs/AIPE-Thermal-Design",
       "stage": "graduated"
     },
