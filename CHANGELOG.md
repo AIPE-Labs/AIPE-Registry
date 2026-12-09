@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- AIPE-Magnetics-Database `v0.4.2` and AIPE-Semiconductor-Database `v3.4.0` replace `v0.4.1` and `v3.3.0`.
+  They are the first two capabilities that declare `quickstart` and `tasks`.
+- First `generated/quickstart-status.json`, from a run of `scripts/check_quickstart.py` on 2026-12-09.
+
 ## 0.3.1 — 2026-12-08
 
 - Fix: a repository validating its own manifest (`validate.py aipe.yaml`, alone or with its dependencies)
