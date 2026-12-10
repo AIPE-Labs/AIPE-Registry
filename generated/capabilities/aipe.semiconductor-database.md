@@ -13,7 +13,7 @@ How to start:
 - Install: `python -m pip install "aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.4.1"`
 - Needs, not installed by the command above: python>=3.10
 - Needs, not installed by the command above: git
-- Self-test: `aipe-devices self-test` (verified 2026-12-09)
+- Self-test: `aipe-devices self-test` (verified 2026-12-10)
 - First command: `aipe-devices devices --query C3M0040120K`
 - MCP server: `aipe-devices-mcp` (stdio)
 - Plugin for claude-code: `claude plugin marketplace add AIPE-Labs/AIPE-Semiconductor-Database` then `claude plugin install aipe-semiconductor-database@aipe-semiconductor-database`
