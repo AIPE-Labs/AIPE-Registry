@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.3 — 2026-12-10
+
+Records only; no change to the schema, the validator or the generator.
+
+- AIPE-Magnetics-Database `v0.5.0` and AIPE-Magnetics-Design `v0.8.0` replace `v0.4.2` and `v0.7.0`.
+- The Registry's own record moves from `v0.2.1` to `v0.3.2`.
+- `generated/quickstart-status.json`: `scripts/check_quickstart.py` run again on 2026-12-10 over the six
+  capabilities that declare a start.
+
 ## 0.3.2 — 2026-12-09
 
 - `generated/llms.txt` is about half the size for the same content (13.9 kB to 6.7 kB with two capabilities

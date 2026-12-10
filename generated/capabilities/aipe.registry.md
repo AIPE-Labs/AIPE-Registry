@@ -2,7 +2,7 @@
 
 Discover and validate canonical AIPE capabilities and publish reproducible machine-readable and Markdown indexes.
 
-Stage: **graduated**, release `v0.2.1`. Group: design flow.
+Stage: **graduated**, release `v0.3.2`. Group: design flow.
 
 Repository: https://github.com/AIPE-Labs/AIPE-Registry. Licence: `MIT`. Validation: `tested`.
 
@@ -18,5 +18,5 @@ Used by (derived from declared dependencies): `aipe.presentation`, `aipe.workflo
 - Limitation: Core and Engineering State version identifiers are recognized; Registry does not transform engineering states.
 - Limitation: Staging snapshots may precede upstream merge; inspect sources/snapshots.lock.json before deployment.
 - Limitation: Snapshot-only checks cannot verify repository-relative documentation existence; use --checkouts for that audit.
-- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/86c19ba8c5b5b5af0e3ab944e43e2933a5258c1c/README.md)
-- [Documentation: CONTRIBUTING.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/86c19ba8c5b5b5af0e3ab944e43e2933a5258c1c/CONTRIBUTING.md)
+- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/f0311185fcc5ecf8cdeda90a3a4bcb0474905626/README.md)
+- [Documentation: CONTRIBUTING.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/f0311185fcc5ecf8cdeda90a3a4bcb0474905626/CONTRIBUTING.md)

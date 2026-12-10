@@ -48,16 +48,16 @@ Find the task, follow the capability to its row under "How to start", or open it
 | Capability | Install | Self-test | First command | Status |
 | --- | --- | --- | --- | --- |
 | [`aipe.cad-agent`](capabilities/aipe.cad-agent.md) `v0.2.0` |  |  |  | missing: install, self_test |
-| [`aipe.core`](capabilities/aipe.core.md) `v0.2.3` | `python -m pip install "aipe-core[validation]==0.2.3"` | `aipe-core self-test --strict` | `aipe-core describe inverter-100kw/component-stress` | verified 2026-12-09 |
-| [`aipe.electrical-design`](capabilities/aipe.electrical-design.md) `v0.6.0` | `python -m pip install "aipe-electrical[sim,core] @ git+https://github.com/AIPE-Labs/AIPE-Electrical-Design@v0.6.0"` | `aipe-electrical self-test` | `aipe-electrical dab-sps analyse --v1 800 --v2 400 --turns-ratio-np-ns 2 --f-sw 100e3 --l-series-total 35e-6 --power 10000` | verified 2026-12-09 |
+| [`aipe.core`](capabilities/aipe.core.md) `v0.2.3` | `python -m pip install "aipe-core[validation]==0.2.3"` | `aipe-core self-test --strict` | `aipe-core describe inverter-100kw/component-stress` | verified 2026-12-10 |
+| [`aipe.electrical-design`](capabilities/aipe.electrical-design.md) `v0.6.0` | `python -m pip install "aipe-electrical[sim,core] @ git+https://github.com/AIPE-Labs/AIPE-Electrical-Design@v0.6.0"` | `aipe-electrical self-test` | `aipe-electrical dab-sps analyse --v1 800 --v2 400 --turns-ratio-np-ns 2 --f-sw 100e3 --l-series-total 35e-6 --power 10000` | verified 2026-12-10 |
 | [`aipe.field-simulation`](capabilities/aipe.field-simulation.md) `v0.2.0` |  |  |  | missing: install, self_test |
-| [`aipe.magnetics-database`](capabilities/aipe.magnetics-database.md) `v0.4.2` | `python -m pip install "aipe-magnetics-database[mcp]==0.4.2"` | `aipe-magnetics-db-mcp --self-test` | `aipe-magnetics-db measurements find --material "TDK N87" --quantity core_loss -f "100 kHz" -t "90 degC"` | verified 2026-12-09 |
-| [`aipe.magnetics-design`](capabilities/aipe.magnetics-design.md) `v0.7.0` | `python -m pip install "aipe-magnetics-design[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Magnetics-Design@v0.7.0"` | `aipe-magnetics-design verify --check-bundled` | `aipe-magnetics-design demo dab-10kw` | verified 2026-12-09 |
+| [`aipe.magnetics-database`](capabilities/aipe.magnetics-database.md) `v0.5.0` | `python -m pip install "aipe-magnetics-database[mcp]==0.5.0"` | `aipe-magnetics-db-mcp --self-test` | `aipe-magnetics-db measurements find --material "TDK N87" --quantity core_loss -f "100 kHz" -t "90 degC"` | verified 2026-12-10 |
+| [`aipe.magnetics-design`](capabilities/aipe.magnetics-design.md) `v0.8.0` | `python -m pip install "aipe-magnetics-design[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Magnetics-Design@v0.8.0"` | `aipe-magnetics-design verify --check-bundled` | `aipe-magnetics-design demo dab-10kw` | verified 2026-12-10 |
 | [`aipe.pcb-agent`](capabilities/aipe.pcb-agent.md) `v0.2.1` |  |  |  | missing: install, self_test |
-| [`aipe.registry`](capabilities/aipe.registry.md) `v0.2.1` |  |  |  | missing: install, self_test |
-| [`aipe.semiconductor-database`](capabilities/aipe.semiconductor-database.md) `v3.4.1` | `python -m pip install "aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.4.1"` | `aipe-devices self-test` | `aipe-devices devices --query C3M0040120K` | verified 2026-12-09 |
+| [`aipe.registry`](capabilities/aipe.registry.md) `v0.3.2` |  |  |  | missing: install, self_test |
+| [`aipe.semiconductor-database`](capabilities/aipe.semiconductor-database.md) `v3.4.1` | `python -m pip install "aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.4.1"` | `aipe-devices self-test` | `aipe-devices devices --query C3M0040120K` | verified 2026-12-10 |
 | [`aipe.simulation-skills`](capabilities/aipe.simulation-skills.md) `v0.3.0` |  |  |  | missing: install, self_test |
-| [`aipe.thermal-design`](capabilities/aipe.thermal-design.md) `v0.3.2` | `python -m pip install "aipe-thermal[core] @ git+https://github.com/AIPE-Labs/AIPE-Thermal-Design@v0.3.2"` | `aipe-thermal self-test` | `aipe-thermal inverter-case` | verified 2026-12-09 |
+| [`aipe.thermal-design`](capabilities/aipe.thermal-design.md) `v0.3.2` | `python -m pip install "aipe-thermal[core] @ git+https://github.com/AIPE-Labs/AIPE-Thermal-Design@v0.3.2"` | `aipe-thermal self-test` | `aipe-thermal inverter-case` | verified 2026-12-10 |
 | [`aipe.workflows`](capabilities/aipe.workflows.md) `v0.3.0` |  |  |  | missing: install, self_test |
 
 ## Around the design flow

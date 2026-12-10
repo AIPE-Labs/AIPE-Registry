@@ -15,10 +15,10 @@ schema_version: 0.1.0
 # AIPE-Sketch was renamed AIPE-Sketcher (v0.2.0); the stable capability id aipe.sketch is unchanged.
 repositories:
   - {id: aipe.core, repository: 'https://github.com/AIPE-Labs/AIPE-Core', ref: d1d2de7c032775d761cf32dec61a716f77f168ff, state: pinned, path: aipe.yaml, stage: graduated, release: v0.2.3}
-  - {id: aipe.registry, repository: 'https://github.com/AIPE-Labs/AIPE-Registry', ref: 86c19ba8c5b5b5af0e3ab944e43e2933a5258c1c, state: pinned, path: aipe.yaml, stage: graduated, release: v0.2.1}
-  - {id: aipe.magnetics-database, repository: 'https://github.com/AIPE-Labs/AIPE-Magnetics-Database', ref: 8794bd208068b1469156361ac56217334f445e26, state: pinned, path: aipe.yaml, stage: graduated, release: v0.4.2}
+  - {id: aipe.registry, repository: 'https://github.com/AIPE-Labs/AIPE-Registry', ref: f0311185fcc5ecf8cdeda90a3a4bcb0474905626, state: pinned, path: aipe.yaml, stage: graduated, release: v0.3.2}
+  - {id: aipe.magnetics-database, repository: 'https://github.com/AIPE-Labs/AIPE-Magnetics-Database', ref: 59bd6138d39edfb177f406f95c3886b46704bd47, state: pinned, path: aipe.yaml, stage: graduated, release: v0.5.0}
   - {id: aipe.semiconductor-database, repository: 'https://github.com/AIPE-Labs/AIPE-Semiconductor-Database', ref: 1812ed13b1f50b11b4b3377e80daed84989d22c5, state: pinned, path: aipe.yaml, stage: graduated, release: v3.4.1}
-  - {id: aipe.magnetics-design, repository: 'https://github.com/AIPE-Labs/AIPE-Magnetics-Design', ref: 77019980818ff2225c6676027f802b9d972d4437, state: pinned, path: aipe.yaml, stage: graduated, release: v0.7.0}
+  - {id: aipe.magnetics-design, repository: 'https://github.com/AIPE-Labs/AIPE-Magnetics-Design', ref: ee9d704fedd62c19c558dadad657d865688e4b20, state: pinned, path: aipe.yaml, stage: graduated, release: v0.8.0}
   - {id: aipe.simulation-skills, repository: 'https://github.com/AIPE-Labs/AIPE-Simulation-Skills', ref: 4b444974814c3f1da97859ab1f95913a30a41fef, state: pinned, path: aipe.yaml, stage: graduated, release: v0.3.0}
   - {id: aipe.sketch, repository: 'https://github.com/FulongLi/AIPE-Sketcher', ref: 57a343e91b4005b14f57e2bc51685de6a5f4a983, state: pinned, path: aipe.yaml, group: periphery}
   - {id: aipe.academy, repository: 'https://github.com/FulongLi/AIPE-Academy', ref: d98428c21ff6a77e4b8d16d9690a077efaa639c3, state: pinned, path: aipe.yaml, group: periphery}
