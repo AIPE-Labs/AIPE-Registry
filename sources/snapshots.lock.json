@@ -16,13 +16,13 @@
       "state": "pinned"
     },
     {
-      "commit": "a50d311b25c278e831e698a6731b33b7bf2e4e43",
+      "commit": "4f5bfc32c765a20460aa499aed4c2d523d1d7a3b",
       "committed_at": "2026-11-28T20:47:31+00:00",
       "id": "aipe.cad-agent",
       "manifest_dirty": false,
       "origin": "local_checkout",
       "path": "aipe.yaml",
-      "ref": "a50d311b25c278e831e698a6731b33b7bf2e4e43",
+      "ref": "4f5bfc32c765a20460aa499aed4c2d523d1d7a3b",
       "release": "v0.2.0",
       "repository": "https://github.com/AIPE-Labs/AIPE-CAD-Agent",
       "sha256": "f136341635101a92577aee5ccdaace8d200fe5d6d23e4853305a1d49374f6a1c",
