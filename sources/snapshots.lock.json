@@ -222,16 +222,16 @@
       "state": "pinned"
     },
     {
-      "commit": "57a343e91b4005b14f57e2bc51685de6a5f4a983",
-      "committed_at": "2026-10-22T15:37:38+01:00",
+      "commit": "7e0539d68bff134b6f731efede46652e0966c9c9",
+      "committed_at": "2026-12-12T18:36:26+00:00",
       "group": "periphery",
       "id": "aipe.sketch",
       "manifest_dirty": false,
       "origin": "local_checkout",
       "path": "aipe.yaml",
-      "ref": "57a343e91b4005b14f57e2bc51685de6a5f4a983",
+      "ref": "7e0539d68bff134b6f731efede46652e0966c9c9",
       "repository": "https://github.com/FulongLi/AIPE-Sketcher",
-      "sha256": "358594ea88c23e66ab46a870858d4b3a6724bcf7ef0d8506aac2b6b1a38fff66",
+      "sha256": "af05e4a4afa3014dc89f3edbdba7c670e7fc3b590646c65857497ca4e8bd194e",
       "snapshot": "snapshots/aipe.sketch.yaml",
       "state": "pinned"
     },

@@ -101,7 +101,7 @@
       "stage": "graduated"
     },
     "aipe.sketch": {
-      "commit": "57a343e91b4005b14f57e2bc51685de6a5f4a983",
+      "commit": "7e0539d68bff134b6f731efede46652e0966c9c9",
       "group": "periphery",
       "repository": "https://github.com/FulongLi/AIPE-Sketcher",
       "stage": "incubating"

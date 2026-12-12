@@ -3325,7 +3325,7 @@
           "schema": "https://raw.githubusercontent.com/FulongLi/AIPE-Core/v0.1.0/schemas/engineering-state.schema.json"
         }
       ],
-      "license": "LicenseRef-AIPE-Sketcher-Personal-NonCommercial-0.1 AND CC0-1.0",
+      "license": "MIT AND CC0-1.0",
       "maturity": "usable",
       "name": "AIPE Sketcher",
       "outputs": [
