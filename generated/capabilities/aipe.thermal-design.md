@@ -13,7 +13,7 @@ How to start:
 - Install: `python -m pip install "aipe-thermal[core] @ git+https://github.com/AIPE-Labs/AIPE-Thermal-Design@v0.3.2"`
 - Needs, not installed by the command above: python>=3.10
 - Needs, not installed by the command above: git (the package is installed from its GitHub tag; numpy, scipy and aipe-core come from PyPI)
-- Self-test: `aipe-thermal self-test` (verified 2026-12-09)
+- Self-test: `aipe-thermal self-test` (verified 2026-12-10)
 - First command: `aipe-thermal inverter-case`
 - Documentation: https://github.com/AIPE-Labs/AIPE-Thermal-Design/blob/main/AGENTS.md
 

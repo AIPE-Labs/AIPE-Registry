@@ -1175,7 +1175,7 @@
             ],
             "python_api": "aipe_magnetics_database.api"
           },
-          "package": "aipe-magnetics-database 0.4.2",
+          "package": "aipe-magnetics-database 0.5.0",
           "platforms": [
             "linux",
             "windows",
@@ -1247,11 +1247,11 @@
           },
           {
             "kind": "documentation",
-            "url": "https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/v0.4.2/docs/api.md"
+            "url": "https://github.com/AIPE-Labs/AIPE-Magnetics-Database/blob/v0.5.0/docs/api.md"
           }
         ],
         "first_command": "aipe-magnetics-db measurements find --material \"TDK N87\" --quantity core_loss -f \"100 kHz\" -t \"90 degC\"",
-        "install": "python -m pip install \"aipe-magnetics-database[mcp]==0.4.2\"",
+        "install": "python -m pip install \"aipe-magnetics-database[mcp]==0.5.0\"",
         "mcp": {
           "command": "aipe-magnetics-db-mcp",
           "transport": "stdio"
@@ -1625,7 +1625,7 @@
               "status": "reference-and-user-import"
             }
           ],
-          "package": "aipe-magnetics-design 0.7.0",
+          "package": "aipe-magnetics-design 0.8.0",
           "platforms": [
             "linux",
             "windows",
@@ -1670,7 +1670,7 @@
             "requires_registry_service": false
           },
           "verification_evidence": [
-            "src/aipe_magnetics_design/verification/evidence/v0.7.0.json"
+            "src/aipe_magnetics_design/verification/evidence/v0.8.0.json"
           ]
         }
       },
@@ -1728,15 +1728,15 @@
         "entry_points": [
           {
             "kind": "documentation",
-            "url": "https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/main/docs/api.md"
+            "url": "https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/v0.8.0/docs/api.md"
           },
           {
             "kind": "documentation",
-            "url": "https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/main/docs/magnetic-slot.md"
+            "url": "https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/v0.8.0/docs/magnetic-slot.md"
           }
         ],
         "first_command": "aipe-magnetics-design demo dab-10kw",
-        "install": "python -m pip install \"aipe-magnetics-design[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Magnetics-Design@v0.7.0\"",
+        "install": "python -m pip install \"aipe-magnetics-design[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Magnetics-Design@v0.8.0\"",
         "mcp": {
           "command": "aipe-magnetics-design-mcp",
           "transport": "stdio"
@@ -1751,7 +1751,8 @@
           }
         ],
         "requires": [
-          "python>=3.10"
+          "python>=3.10",
+          "git"
         ],
         "self_test": "aipe-magnetics-design verify --check-bundled"
       },
@@ -1918,9 +1919,9 @@
           "tests/mcp/test_server.py",
           "tests/integrations/test_core_roundtrip.py",
           "tests/plugins/test_packaging.py",
-          "docs/verification-report-v0.7.0.md",
-          "src/aipe_magnetics_design/verification/evidence/v0.7.0.json",
-          "docs/release-verification-v0.7.0.md",
+          "docs/verification-report-v0.8.0.md",
+          "src/aipe_magnetics_design/verification/evidence/v0.8.0.json",
+          "docs/release-verification-v0.8.0.md",
           ".github/workflows/ci.yml",
           "tests/test_database_integration.py"
         ],

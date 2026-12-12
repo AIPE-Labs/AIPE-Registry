@@ -24,10 +24,10 @@ Used by (derived from declared dependencies): `aipe.workflows`.
 - Limitation: TDK E65/32/27 and Wolfspeed TO-247-4L dimensions are nominal values transcribed from the cited data sheets and must be verified against the current revisions.
 - Limitation: Supported constructions only: E-core pairs with bobbin windings, extruded plate-fin heat sinks, serpentine cold plates, TO-247-style devices; no planar magnetics, power modules, busbars, capacitors or enclosure (docs/scope-and-scaling.md).
 - Limitation: No Engineering State adapter in this repository; AIPE-Workflows maps the Engineering State to parameter files in its own adapter.
-- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-CAD-Agent/blob/a50d311b25c278e831e698a6731b33b7bf2e4e43/README.md)
-- [Documentation: docs/agent-interface.md](https://github.com/AIPE-Labs/AIPE-CAD-Agent/blob/a50d311b25c278e831e698a6731b33b7bf2e4e43/docs/agent-interface.md)
-- [Documentation: docs/parameters.md](https://github.com/AIPE-Labs/AIPE-CAD-Agent/blob/a50d311b25c278e831e698a6731b33b7bf2e4e43/docs/parameters.md)
-- [Documentation: docs/outputs-and-checks.md](https://github.com/AIPE-Labs/AIPE-CAD-Agent/blob/a50d311b25c278e831e698a6731b33b7bf2e4e43/docs/outputs-and-checks.md)
-- [Documentation: docs/scope-and-scaling.md](https://github.com/AIPE-Labs/AIPE-CAD-Agent/blob/a50d311b25c278e831e698a6731b33b7bf2e4e43/docs/scope-and-scaling.md)
-- [Documentation: docs/validation.md](https://github.com/AIPE-Labs/AIPE-CAD-Agent/blob/a50d311b25c278e831e698a6731b33b7bf2e4e43/docs/validation.md)
-- [Documentation: examples/dab-10kw/README.md](https://github.com/AIPE-Labs/AIPE-CAD-Agent/blob/a50d311b25c278e831e698a6731b33b7bf2e4e43/examples/dab-10kw/README.md)
+- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-CAD-Agent/blob/4f5bfc32c765a20460aa499aed4c2d523d1d7a3b/README.md)
+- [Documentation: docs/agent-interface.md](https://github.com/AIPE-Labs/AIPE-CAD-Agent/blob/4f5bfc32c765a20460aa499aed4c2d523d1d7a3b/docs/agent-interface.md)
+- [Documentation: docs/parameters.md](https://github.com/AIPE-Labs/AIPE-CAD-Agent/blob/4f5bfc32c765a20460aa499aed4c2d523d1d7a3b/docs/parameters.md)
+- [Documentation: docs/outputs-and-checks.md](https://github.com/AIPE-Labs/AIPE-CAD-Agent/blob/4f5bfc32c765a20460aa499aed4c2d523d1d7a3b/docs/outputs-and-checks.md)
+- [Documentation: docs/scope-and-scaling.md](https://github.com/AIPE-Labs/AIPE-CAD-Agent/blob/4f5bfc32c765a20460aa499aed4c2d523d1d7a3b/docs/scope-and-scaling.md)
+- [Documentation: docs/validation.md](https://github.com/AIPE-Labs/AIPE-CAD-Agent/blob/4f5bfc32c765a20460aa499aed4c2d523d1d7a3b/docs/validation.md)
+- [Documentation: examples/dab-10kw/README.md](https://github.com/AIPE-Labs/AIPE-CAD-Agent/blob/4f5bfc32c765a20460aa499aed4c2d523d1d7a3b/examples/dab-10kw/README.md)

@@ -14,7 +14,7 @@ How to start:
 - Needs, not installed by the command above: python>=3.10
 - Needs, not installed by the command above: git (the package is installed from its release tag, not from PyPI)
 - Needs, not installed by the command above: ngspice, only for dab-sim run and crosscheck, dab-control verify and inverter-sim run and crosscheck
-- Self-test: `aipe-electrical self-test` (verified 2026-12-09)
+- Self-test: `aipe-electrical self-test` (verified 2026-12-10)
 - First command: `aipe-electrical dab-sps analyse --v1 800 --v2 400 --turns-ratio-np-ns 2 --f-sw 100e3 --l-series-total 35e-6 --power 10000`
 - Documentation: https://github.com/AIPE-Labs/AIPE-Electrical-Design/blob/v0.6.0/AGENTS.md
 

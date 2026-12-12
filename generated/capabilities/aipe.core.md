@@ -12,7 +12,7 @@ How to start:
 
 - Install: `python -m pip install "aipe-core[validation]==0.2.3"`
 - Needs, not installed by the command above: python>=3.10
-- Self-test: `aipe-core self-test --strict` (verified 2026-12-09)
+- Self-test: `aipe-core self-test --strict` (verified 2026-12-10)
 - First command: `aipe-core describe inverter-100kw/component-stress`
 - Documentation: https://github.com/AIPE-Labs/AIPE-Core/blob/v0.2.3/docs/component-stress.md
 - Documentation: https://github.com/AIPE-Labs/AIPE-Core/blob/v0.2.3/docs/adoption-guide.md

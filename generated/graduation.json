@@ -7,7 +7,7 @@
       "stage": "incubating"
     },
     "aipe.cad-agent": {
-      "commit": "a50d311b25c278e831e698a6731b33b7bf2e4e43",
+      "commit": "4f5bfc32c765a20460aa499aed4c2d523d1d7a3b",
       "group": "design-flow",
       "release": "v0.2.0",
       "repository": "https://github.com/AIPE-Labs/AIPE-CAD-Agent",
@@ -47,16 +47,16 @@
       "stage": "incubating"
     },
     "aipe.magnetics-database": {
-      "commit": "8794bd208068b1469156361ac56217334f445e26",
+      "commit": "59bd6138d39edfb177f406f95c3886b46704bd47",
       "group": "design-flow",
-      "release": "v0.4.2",
+      "release": "v0.5.0",
       "repository": "https://github.com/AIPE-Labs/AIPE-Magnetics-Database",
       "stage": "graduated"
     },
     "aipe.magnetics-design": {
-      "commit": "77019980818ff2225c6676027f802b9d972d4437",
+      "commit": "ee9d704fedd62c19c558dadad657d865688e4b20",
       "group": "design-flow",
-      "release": "v0.7.0",
+      "release": "v0.8.0",
       "repository": "https://github.com/AIPE-Labs/AIPE-Magnetics-Design",
       "stage": "graduated"
     },
@@ -80,9 +80,9 @@
       "stage": "incubating"
     },
     "aipe.registry": {
-      "commit": "86c19ba8c5b5b5af0e3ab944e43e2933a5258c1c",
+      "commit": "f0311185fcc5ecf8cdeda90a3a4bcb0474905626",
       "group": "design-flow",
-      "release": "v0.2.1",
+      "release": "v0.3.2",
       "repository": "https://github.com/AIPE-Labs/AIPE-Registry",
       "stage": "graduated"
     },
