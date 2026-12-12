@@ -34,7 +34,7 @@
       "stage": "graduated"
     },
     "aipe.field-simulation": {
-      "commit": "8c095c4b86af401ffaaf90324ee03cb42bc73371",
+      "commit": "6ef9a1736a16c966231c0aeafd5836a425002394",
       "group": "design-flow",
       "release": "v0.2.0",
       "repository": "https://github.com/AIPE-Labs/AIPE-Field-Simulation",
@@ -67,7 +67,7 @@
       "stage": "incubating"
     },
     "aipe.pcb-agent": {
-      "commit": "2d2f539e2bf4c0e3d98a116f4f208ad29ea43942",
+      "commit": "45fc0250dd6c55c2c4b0c2b8db7a801e818fe46f",
       "group": "design-flow",
       "release": "v0.2.1",
       "repository": "https://github.com/AIPE-Labs/AIPE-PCB-Agent",
@@ -101,7 +101,7 @@
       "stage": "graduated"
     },
     "aipe.sketch": {
-      "commit": "57a343e91b4005b14f57e2bc51685de6a5f4a983",
+      "commit": "7e0539d68bff134b6f731efede46652e0966c9c9",
       "group": "periphery",
       "repository": "https://github.com/FulongLi/AIPE-Sketcher",
       "stage": "incubating"
@@ -114,7 +114,7 @@
       "stage": "graduated"
     },
     "aipe.workflows": {
-      "commit": "436d5dc8c1d6589d8380f4667e389a834fbf6e53",
+      "commit": "1c237d7106a7cd5cdd9e8878f83febce64c73f4b",
       "group": "design-flow",
       "release": "v0.3.0",
       "repository": "https://github.com/AIPE-Labs/AIPE-Workflows",

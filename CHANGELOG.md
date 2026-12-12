@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.4 — 2026-12-12
+
+Records only; no change to the schema, the validator or the generator.
+
+- AIPE-Field-Simulation `v0.2.0`, AIPE-PCB-Agent `v0.2.1` and AIPE-Workflows `v0.3.0` are pinned at new commits
+  (`6ef9a17`, `45fc025`, `1c237d7`; were `8c095c4`, `2d2f539`, `436d5dc`). Each source repository rewrote its
+  history to remove a personal file-system path and recreated its tag. The releases are the same: the three
+  manifests captured from the new tags are byte-identical to the snapshots already held.
+- AIPE Sketcher (periphery, incubating) is pinned at `7e0539d` (was `57a343e`). Its licence changed from a
+  draft personal non-commercial licence to MIT; the manifest now declares `MIT AND CC0-1.0` (CC0 for the
+  third-party symbol sheet). Version `0.2.0` and everything else in the manifest are unchanged.
+
 ## 0.3.3 — 2026-12-12
 
 Records only; no change to the schema, the validator or the generator.

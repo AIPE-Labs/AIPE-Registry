@@ -196,17 +196,17 @@ Used by (derived from declared dependencies): `aipe.workflows`.
 - Limitation: The models assume an E-type shell core with concentric wound windings and an extruded plate-fin sink with a supplied uniform film coefficient; planar, core-type, gapped, foil and busbar magnetics and position-dependent or liquid cooling are outside them (docs/scaling.md).
 - Limitation: The transformer AC winding-loss factor uses a homogenised solid-block conductivity and is an approximation indicator, not a Litz/foil loss prediction; 3-D transformer models are not provided.
 - Limitation: CFD (OpenFOAM) is blocked on this platform; heat-sink film coefficients are supplied values.
-- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Field-Simulation/blob/8c095c4b86af401ffaaf90324ee03cb42bc73371/README.md)
-- [Documentation: docs/architecture.md](https://github.com/AIPE-Labs/AIPE-Field-Simulation/blob/8c095c4b86af401ffaaf90324ee03cb42bc73371/docs/architecture.md)
-- [Documentation: docs/agent-interface.md](https://github.com/AIPE-Labs/AIPE-Field-Simulation/blob/8c095c4b86af401ffaaf90324ee03cb42bc73371/docs/agent-interface.md)
-- [Documentation: docs/validation.md](https://github.com/AIPE-Labs/AIPE-Field-Simulation/blob/8c095c4b86af401ffaaf90324ee03cb42bc73371/docs/validation.md)
-- [Documentation: docs/scaling.md](https://github.com/AIPE-Labs/AIPE-Field-Simulation/blob/8c095c4b86af401ffaaf90324ee03cb42bc73371/docs/scaling.md)
-- [Documentation: CHANGELOG.md](https://github.com/AIPE-Labs/AIPE-Field-Simulation/blob/8c095c4b86af401ffaaf90324ee03cb42bc73371/CHANGELOG.md)
-- [Documentation: examples/heatsink_to247/README.md](https://github.com/AIPE-Labs/AIPE-Field-Simulation/blob/8c095c4b86af401ffaaf90324ee03cb42bc73371/examples/heatsink_to247/README.md)
-- [Documentation: examples/dab_10kw_heatsink/README.md](https://github.com/AIPE-Labs/AIPE-Field-Simulation/blob/8c095c4b86af401ffaaf90324ee03cb42bc73371/examples/dab_10kw_heatsink/README.md)
-- [Documentation: results/benchmarks.md](https://github.com/AIPE-Labs/AIPE-Field-Simulation/blob/8c095c4b86af401ffaaf90324ee03cb42bc73371/results/benchmarks.md)
-- [Documentation: docs/jobs/openfoam-heatsink-cfd-job.md](https://github.com/AIPE-Labs/AIPE-Field-Simulation/blob/8c095c4b86af401ffaaf90324ee03cb42bc73371/docs/jobs/openfoam-heatsink-cfd-job.md)
-- [Documentation: LICENSE](https://github.com/AIPE-Labs/AIPE-Field-Simulation/blob/8c095c4b86af401ffaaf90324ee03cb42bc73371/LICENSE)
+- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Field-Simulation/blob/6ef9a1736a16c966231c0aeafd5836a425002394/README.md)
+- [Documentation: docs/architecture.md](https://github.com/AIPE-Labs/AIPE-Field-Simulation/blob/6ef9a1736a16c966231c0aeafd5836a425002394/docs/architecture.md)
+- [Documentation: docs/agent-interface.md](https://github.com/AIPE-Labs/AIPE-Field-Simulation/blob/6ef9a1736a16c966231c0aeafd5836a425002394/docs/agent-interface.md)
+- [Documentation: docs/validation.md](https://github.com/AIPE-Labs/AIPE-Field-Simulation/blob/6ef9a1736a16c966231c0aeafd5836a425002394/docs/validation.md)
+- [Documentation: docs/scaling.md](https://github.com/AIPE-Labs/AIPE-Field-Simulation/blob/6ef9a1736a16c966231c0aeafd5836a425002394/docs/scaling.md)
+- [Documentation: CHANGELOG.md](https://github.com/AIPE-Labs/AIPE-Field-Simulation/blob/6ef9a1736a16c966231c0aeafd5836a425002394/CHANGELOG.md)
+- [Documentation: examples/heatsink_to247/README.md](https://github.com/AIPE-Labs/AIPE-Field-Simulation/blob/6ef9a1736a16c966231c0aeafd5836a425002394/examples/heatsink_to247/README.md)
+- [Documentation: examples/dab_10kw_heatsink/README.md](https://github.com/AIPE-Labs/AIPE-Field-Simulation/blob/6ef9a1736a16c966231c0aeafd5836a425002394/examples/dab_10kw_heatsink/README.md)
+- [Documentation: results/benchmarks.md](https://github.com/AIPE-Labs/AIPE-Field-Simulation/blob/6ef9a1736a16c966231c0aeafd5836a425002394/results/benchmarks.md)
+- [Documentation: docs/jobs/openfoam-heatsink-cfd-job.md](https://github.com/AIPE-Labs/AIPE-Field-Simulation/blob/6ef9a1736a16c966231c0aeafd5836a425002394/docs/jobs/openfoam-heatsink-cfd-job.md)
+- [Documentation: LICENSE](https://github.com/AIPE-Labs/AIPE-Field-Simulation/blob/6ef9a1736a16c966231c0aeafd5836a425002394/LICENSE)
 
 ## AIPE Magnetics Database
 
@@ -338,16 +338,16 @@ How to start:
 - Limitation: Zero native ERC/DRC findings are statements about the generated files under the recorded rule set; they establish neither electrical safety nor insulation compliance nor manufacturability. Insulation-coordination values are IEC 60664-1 reference inputs labelled to-be-reviewed.
 - Limitation: Routing is a deterministic grid-router proposal; incomplete routings are reported as unresolved connections and remain visible in the DRC reports (see docs/dab-10kw/review-report.md for the DAB-V1 status).
 - Limitation: Several pin tables and the controlCARD contact map of the DAB-V1 example are transcribed assumptions recorded in automation/dab_v1/parts.py and examples/dab-10kw/requirements/interfaces.yaml.
-- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/2d2f539e2bf4c0e3d98a116f4f208ad29ea43942/README.md)
-- [Documentation: docs/architecture.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/2d2f539e2bf4c0e3d98a116f4f208ad29ea43942/docs/architecture.md)
-- [Documentation: docs/agent-workflow.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/2d2f539e2bf4c0e3d98a116f4f208ad29ea43942/docs/agent-workflow.md)
-- [Documentation: docs/pcb-design-rules.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/2d2f539e2bf4c0e3d98a116f4f208ad29ea43942/docs/pcb-design-rules.md)
-- [Documentation: docs/knowledge-system.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/2d2f539e2bf4c0e3d98a116f4f208ad29ea43942/docs/knowledge-system.md)
-- [Documentation: docs/agent-interface.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/2d2f539e2bf4c0e3d98a116f4f208ad29ea43942/docs/agent-interface.md)
-- [Documentation: docs/scope-and-limits.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/2d2f539e2bf4c0e3d98a116f4f208ad29ea43942/docs/scope-and-limits.md)
-- [Documentation: docs/dab-10kw/architecture-review.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/2d2f539e2bf4c0e3d98a116f4f208ad29ea43942/docs/dab-10kw/architecture-review.md)
-- [Documentation: docs/dab-10kw/review-report.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/2d2f539e2bf4c0e3d98a116f4f208ad29ea43942/docs/dab-10kw/review-report.md)
-- [Documentation: examples/dab-10kw/README.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/2d2f539e2bf4c0e3d98a116f4f208ad29ea43942/examples/dab-10kw/README.md)
+- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/45fc0250dd6c55c2c4b0c2b8db7a801e818fe46f/README.md)
+- [Documentation: docs/architecture.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/45fc0250dd6c55c2c4b0c2b8db7a801e818fe46f/docs/architecture.md)
+- [Documentation: docs/agent-workflow.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/45fc0250dd6c55c2c4b0c2b8db7a801e818fe46f/docs/agent-workflow.md)
+- [Documentation: docs/pcb-design-rules.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/45fc0250dd6c55c2c4b0c2b8db7a801e818fe46f/docs/pcb-design-rules.md)
+- [Documentation: docs/knowledge-system.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/45fc0250dd6c55c2c4b0c2b8db7a801e818fe46f/docs/knowledge-system.md)
+- [Documentation: docs/agent-interface.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/45fc0250dd6c55c2c4b0c2b8db7a801e818fe46f/docs/agent-interface.md)
+- [Documentation: docs/scope-and-limits.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/45fc0250dd6c55c2c4b0c2b8db7a801e818fe46f/docs/scope-and-limits.md)
+- [Documentation: docs/dab-10kw/architecture-review.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/45fc0250dd6c55c2c4b0c2b8db7a801e818fe46f/docs/dab-10kw/architecture-review.md)
+- [Documentation: docs/dab-10kw/review-report.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/45fc0250dd6c55c2c4b0c2b8db7a801e818fe46f/docs/dab-10kw/review-report.md)
+- [Documentation: examples/dab-10kw/README.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/45fc0250dd6c55c2c4b0c2b8db7a801e818fe46f/examples/dab-10kw/README.md)
 
 ## AIPE Registry
 
@@ -541,14 +541,14 @@ How to start:
 - Limitation: Specialist results are analytical correlations, manufacturer data or executed numerical models with stated validity ranges; none is a measured value.
 - Limitation: A completed workflow run establishes software and simulation gates only; engineering review, experimental measurement and hardware qualification are separate statuses that this engine never asserts.
 - Limitation: Capability discovery reads manifests as data; it does not execute connectors or install software.
-- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/436d5dc8c1d6589d8380f4667e389a834fbf6e53/README.md)
-- [Documentation: AGENTS.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/436d5dc8c1d6589d8380f4667e389a834fbf6e53/AGENTS.md)
-- [Documentation: docs/usage.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/436d5dc8c1d6589d8380f4667e389a834fbf6e53/docs/usage.md)
-- [Documentation: docs/reproducibility.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/436d5dc8c1d6589d8380f4667e389a834fbf6e53/docs/reproducibility.md)
-- [Documentation: docs/architecture.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/436d5dc8c1d6589d8380f4667e389a834fbf6e53/docs/architecture.md)
-- [Documentation: docs/execution-envelope.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/436d5dc8c1d6589d8380f4667e389a834fbf6e53/docs/execution-envelope.md)
-- [Documentation: src/aipe_workflows/definitions/converter_dab/README.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/436d5dc8c1d6589d8380f4667e389a834fbf6e53/src/aipe_workflows/definitions/converter_dab/README.md)
-- [Documentation: examples/dab-10kw/README.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/436d5dc8c1d6589d8380f4667e389a834fbf6e53/examples/dab-10kw/README.md)
+- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/1c237d7106a7cd5cdd9e8878f83febce64c73f4b/README.md)
+- [Documentation: AGENTS.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/1c237d7106a7cd5cdd9e8878f83febce64c73f4b/AGENTS.md)
+- [Documentation: docs/usage.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/1c237d7106a7cd5cdd9e8878f83febce64c73f4b/docs/usage.md)
+- [Documentation: docs/reproducibility.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/1c237d7106a7cd5cdd9e8878f83febce64c73f4b/docs/reproducibility.md)
+- [Documentation: docs/architecture.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/1c237d7106a7cd5cdd9e8878f83febce64c73f4b/docs/architecture.md)
+- [Documentation: docs/execution-envelope.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/1c237d7106a7cd5cdd9e8878f83febce64c73f4b/docs/execution-envelope.md)
+- [Documentation: src/aipe_workflows/definitions/converter_dab/README.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/1c237d7106a7cd5cdd9e8878f83febce64c73f4b/src/aipe_workflows/definitions/converter_dab/README.md)
+- [Documentation: examples/dab-10kw/README.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/1c237d7106a7cd5cdd9e8878f83febce64c73f4b/examples/dab-10kw/README.md)
 
 ## AIPE Academy
 
@@ -669,7 +669,7 @@ AI-powered electrical schematic generation for power electronics and circuit eng
 
 Stage: **incubating**, no tagged release pinned. Group: periphery.
 
-Repository: https://github.com/FulongLi/AIPE-Sketcher. Licence: `LicenseRef-AIPE-Sketcher-Personal-NonCommercial-0.1 AND CC0-1.0`. Validation: `tested`.
+Repository: https://github.com/FulongLi/AIPE-Sketcher. Licence: `MIT AND CC0-1.0`. Validation: `tested`.
 
 Capabilities: schematic-generation, circuit-connectivity-validation.
 
@@ -682,14 +682,14 @@ How to start:
 - [Inkscape](https://inkscape.org/): open_source; optional; interfaces: cli, gui.
 - [Python](https://www.python.org/): open_source; required; interfaces: python, cli.
 - Limitation: Explicit Circuit IR and complete Core validation are required separately; no device sizing or physical results are inferred.
-- [Documentation: README.md](https://github.com/FulongLi/AIPE-Sketcher/blob/57a343e91b4005b14f57e2bc51685de6a5f4a983/README.md)
-- [Documentation: docs/README.md](https://github.com/FulongLi/AIPE-Sketcher/blob/57a343e91b4005b14f57e2bc51685de6a5f4a983/docs/README.md)
-- [Documentation: docs/plugins.md](https://github.com/FulongLi/AIPE-Sketcher/blob/57a343e91b4005b14f57e2bc51685de6a5f4a983/docs/plugins.md)
-- [Documentation: docs/cli.md](https://github.com/FulongLi/AIPE-Sketcher/blob/57a343e91b4005b14f57e2bc51685de6a5f4a983/docs/cli.md)
-- [Documentation: docs/engineering-state.md](https://github.com/FulongLi/AIPE-Sketcher/blob/57a343e91b4005b14f57e2bc51685de6a5f4a983/docs/engineering-state.md)
-- [Documentation: docs/architecture.md](https://github.com/FulongLi/AIPE-Sketcher/blob/57a343e91b4005b14f57e2bc51685de6a5f4a983/docs/architecture.md)
-- [Documentation: LICENSE](https://github.com/FulongLi/AIPE-Sketcher/blob/57a343e91b4005b14f57e2bc51685de6a5f4a983/LICENSE)
-- [Documentation: THIRD_PARTY_NOTICES.md](https://github.com/FulongLi/AIPE-Sketcher/blob/57a343e91b4005b14f57e2bc51685de6a5f4a983/THIRD_PARTY_NOTICES.md)
+- [Documentation: README.md](https://github.com/FulongLi/AIPE-Sketcher/blob/7e0539d68bff134b6f731efede46652e0966c9c9/README.md)
+- [Documentation: docs/README.md](https://github.com/FulongLi/AIPE-Sketcher/blob/7e0539d68bff134b6f731efede46652e0966c9c9/docs/README.md)
+- [Documentation: docs/plugins.md](https://github.com/FulongLi/AIPE-Sketcher/blob/7e0539d68bff134b6f731efede46652e0966c9c9/docs/plugins.md)
+- [Documentation: docs/cli.md](https://github.com/FulongLi/AIPE-Sketcher/blob/7e0539d68bff134b6f731efede46652e0966c9c9/docs/cli.md)
+- [Documentation: docs/engineering-state.md](https://github.com/FulongLi/AIPE-Sketcher/blob/7e0539d68bff134b6f731efede46652e0966c9c9/docs/engineering-state.md)
+- [Documentation: docs/architecture.md](https://github.com/FulongLi/AIPE-Sketcher/blob/7e0539d68bff134b6f731efede46652e0966c9c9/docs/architecture.md)
+- [Documentation: LICENSE](https://github.com/FulongLi/AIPE-Sketcher/blob/7e0539d68bff134b6f731efede46652e0966c9c9/LICENSE)
+- [Documentation: THIRD_PARTY_NOTICES.md](https://github.com/FulongLi/AIPE-Sketcher/blob/7e0539d68bff134b6f731efede46652e0966c9c9/THIRD_PARTY_NOTICES.md)
 
 ## Stages and groups
 

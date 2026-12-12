@@ -75,13 +75,13 @@
       "state": "pinned"
     },
     {
-      "commit": "8c095c4b86af401ffaaf90324ee03cb42bc73371",
+      "commit": "6ef9a1736a16c966231c0aeafd5836a425002394",
       "committed_at": "2026-11-28T20:56:12+00:00",
       "id": "aipe.field-simulation",
       "manifest_dirty": false,
       "origin": "local_checkout",
       "path": "aipe.yaml",
-      "ref": "8c095c4b86af401ffaaf90324ee03cb42bc73371",
+      "ref": "6ef9a1736a16c966231c0aeafd5836a425002394",
       "release": "v0.2.0",
       "repository": "https://github.com/AIPE-Labs/AIPE-Field-Simulation",
       "sha256": "24cf7936ee523d3acbfe5d6df17a0348edbc15226bfacf309992f852bc79b154",
@@ -148,13 +148,13 @@
       "state": "pending_pr"
     },
     {
-      "commit": "2d2f539e2bf4c0e3d98a116f4f208ad29ea43942",
+      "commit": "45fc0250dd6c55c2c4b0c2b8db7a801e818fe46f",
       "committed_at": "2026-12-01T16:57:04+00:00",
       "id": "aipe.pcb-agent",
       "manifest_dirty": false,
       "origin": "local_checkout",
       "path": "aipe.yaml",
-      "ref": "2d2f539e2bf4c0e3d98a116f4f208ad29ea43942",
+      "ref": "45fc0250dd6c55c2c4b0c2b8db7a801e818fe46f",
       "release": "v0.2.1",
       "repository": "https://github.com/AIPE-Labs/AIPE-PCB-Agent",
       "sha256": "a9d1b876f1e7a0a9ef454a4592db29720cbb568dc46d7f52d9641de30e0d8b60",
@@ -222,16 +222,16 @@
       "state": "pinned"
     },
     {
-      "commit": "57a343e91b4005b14f57e2bc51685de6a5f4a983",
-      "committed_at": "2026-10-22T15:37:38+01:00",
+      "commit": "7e0539d68bff134b6f731efede46652e0966c9c9",
+      "committed_at": "2026-12-12T18:36:26+00:00",
       "group": "periphery",
       "id": "aipe.sketch",
       "manifest_dirty": false,
       "origin": "local_checkout",
       "path": "aipe.yaml",
-      "ref": "57a343e91b4005b14f57e2bc51685de6a5f4a983",
+      "ref": "7e0539d68bff134b6f731efede46652e0966c9c9",
       "repository": "https://github.com/FulongLi/AIPE-Sketcher",
-      "sha256": "358594ea88c23e66ab46a870858d4b3a6724bcf7ef0d8506aac2b6b1a38fff66",
+      "sha256": "af05e4a4afa3014dc89f3edbdba7c670e7fc3b590646c65857497ca4e8bd194e",
       "snapshot": "snapshots/aipe.sketch.yaml",
       "state": "pinned"
     },
@@ -251,13 +251,13 @@
       "state": "pinned"
     },
     {
-      "commit": "436d5dc8c1d6589d8380f4667e389a834fbf6e53",
+      "commit": "1c237d7106a7cd5cdd9e8878f83febce64c73f4b",
       "committed_at": "2026-11-30T14:08:36+00:00",
       "id": "aipe.workflows",
       "manifest_dirty": false,
       "origin": "local_checkout",
       "path": "aipe.yaml",
-      "ref": "436d5dc8c1d6589d8380f4667e389a834fbf6e53",
+      "ref": "1c237d7106a7cd5cdd9e8878f83febce64c73f4b",
       "release": "v0.3.0",
       "repository": "https://github.com/AIPE-Labs/AIPE-Workflows",
       "sha256": "ee9a10419494886dbf767d5c6c3ffdb9e82fd456991e5a8e50dec0e6e5790f67",

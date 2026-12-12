@@ -24,11 +24,11 @@ How to start:
 - Limitation: Specialist results are analytical correlations, manufacturer data or executed numerical models with stated validity ranges; none is a measured value.
 - Limitation: A completed workflow run establishes software and simulation gates only; engineering review, experimental measurement and hardware qualification are separate statuses that this engine never asserts.
 - Limitation: Capability discovery reads manifests as data; it does not execute connectors or install software.
-- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/436d5dc8c1d6589d8380f4667e389a834fbf6e53/README.md)
-- [Documentation: AGENTS.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/436d5dc8c1d6589d8380f4667e389a834fbf6e53/AGENTS.md)
-- [Documentation: docs/usage.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/436d5dc8c1d6589d8380f4667e389a834fbf6e53/docs/usage.md)
-- [Documentation: docs/reproducibility.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/436d5dc8c1d6589d8380f4667e389a834fbf6e53/docs/reproducibility.md)
-- [Documentation: docs/architecture.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/436d5dc8c1d6589d8380f4667e389a834fbf6e53/docs/architecture.md)
-- [Documentation: docs/execution-envelope.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/436d5dc8c1d6589d8380f4667e389a834fbf6e53/docs/execution-envelope.md)
-- [Documentation: src/aipe_workflows/definitions/converter_dab/README.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/436d5dc8c1d6589d8380f4667e389a834fbf6e53/src/aipe_workflows/definitions/converter_dab/README.md)
-- [Documentation: examples/dab-10kw/README.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/436d5dc8c1d6589d8380f4667e389a834fbf6e53/examples/dab-10kw/README.md)
+- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/1c237d7106a7cd5cdd9e8878f83febce64c73f4b/README.md)
+- [Documentation: AGENTS.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/1c237d7106a7cd5cdd9e8878f83febce64c73f4b/AGENTS.md)
+- [Documentation: docs/usage.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/1c237d7106a7cd5cdd9e8878f83febce64c73f4b/docs/usage.md)
+- [Documentation: docs/reproducibility.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/1c237d7106a7cd5cdd9e8878f83febce64c73f4b/docs/reproducibility.md)
+- [Documentation: docs/architecture.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/1c237d7106a7cd5cdd9e8878f83febce64c73f4b/docs/architecture.md)
+- [Documentation: docs/execution-envelope.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/1c237d7106a7cd5cdd9e8878f83febce64c73f4b/docs/execution-envelope.md)
+- [Documentation: src/aipe_workflows/definitions/converter_dab/README.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/1c237d7106a7cd5cdd9e8878f83febce64c73f4b/src/aipe_workflows/definitions/converter_dab/README.md)
+- [Documentation: examples/dab-10kw/README.md](https://github.com/AIPE-Labs/AIPE-Workflows/blob/1c237d7106a7cd5cdd9e8878f83febce64c73f4b/examples/dab-10kw/README.md)
