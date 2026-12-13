@@ -14,6 +14,53 @@ SPDX identifier/expression or `NOASSERTION` where rights are unresolved. The
 validator does not claim to audit SPDX expressions or legal ownership. Registry
 code is MIT; other repositories' rights are not changed by being indexed.
 
+## What `status` and `maturity` mean
+
+The two fields answer different questions. `status` says what the maintainers promise about change.
+`maturity` says how much has been shown to work. Neither says anything about hardware: no value means that
+a result was confirmed by measurement, unless the manifest's `validation.status` is `measured` and its
+evidence names the measurement.
+
+Declare the highest value whose test your repository passes today, or a lower one. A lower value than you
+could claim is always allowed; a higher one is not. Re-read both fields against these tests at every
+release and say in the changelog when a value changes and which test it now passes; a value left low for
+no reason misleads as much as one set too high, because the site prints it next to the capability's name.
+The Registry does not check these fields; reviewers and users can, because every test below can be applied
+from outside the repository.
+
+`status`
+
+- `planned`: the capability is announced. There is no release a user could run.
+- `experimental`: there is something to run, and the maintainers do not promise that commands, file formats
+  or capability ids survive the next release. Test: the README or changelog says so, or recent releases
+  changed them without a migration note.
+- `active`: maintained, and documented commands, file formats and capability ids change only in a release
+  whose changelog names the change and says what to use instead. Test: the default branch has passing CI,
+  there is a tagged release, and the last breaking change in the changelog has such a note.
+- `deprecated`: no further development. Test: the manifest description or README names what replaces it,
+  or says that nothing does.
+
+`maturity`
+
+- `scaffold`: structure, documents and interfaces exist; no command yet produces the result the capability
+  is named for, or the result is a placeholder.
+- `prototype`: at least one documented case runs from start to finish and is exercised by a test in CI.
+  Nothing is claimed outside the documented cases, and the manifest lists the limits.
+- `usable`: all of the following. A tagged release exists. Each declared capability id has a documented
+  command or procedure and a test. Install and self-test pass in a clean environment (when `quickstart` is
+  declared, the Registry's weekly check shows this). The limits are documented, including what the
+  self-test does not show. Where the capability computes engineering numbers, at least one result per kind
+  is compared with something independent of its own code (an analytical solution, a published value,
+  another tool) and the difference is stated; for a database, each value carries its source and, where the
+  source states them, its conditions, and the manifest says whether the maintainers have checked the values
+  against the source or only transcribed them. This is a comparison, not a measurement.
+- `stable`: `usable`, and in addition a written compatibility rule exists and has held over at least two
+  consecutive releases (the changelogs show no breaking change outside the rule), and at least one other
+  released capability exercises this one in its own CI.
+
+A capability that follows a procedure rather than computing (a skill collection, a registry, a catalogue)
+is judged on the same lines without the numerical clause.
+
 ## Compatibility and dependencies
 
 `compatibility.core` and `compatibility.engineering_state` name the contract line
@@ -75,7 +122,8 @@ tasks:
   line only when the installer can resolve that dependency; until then write the commands in dependency
   order joined with `&&`. If no such line exists, leave `install` out: the index then says so.
 - `requires` lists what `install` cannot bring (ngspice, FreeCAD, KiCad, a Python version).
-- `self_test` must exit 0 after `install`, from an empty directory, with no checkout. For a data capability
+- `self_test` must exit 0 after `install`, from an empty directory, with nothing there except what
+  `install` put there. For a data capability
   it must prove that data are present, for example by looking up one known record: a self-test that passes
   on an empty database is a defect.
 - `entry_points` kinds: `explorer`, `dataset`, `documentation`, `api`, `llms_txt`. A data server links its
@@ -88,6 +136,34 @@ tasks:
   CI: a `next` id is accepted when it is one of the manifests given or any capability id in the source
   list of the Registry checkout that runs the validator. A misspelt id, an id the Registry does not index,
   and the capability naming itself are errors (`unknown_next_step`).
+
+A capability without a package (a skill collection, this Registry) starts from a clone of its release tag:
+
+```yaml
+quickstart:
+  install: git clone --depth 1 --branch v0.3.1 https://github.com/AIPE-Labs/AIPE-Simulation-Skills
+  requires: [python>=3.10, git]
+  self_test: python AIPE-Simulation-Skills/scripts/validate_skills.py
+  first_command: python AIPE-Simulation-Skills/scripts/list_skills.py
+```
+
+`install` and `self_test` run in the same empty directory, so the clone that `install` creates is there for
+`self_test`; write paths relative to that directory. Name the tag, not the default branch, and list `git`
+under `requires`. Add `&& python -m pip install -r <clone>/requirements.txt` when the scripts need packages.
+
+Three things the first repositories that declared a start got wrong, so that the next ones do not:
+
+- **Lower bounds must name published versions.** A dependency such as `aipe-core>=0.2.3` installs only if
+  that version is on the package index, or reachable at the address the install line gives, on the day of
+  the release. Publish the dependency first, then release; do not write a bound for a version that exists
+  only on a branch.
+- **Entry points and install lines point at the release tag.** A documentation link to the default branch
+  describes whatever is there next month. Use `…/blob/vX.Y.Z/…` and `==X.Y.Z` or `@vX.Y.Z`, and change them
+  in the same commit that changes the version.
+- **Say what a pass does not show.** A self-test proves that the installation is complete and one known
+  case reproduces. It does not prove the capability's results are right outside that case, that an external
+  tool is installed, or that anything was measured. State this in `validation.limitations`, in the words a
+  user would look for.
 
 The index shows a command under "how to start" only when `install` and `self_test` are both declared, and
 "verified" only after the weekly check passed both for the pinned release (`scripts/check_quickstart.py`).

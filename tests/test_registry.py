@@ -18,8 +18,11 @@ import registry
 
 @pytest.fixture
 def manifest():
+    """The Registry's own manifest as a bare capability: no dependency, no declared start, no tasks."""
     value = registry.read_yaml(ROOT / "aipe.yaml")
     value["dependencies"] = []
+    value.pop("quickstart", None)
+    value.pop("tasks", None)
     return value
 
 
@@ -596,3 +599,15 @@ def test_dependency_on_an_indexed_capability_may_be_validated_without_its_manife
     thermal["dependencies"][0].update(id="aipe.core", version="0.1.x")
     thermal["compatibility"]["core"] = "0.2.x"
     assert "dependency_conflict" in codes(registry.validate([entry(thermal), entry(core)]))
+
+
+def test_own_manifest_declares_a_start_at_the_newest_changelog_version_and_valid_tasks():
+    own = registry.read_yaml(ROOT / "aipe.yaml")
+    version = re.search(r"^## (\d+\.\d+\.\d+)", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"), re.M).group(1)
+    quick = own["quickstart"]
+    assert f"--branch v{version} " in quick["install"], "the clone line names the release it is written in"
+    assert all(f"/v{version}/" in point["url"] for point in quick["entry_points"])
+    assert "git" in quick["requires"]
+    assert {task["capability"] for task in own["tasks"]} <= set(own["capabilities"])
+    core = registry.read_yaml(ROOT / "sources/snapshots/aipe.core.yaml")
+    assert codes(registry.validate([entry(own), entry(core)])) == set()
