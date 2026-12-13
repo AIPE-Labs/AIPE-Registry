@@ -16,16 +16,16 @@
       "state": "pinned"
     },
     {
-      "commit": "4f5bfc32c765a20460aa499aed4c2d523d1d7a3b",
-      "committed_at": "2026-11-28T20:47:31+00:00",
+      "commit": "fc5f8980e93d13b066be1aadcf3014843e2278fe",
+      "committed_at": "2026-12-13T14:57:14+00:00",
       "id": "aipe.cad-agent",
       "manifest_dirty": false,
       "origin": "local_checkout",
       "path": "aipe.yaml",
-      "ref": "4f5bfc32c765a20460aa499aed4c2d523d1d7a3b",
-      "release": "v0.2.0",
+      "ref": "fc5f8980e93d13b066be1aadcf3014843e2278fe",
+      "release": "v0.3.0",
       "repository": "https://github.com/AIPE-Labs/AIPE-CAD-Agent",
-      "sha256": "f136341635101a92577aee5ccdaace8d200fe5d6d23e4853305a1d49374f6a1c",
+      "sha256": "15038747e5aa58c0d612e4a085bd636300d944457cda0dfb583f936e14b9a9b4",
       "snapshot": "snapshots/aipe.cad-agent.yaml",
       "stage": "graduated",
       "state": "pinned"
@@ -75,16 +75,16 @@
       "state": "pinned"
     },
     {
-      "commit": "6ef9a1736a16c966231c0aeafd5836a425002394",
-      "committed_at": "2026-11-28T20:56:12+00:00",
+      "commit": "692243102100314014896636c638906107f0d75a",
+      "committed_at": "2026-12-13T14:57:07+00:00",
       "id": "aipe.field-simulation",
       "manifest_dirty": false,
       "origin": "local_checkout",
       "path": "aipe.yaml",
-      "ref": "6ef9a1736a16c966231c0aeafd5836a425002394",
-      "release": "v0.2.0",
+      "ref": "692243102100314014896636c638906107f0d75a",
+      "release": "v0.3.0",
       "repository": "https://github.com/AIPE-Labs/AIPE-Field-Simulation",
-      "sha256": "24cf7936ee523d3acbfe5d6df17a0348edbc15226bfacf309992f852bc79b154",
+      "sha256": "b8619bfa802f6d7c749211f994146d3f1290e4815c1cb4adb539273506aba786",
       "snapshot": "snapshots/aipe.field-simulation.yaml",
       "stage": "graduated",
       "state": "pinned"

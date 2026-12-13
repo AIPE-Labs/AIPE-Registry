@@ -17,7 +17,10 @@ No change to the schema, the validator or the generator.
   tag, `build_registry.py --check`, `validate.py`) and four `tasks`, and says what its self-test does not show.
 - AIPE-Simulation-Skills `v0.3.1` replaces `v0.3.0`. It is the first capability without a package that
   declares a start: a clone of its tag, its own skill check, and a command that lists the skills.
-- `generated/quickstart-status.json`: `scripts/check_quickstart.py` run on 2026-12-13 over the seven
+- AIPE-CAD-Agent `v0.3.0` and AIPE-Field-Simulation `v0.3.0` replace `v0.2.0` of each. Both now declare a
+  start and tasks. Their self-tests pass without FreeCAD, Gmsh or Elmer and say so: a pass does not show
+  that geometry was built or that a field solve ran.
+- `generated/quickstart-status.json`: `scripts/check_quickstart.py` run on 2026-12-13 over the nine
   capabilities that declare a start.
 
 ## 0.3.4 — 2026-12-12
