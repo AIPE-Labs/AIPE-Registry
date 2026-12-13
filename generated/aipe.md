@@ -36,8 +36,15 @@ the task table) and `capabilities/<id>.md` (one capability each).
 | Size the transformer or inductor for one magnetic slot of a Component Stress record or set (inductor figures have no independent reference) | AIPE Magnetics Design (`aipe.magnetics-design`), `v0.8.0` | `python -m pip install "aipe-magnetics-design[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Magnetics-Design@v0.8.0"`; self-test `aipe-magnetics-design verify --check-bundled` (verified 2026-12-13); MCP server `aipe-magnetics-design-mcp`; [documentation](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/v0.8.0/docs/api.md); [documentation](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/v0.8.0/docs/magnetic-slot.md) | AIPE Thermal Design (`aipe.thermal-design`), AIPE Field Simulation (`aipe.field-simulation`), AIPE CAD Agent (`aipe.cad-agent`) |
 | Estimate the core loss of a magnetic material for a given flux excitation and temperature | AIPE Magnetics Design (`aipe.magnetics-design`), `v0.8.0` | `python -m pip install "aipe-magnetics-design[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Magnetics-Design@v0.8.0"`; self-test `aipe-magnetics-design verify --check-bundled` (verified 2026-12-13); MCP server `aipe-magnetics-design-mcp`; [documentation](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/v0.8.0/docs/api.md); [documentation](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/v0.8.0/docs/magnetic-slot.md) | AIPE Thermal Design (`aipe.thermal-design`) |
 | List the measurements a magnetic material still needs before a design on it can be trusted | AIPE Magnetics Design (`aipe.magnetics-design`), `v0.8.0` | `python -m pip install "aipe-magnetics-design[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Magnetics-Design@v0.8.0"`; self-test `aipe-magnetics-design verify --check-bundled` (verified 2026-12-13); MCP server `aipe-magnetics-design-mcp`; [documentation](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/v0.8.0/docs/api.md); [documentation](https://github.com/AIPE-Labs/AIPE-Magnetics-Design/blob/v0.8.0/docs/magnetic-slot.md) | not declared |
-| *No task declared; from its description:* Reproducible KiCad 10 automation for power-electronics PCBs - deterministic hierarchical schematic and footprint-library generation from a shared part ... | AIPE PCB Agent (`aipe.pcb-agent`), `v0.2.1` | Not ready to start with one command. Missing: `quickstart.install`, `quickstart.self_test`. | not declared |
-| *No task declared; from its description:* Discover and validate canonical AIPE capabilities and publish reproducible machine-readable and Markdown indexes. | AIPE Registry (`aipe.registry`), `v0.3.2` | Not ready to start with one command. Missing: `quickstart.install`, `quickstart.self_test`. | not declared |
+| Generate the three boards of a 10 kW dual-active-bridge converter as KiCad 10 projects from requirement files | AIPE PCB Agent (`aipe.pcb-agent`), `v0.3.0` | `python -m pip install "aipe-pcb-agent @ git+https://github.com/AIPE-Labs/AIPE-PCB-Agent@v0.3.0"`; self-test `aipe-pcb self-test` (verified 2026-12-13); [documentation](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/v0.3.0/docs/agent-interface.md) | AIPE Workflows (`aipe.workflows`) |
+| Make the generated boards carry the MOSFETs chosen by a design run instead of the example's devices | AIPE PCB Agent (`aipe.pcb-agent`), `v0.3.0` | `python -m pip install "aipe-pcb-agent @ git+https://github.com/AIPE-Labs/AIPE-PCB-Agent@v0.3.0"`; self-test `aipe-pcb self-test` (verified 2026-12-13); [documentation](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/v0.3.0/docs/agent-interface.md) | AIPE Workflows (`aipe.workflows`) |
+| Run KiCad ERC and DRC on a generated board and get the finding counts with hashed reports | AIPE PCB Agent (`aipe.pcb-agent`), `v0.3.0` | `python -m pip install "aipe-pcb-agent @ git+https://github.com/AIPE-Labs/AIPE-PCB-Agent@v0.3.0"`; self-test `aipe-pcb self-test` (verified 2026-12-13); [documentation](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/v0.3.0/docs/agent-interface.md) | AIPE Workflows (`aipe.workflows`) |
+| Look up the clearance and creepage spacing the board rules use for a working voltage | AIPE PCB Agent (`aipe.pcb-agent`), `v0.3.0` | `python -m pip install "aipe-pcb-agent @ git+https://github.com/AIPE-Labs/AIPE-PCB-Agent@v0.3.0"`; self-test `aipe-pcb self-test` (verified 2026-12-13); [documentation](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/v0.3.0/docs/agent-interface.md) | not declared |
+| Find engineering rules and reference-design lessons for a power-electronics layout question | AIPE PCB Agent (`aipe.pcb-agent`), `v0.3.0` | `python -m pip install "aipe-pcb-agent @ git+https://github.com/AIPE-Labs/AIPE-PCB-Agent@v0.3.0"`; self-test `aipe-pcb self-test` (verified 2026-12-13); [documentation](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/v0.3.0/docs/agent-interface.md) | not declared |
+| Find which AIPE capability does a given engineering task and how to start it | AIPE Registry (`aipe.registry`), `v0.3.5` | `git clone --depth 1 --branch v0.3.5 https://github.com/AIPE-Labs/AIPE-Registry && python -m pip install -r AIPE-Registry/requirements-dev.txt`; self-test `python AIPE-Registry/scripts/build_registry.py --check` (verified 2026-12-13); [llms txt](https://raw.githubusercontent.com/AIPE-Labs/AIPE-Registry/v0.3.5/generated/llms.txt); [documentation](https://github.com/AIPE-Labs/AIPE-Registry/blob/v0.3.5/docs/manifest-authoring.md) | not declared |
+| Read the pinned release and commit of every AIPE capability | AIPE Registry (`aipe.registry`), `v0.3.5` | `git clone --depth 1 --branch v0.3.5 https://github.com/AIPE-Labs/AIPE-Registry && python -m pip install -r AIPE-Registry/requirements-dev.txt`; self-test `python AIPE-Registry/scripts/build_registry.py --check` (verified 2026-12-13); [llms txt](https://raw.githubusercontent.com/AIPE-Labs/AIPE-Registry/v0.3.5/generated/llms.txt); [documentation](https://github.com/AIPE-Labs/AIPE-Registry/blob/v0.3.5/docs/manifest-authoring.md) | not declared |
+| Validate a capability manifest before a release | AIPE Registry (`aipe.registry`), `v0.3.5` | `git clone --depth 1 --branch v0.3.5 https://github.com/AIPE-Labs/AIPE-Registry && python -m pip install -r AIPE-Registry/requirements-dev.txt`; self-test `python AIPE-Registry/scripts/build_registry.py --check` (verified 2026-12-13); [llms txt](https://raw.githubusercontent.com/AIPE-Labs/AIPE-Registry/v0.3.5/generated/llms.txt); [documentation](https://github.com/AIPE-Labs/AIPE-Registry/blob/v0.3.5/docs/manifest-authoring.md) | not declared |
+| Check a repository against the graduation checklist before asking for graduation | AIPE Registry (`aipe.registry`), `v0.3.5` | `git clone --depth 1 --branch v0.3.5 https://github.com/AIPE-Labs/AIPE-Registry && python -m pip install -r AIPE-Registry/requirements-dev.txt`; self-test `python AIPE-Registry/scripts/build_registry.py --check` (verified 2026-12-13); [llms txt](https://raw.githubusercontent.com/AIPE-Labs/AIPE-Registry/v0.3.5/generated/llms.txt); [documentation](https://github.com/AIPE-Labs/AIPE-Registry/blob/v0.3.5/docs/manifest-authoring.md) | not declared |
 | Look up SiC device records (manufacturer model tables, datasheet values) with unit, conditions, source and rights status | AIPE Semiconductor Database (`aipe.semiconductor-database`), `v3.4.1` | `python -m pip install "aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.4.1"`; self-test `aipe-devices self-test` (verified 2026-12-13); MCP server `aipe-devices-mcp`; [explorer](https://aipe-labs.github.io/AIPE-Semiconductor-Database/); [documentation](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.4.1/docs/agents.md) | not declared |
 | Evaluate conduction and switching loss of a device in a switch position from a Component Stress; reverse recovery is not evaluated | AIPE Semiconductor Database (`aipe.semiconductor-database`), `v3.4.1` | `python -m pip install "aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.4.1"`; self-test `aipe-devices self-test` (verified 2026-12-13); MCP server `aipe-devices-mcp`; [explorer](https://aipe-labs.github.io/AIPE-Semiconductor-Database/); [documentation](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.4.1/docs/agents.md) | AIPE Thermal Design (`aipe.thermal-design`) |
 | Choose device and parallel count for the switch positions of a Component Stress Set; only parts with datasheet ratings are ranked | AIPE Semiconductor Database (`aipe.semiconductor-database`), `v3.4.1` | `python -m pip install "aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.4.1"`; self-test `aipe-devices self-test` (verified 2026-12-13); MCP server `aipe-devices-mcp`; [explorer](https://aipe-labs.github.io/AIPE-Semiconductor-Database/); [documentation](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.4.1/docs/agents.md) | AIPE Thermal Design (`aipe.thermal-design`) |
@@ -361,7 +368,7 @@ Used by (derived from declared dependencies): `aipe.workflows`.
 
 Reproducible KiCad 10 automation for power-electronics PCBs - deterministic hierarchical schematic and footprint-library generation from a shared part model, native board construction with courtyard- and insulation-aware placement, a reusable grid router, native kicad-cli ERC/DRC and export wrappers with hashed manifests, geometric layout checkers, a reference-derived engineering knowledge base, and requirement-file-driven generators (SiC buck V1-V3 and the 10 kW DAB three-board set).
 
-Stage: **graduated**, release `v0.2.1`. Group: design flow.
+Stage: **graduated**, release `v0.3.0`. Group: design flow.
 
 Repository: https://github.com/AIPE-Labs/AIPE-PCB-Agent. Licence: `MIT`. Validation: `tested`.
 
@@ -369,30 +376,47 @@ Capabilities: kicad-schematic-generation, kicad-footprint-library-preparation, k
 
 How to start:
 
-- Not ready to start with one command. Missing in the manifest: `quickstart.install`, `quickstart.self_test`.
+- Install: `python -m pip install "aipe-pcb-agent @ git+https://github.com/AIPE-Labs/AIPE-PCB-Agent@v0.3.0"`
+- Needs, not installed by the command above: python>=3.10
+- Needs, not installed by the command above: git (the package is installed from its release tag, not from PyPI)
+- Needs, not installed by the command above: a clone of this repository at the tag, for the board generators, the knowledge base and the tests (the wheel carries the code and the DAB requirement files, not examples/ or knowledge/)
+- Needs, not installed by the command above: KiCad 10 with kicad-cli, only for generating boards and running ERC, DRC and exports (pip cannot install it; on Ubuntu 24.04 automation/setup/install_kicad_ubuntu.sh does)
+- Self-test: `aipe-pcb self-test` (verified 2026-12-13)
+- First command: `aipe-pcb describe`
+- Documentation: https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/v0.3.0/docs/agent-interface.md
+
+Tasks:
+
+- Generate the three boards of a 10 kW dual-active-bridge converter as KiCad 10 projects from requirement files (`requirement-driven-pcb-generation`). Usual next step: `aipe.workflows`.
+- Make the generated boards carry the MOSFETs chosen by a design run instead of the example's devices (`requirement-driven-pcb-generation`). Usual next step: `aipe.workflows`.
+- Run KiCad ERC and DRC on a generated board and get the finding counts with hashed reports (`native-erc-drc-verification`). Usual next step: `aipe.workflows`.
+- Look up the clearance and creepage spacing the board rules use for a working voltage (`insulation-coordination-rules`).
+- Find engineering rules and reference-design lessons for a power-electronics layout question (`power-electronics-knowledge-retrieval`).
 
 - [KiCad 10 (kicad-cli, pcbnew Python)](https://www.kicad.org/): open_source; required; interfaces: cli, python.
 - [Python](https://www.python.org/): open_source; required; interfaces: python, cli.
 - Limitation: Tested means: the unit tests (pytest), run in CI both without KiCad and on a runner with KiCad 10 where no KiCad-dependent test may skip, plus the DAB boards regenerated from their requirement files in CI with native kicad-cli ERC/DRC; nothing has been fabricated, energised or measured.
 - Limitation: Zero native ERC/DRC findings are statements about the generated files under the recorded rule set; they establish neither electrical safety nor insulation compliance nor manufacturability. Insulation-coordination values are IEC 60664-1 reference inputs labelled to-be-reviewed.
 - Limitation: Routing is a deterministic grid-router proposal; incomplete routings are reported as unresolved connections and remain visible in the DRC reports (see docs/dab-10kw/review-report.md for the DAB-V1 status).
+- Limitation: The wheel installs one top-level Python package named automation; the name is generic, so install it into an environment of its own. Only self-test, describe, doctor and new-project work from the installed wheel; the board generators, the knowledge base and the tests need a clone of the repository.
 - Limitation: Several pin tables and the controlCARD contact map of the DAB-V1 example are transcribed assumptions recorded in automation/dab_v1/parts.py and examples/dab-10kw/requirements/interfaces.yaml.
-- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/45fc0250dd6c55c2c4b0c2b8db7a801e818fe46f/README.md)
-- [Documentation: docs/architecture.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/45fc0250dd6c55c2c4b0c2b8db7a801e818fe46f/docs/architecture.md)
-- [Documentation: docs/agent-workflow.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/45fc0250dd6c55c2c4b0c2b8db7a801e818fe46f/docs/agent-workflow.md)
-- [Documentation: docs/pcb-design-rules.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/45fc0250dd6c55c2c4b0c2b8db7a801e818fe46f/docs/pcb-design-rules.md)
-- [Documentation: docs/knowledge-system.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/45fc0250dd6c55c2c4b0c2b8db7a801e818fe46f/docs/knowledge-system.md)
-- [Documentation: docs/agent-interface.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/45fc0250dd6c55c2c4b0c2b8db7a801e818fe46f/docs/agent-interface.md)
-- [Documentation: docs/scope-and-limits.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/45fc0250dd6c55c2c4b0c2b8db7a801e818fe46f/docs/scope-and-limits.md)
-- [Documentation: docs/dab-10kw/architecture-review.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/45fc0250dd6c55c2c4b0c2b8db7a801e818fe46f/docs/dab-10kw/architecture-review.md)
-- [Documentation: docs/dab-10kw/review-report.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/45fc0250dd6c55c2c4b0c2b8db7a801e818fe46f/docs/dab-10kw/review-report.md)
-- [Documentation: examples/dab-10kw/README.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/45fc0250dd6c55c2c4b0c2b8db7a801e818fe46f/examples/dab-10kw/README.md)
+- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/ea1b765ae766d9a558fa394850cd92b9de9a70e0/README.md)
+- [Documentation: docs/architecture.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/ea1b765ae766d9a558fa394850cd92b9de9a70e0/docs/architecture.md)
+- [Documentation: docs/agent-workflow.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/ea1b765ae766d9a558fa394850cd92b9de9a70e0/docs/agent-workflow.md)
+- [Documentation: docs/pcb-design-rules.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/ea1b765ae766d9a558fa394850cd92b9de9a70e0/docs/pcb-design-rules.md)
+- [Documentation: docs/knowledge-system.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/ea1b765ae766d9a558fa394850cd92b9de9a70e0/docs/knowledge-system.md)
+- [Documentation: docs/agent-interface.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/ea1b765ae766d9a558fa394850cd92b9de9a70e0/docs/agent-interface.md)
+- [Documentation: CHANGELOG.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/ea1b765ae766d9a558fa394850cd92b9de9a70e0/CHANGELOG.md)
+- [Documentation: docs/scope-and-limits.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/ea1b765ae766d9a558fa394850cd92b9de9a70e0/docs/scope-and-limits.md)
+- [Documentation: docs/dab-10kw/architecture-review.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/ea1b765ae766d9a558fa394850cd92b9de9a70e0/docs/dab-10kw/architecture-review.md)
+- [Documentation: docs/dab-10kw/review-report.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/ea1b765ae766d9a558fa394850cd92b9de9a70e0/docs/dab-10kw/review-report.md)
+- [Documentation: examples/dab-10kw/README.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/ea1b765ae766d9a558fa394850cd92b9de9a70e0/examples/dab-10kw/README.md)
 
 ## AIPE Registry
 
-Discover and validate canonical AIPE capabilities and publish reproducible machine-readable and Markdown indexes.
+The index of AIPE capabilities and the gate for graduation. Pins each capability at a released commit, validates its manifest, and publishes a task-first index for agents (llms.txt), one card per capability and machine-readable files.
 
-Stage: **graduated**, release `v0.3.2`. Group: design flow.
+Stage: **graduated**, release `v0.3.5`. Group: design flow.
 
 Repository: https://github.com/AIPE-Labs/AIPE-Registry. Licence: `MIT`. Validation: `tested`.
 
@@ -400,7 +424,20 @@ Capabilities: capability-discovery, capability-manifest-validation, deterministi
 
 How to start:
 
-- Not ready to start with one command. Missing in the manifest: `quickstart.install`, `quickstart.self_test`.
+- Install: `git clone --depth 1 --branch v0.3.5 https://github.com/AIPE-Labs/AIPE-Registry && python -m pip install -r AIPE-Registry/requirements-dev.txt`
+- Needs, not installed by the command above: python>=3.10
+- Needs, not installed by the command above: git
+- Self-test: `python AIPE-Registry/scripts/build_registry.py --check` (verified 2026-12-13)
+- First command: `python AIPE-Registry/scripts/validate.py`
+- Llms txt: https://raw.githubusercontent.com/AIPE-Labs/AIPE-Registry/v0.3.5/generated/llms.txt
+- Documentation: https://github.com/AIPE-Labs/AIPE-Registry/blob/v0.3.5/docs/manifest-authoring.md
+
+Tasks:
+
+- Find which AIPE capability does a given engineering task and how to start it (`capability-discovery`).
+- Read the pinned release and commit of every AIPE capability (`deterministic-registry-publication`).
+- Validate a capability manifest before a release (`capability-manifest-validation`).
+- Check a repository against the graduation checklist before asking for graduation (`capability-manifest-validation`).
 
 Used by (derived from declared dependencies): `aipe.presentation`, `aipe.workflows`.
 
@@ -408,8 +445,14 @@ Used by (derived from declared dependencies): `aipe.presentation`, `aipe.workflo
 - Limitation: Core and Engineering State version identifiers are recognized; Registry does not transform engineering states.
 - Limitation: Staging snapshots may precede upstream merge; inspect sources/snapshots.lock.json before deployment.
 - Limitation: Snapshot-only checks cannot verify repository-relative documentation existence; use --checkouts for that audit.
-- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/f0311185fcc5ecf8cdeda90a3a4bcb0474905626/README.md)
-- [Documentation: CONTRIBUTING.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/f0311185fcc5ecf8cdeda90a3a4bcb0474905626/CONTRIBUTING.md)
+- Limitation: Commands declared under quickstart are executed only by the weekly check (scripts/check_quickstart.py), never by the build or by pull-request CI; 'verified' in the index means install and self-test exited 0 in a clean environment, not that results are correct.
+- Limitation: The quickstart self-test (build_registry.py --check) shows that the committed index matches its sources. It says nothing about the engineering content of any capability.
+- Limitation: status and maturity of a capability are declared by its maintainers and are not checked by the Registry.
+- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/7dca1c1155c9a2277f59a855c37d52236c154276/README.md)
+- [Documentation: CONTRIBUTING.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/7dca1c1155c9a2277f59a855c37d52236c154276/CONTRIBUTING.md)
+- [Documentation: docs/manifest-authoring.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/7dca1c1155c9a2277f59a855c37d52236c154276/docs/manifest-authoring.md)
+- [Documentation: docs/graduation.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/7dca1c1155c9a2277f59a855c37d52236c154276/docs/graduation.md)
+- [Documentation: CHANGELOG.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/7dca1c1155c9a2277f59a855c37d52236c154276/CHANGELOG.md)
 
 ## AIPE Semiconductor Database
 
@@ -770,8 +813,8 @@ The same information is machine-readable in `graduation.json`.
 | AIPE Field Simulation (`aipe.field-simulation`) | tool | prototype | mapped | `v0.3.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Field-Simulation) |
 | AIPE Magnetics Database (`aipe.magnetics-database`) | tool | prototype | native | `v0.5.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Magnetics-Database) |
 | AIPE Magnetics Design (`aipe.magnetics-design`) | tool | prototype | native | `v0.8.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Magnetics-Design) |
-| AIPE PCB Agent (`aipe.pcb-agent`) | agent | prototype | mapped | `v0.2.1` | [Repository](https://github.com/AIPE-Labs/AIPE-PCB-Agent) |
-| AIPE Registry (`aipe.registry`) | registry | prototype | none | `v0.3.2` | [Repository](https://github.com/AIPE-Labs/AIPE-Registry) |
+| AIPE PCB Agent (`aipe.pcb-agent`) | agent | prototype | mapped | `v0.3.0` | [Repository](https://github.com/AIPE-Labs/AIPE-PCB-Agent) |
+| AIPE Registry (`aipe.registry`) | registry | usable | none | `v0.3.5` | [Repository](https://github.com/AIPE-Labs/AIPE-Registry) |
 | AIPE Semiconductor Database (`aipe.semiconductor-database`) | database | usable | mapped | `v3.4.1` | [Repository](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database) |
 | AIPE Simulation Skills (`aipe.simulation-skills`) | skill_collection | usable | mapped | `v0.3.1` | [Repository](https://github.com/AIPE-Labs/AIPE-Simulation-Skills) |
 | AIPE Thermal Design (`aipe.thermal-design`) | tool | prototype | mapped | `v0.3.2` | [Repository](https://github.com/AIPE-Labs/AIPE-Thermal-Design) |
