@@ -15,6 +15,10 @@ No change to the schema, the validator or the generator.
   changelog, and from this release a declared start. It depends on `aipe.core` `0.2.x` (was `0.1.x`), which
   is what it has read since 0.2.0. It names all the files it publishes, declares `quickstart` (clone of the
   tag, `build_registry.py --check`, `validate.py`) and four `tasks`, and says what its self-test does not show.
+- AIPE-Simulation-Skills `v0.3.1` replaces `v0.3.0`. It is the first capability without a package that
+  declares a start: a clone of its tag, its own skill check, and a command that lists the skills.
+- `generated/quickstart-status.json`: `scripts/check_quickstart.py` run on 2026-12-13 over the seven
+  capabilities that declare a start.
 
 ## 0.3.4 — 2026-12-12
 

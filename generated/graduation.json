@@ -94,9 +94,9 @@
       "stage": "graduated"
     },
     "aipe.simulation-skills": {
-      "commit": "4b444974814c3f1da97859ab1f95913a30a41fef",
+      "commit": "6d904397292213f7650c1c6891b30ea9ef995044",
       "group": "design-flow",
-      "release": "v0.3.0",
+      "release": "v0.3.1",
       "repository": "https://github.com/AIPE-Labs/AIPE-Simulation-Skills",
       "stage": "graduated"
     },

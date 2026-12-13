@@ -207,16 +207,16 @@
       "state": "pinned"
     },
     {
-      "commit": "4b444974814c3f1da97859ab1f95913a30a41fef",
-      "committed_at": "2026-12-01T18:25:35+00:00",
+      "commit": "6d904397292213f7650c1c6891b30ea9ef995044",
+      "committed_at": "2026-12-13T14:57:29+00:00",
       "id": "aipe.simulation-skills",
       "manifest_dirty": false,
       "origin": "local_checkout",
       "path": "aipe.yaml",
-      "ref": "4b444974814c3f1da97859ab1f95913a30a41fef",
-      "release": "v0.3.0",
+      "ref": "6d904397292213f7650c1c6891b30ea9ef995044",
+      "release": "v0.3.1",
       "repository": "https://github.com/AIPE-Labs/AIPE-Simulation-Skills",
-      "sha256": "50c0e71a3e840fcb343e3fda897bffcb9ceb2364597632a731bae3da84bba712",
+      "sha256": "519f0e853d3307bcb25495b8f1ae06cd2afe10702fbac4f9afe3b15108f7327f",
       "snapshot": "snapshots/aipe.simulation-skills.yaml",
       "stage": "graduated",
       "state": "pinned"
