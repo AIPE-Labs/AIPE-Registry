@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.3.5 — 2026-12-13
+
+No change to the schema, the validator or the generator.
+
+- `docs/manifest-authoring.md` defines the values of `status` and `maturity` in words, each as a test that
+  can be applied from outside a repository. No value means confirmation by measurement. Maintainers re-read
+  both fields at every release and name a change in their changelog.
+- `docs/manifest-authoring.md`: how a capability without a package declares its start (a clone of the
+  release tag), and three lessons from the first repositories that declared one: lower bounds must name
+  published versions; entry points and install lines point at the release tag; say what a pass does not show.
+- The Registry's own manifest is brought up to date. `status` `experimental` becomes `active` and `maturity`
+  `prototype` becomes `usable`, by the tests above: tagged releases, passing CI, every change named in this
+  changelog, and from this release a declared start. It depends on `aipe.core` `0.2.x` (was `0.1.x`), which
+  is what it has read since 0.2.0. It names all the files it publishes, declares `quickstart` (clone of the
+  tag, `build_registry.py --check`, `validate.py`) and four `tasks`, and says what its self-test does not show.
+- AIPE-Simulation-Skills `v0.3.1` replaces `v0.3.0`. It is the first capability without a package that
+  declares a start: a clone of its tag, its own skill check, and a command that lists the skills.
+- AIPE-CAD-Agent `v0.3.0` and AIPE-Field-Simulation `v0.3.0` replace `v0.2.0` of each. Both now declare a
+  start and tasks. Their self-tests pass without FreeCAD, Gmsh or Elmer and say so: a pass does not show
+  that geometry was built or that a field solve ran.
+- `generated/quickstart-status.json`: `scripts/check_quickstart.py` run on 2026-12-13 over the nine
+  capabilities that declare a start.
+
 ## 0.3.4 — 2026-12-12
 
 Records only; no change to the schema, the validator or the generator.

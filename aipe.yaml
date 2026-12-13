@@ -3,9 +3,9 @@ id: aipe.registry
 name: AIPE Registry
 type: registry
 domains: [power-engineering, power-electronics]
-description: Discover and validate canonical AIPE capabilities and publish reproducible machine-readable and Markdown indexes.
-status: experimental
-maturity: prototype
+description: The index of AIPE capabilities and the gate for graduation. Pins each capability at a released commit, validates its manifest, and publishes a task-first index for agents (llms.txt), one card per capability and machine-readable files.
+status: active
+maturity: usable
 repository: https://github.com/AIPE-Labs/AIPE-Registry
 license: MIT
 capabilities: [capability-discovery, capability-manifest-validation, deterministic-registry-publication]
@@ -13,9 +13,13 @@ inputs:
   - {name: manifests, description: Canonical repository aipe.yaml manifests.}
 outputs:
   - {name: capability-index, description: Sorted aipe.json and aipe.md capability indexes.}
+  - {name: agent-entry-file, description: 'generated/llms.txt: what exists, a find-by-task table and one how-to-start row per released capability.'}
+  - {name: capability-cards, description: 'generated/capabilities/<id>.md: one card per capability.'}
+  - {name: graduation-record, description: 'generated/graduation.json: stage, release and pinned commit of every capability.'}
+  - {name: quickstart-status, description: 'generated/quickstart-status.json: result of the last install and self-test run of each declared start.'}
 dependencies:
-  - {id: aipe.core, version: 0.1.x, optional: false}
-compatibility: {core: 0.1.x, engineering_state: 0.1.x, integration: none}
+  - {id: aipe.core, version: 0.2.x, optional: false}
+compatibility: {core: 0.2.x, engineering_state: 0.1.x, integration: none}
 tools:
   - id: python
     name: Python
@@ -34,4 +38,24 @@ validation:
     - Core and Engineering State version identifiers are recognized; Registry does not transform engineering states.
     - Staging snapshots may precede upstream merge; inspect sources/snapshots.lock.json before deployment.
     - Snapshot-only checks cannot verify repository-relative documentation existence; use --checkouts for that audit.
-documentation: [README.md, CONTRIBUTING.md]
+    - Commands declared under quickstart are executed only by the weekly check (scripts/check_quickstart.py), never by the build or by pull-request CI; 'verified' in the index means install and self-test exited 0 in a clean environment, not that results are correct.
+    - The quickstart self-test (build_registry.py --check) shows that the committed index matches its sources. It says nothing about the engineering content of any capability.
+    - status and maturity of a capability are declared by its maintainers and are not checked by the Registry.
+documentation: [README.md, CONTRIBUTING.md, docs/manifest-authoring.md, docs/graduation.md, CHANGELOG.md]
+quickstart:
+  install: 'git clone --depth 1 --branch v0.3.5 https://github.com/AIPE-Labs/AIPE-Registry && python -m pip install -r AIPE-Registry/requirements-dev.txt'
+  requires: [python>=3.10, git]
+  self_test: python AIPE-Registry/scripts/build_registry.py --check
+  first_command: python AIPE-Registry/scripts/validate.py
+  entry_points:
+    - {kind: llms_txt, url: 'https://raw.githubusercontent.com/AIPE-Labs/AIPE-Registry/v0.3.5/generated/llms.txt'}
+    - {kind: documentation, url: 'https://github.com/AIPE-Labs/AIPE-Registry/blob/v0.3.5/docs/manifest-authoring.md'}
+tasks:
+  - task: Find which AIPE capability does a given engineering task and how to start it
+    capability: capability-discovery
+  - task: Read the pinned release and commit of every AIPE capability
+    capability: deterministic-registry-publication
+  - task: Validate a capability manifest before a release
+    capability: capability-manifest-validation
+  - task: Check a repository against the graduation checklist before asking for graduation
+    capability: capability-manifest-validation

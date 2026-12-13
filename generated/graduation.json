@@ -7,9 +7,9 @@
       "stage": "incubating"
     },
     "aipe.cad-agent": {
-      "commit": "4f5bfc32c765a20460aa499aed4c2d523d1d7a3b",
+      "commit": "fc5f8980e93d13b066be1aadcf3014843e2278fe",
       "group": "design-flow",
-      "release": "v0.2.0",
+      "release": "v0.3.0",
       "repository": "https://github.com/AIPE-Labs/AIPE-CAD-Agent",
       "stage": "graduated"
     },
@@ -34,9 +34,9 @@
       "stage": "graduated"
     },
     "aipe.field-simulation": {
-      "commit": "6ef9a1736a16c966231c0aeafd5836a425002394",
+      "commit": "692243102100314014896636c638906107f0d75a",
       "group": "design-flow",
-      "release": "v0.2.0",
+      "release": "v0.3.0",
       "repository": "https://github.com/AIPE-Labs/AIPE-Field-Simulation",
       "stage": "graduated"
     },
@@ -94,9 +94,9 @@
       "stage": "graduated"
     },
     "aipe.simulation-skills": {
-      "commit": "4b444974814c3f1da97859ab1f95913a30a41fef",
+      "commit": "6d904397292213f7650c1c6891b30ea9ef995044",
       "group": "design-flow",
-      "release": "v0.3.0",
+      "release": "v0.3.1",
       "repository": "https://github.com/AIPE-Labs/AIPE-Simulation-Skills",
       "stage": "graduated"
     },
