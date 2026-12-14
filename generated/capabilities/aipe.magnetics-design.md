@@ -13,7 +13,7 @@ How to start:
 - Install: `python -m pip install "aipe-magnetics-design[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Magnetics-Design@v0.8.0"`
 - Needs, not installed by the command above: python>=3.10
 - Needs, not installed by the command above: git
-- Self-test: `aipe-magnetics-design verify --check-bundled` (verified 2026-12-13)
+- Self-test: `aipe-magnetics-design verify --check-bundled` (verified 2026-12-14)
 - First command: `aipe-magnetics-design demo dab-10kw`
 - MCP server: `aipe-magnetics-design-mcp` (stdio)
 - Plugin for claude-code: `claude plugin marketplace add AIPE-Labs/AIPE-Magnetics-Design` then `claude plugin install aipe-magnetics-design@aipe-magnetics-design`

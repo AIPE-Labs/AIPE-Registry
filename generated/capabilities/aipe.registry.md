@@ -13,7 +13,7 @@ How to start:
 - Install: `git clone --depth 1 --branch v0.3.5 https://github.com/AIPE-Labs/AIPE-Registry && python -m pip install -r AIPE-Registry/requirements-dev.txt`
 - Needs, not installed by the command above: python>=3.10
 - Needs, not installed by the command above: git
-- Self-test: `python AIPE-Registry/scripts/build_registry.py --check` (verified 2026-12-13)
+- Self-test: `python AIPE-Registry/scripts/build_registry.py --check` (verified 2026-12-14)
 - First command: `python AIPE-Registry/scripts/validate.py`
 - Llms txt: https://raw.githubusercontent.com/AIPE-Labs/AIPE-Registry/v0.3.5/generated/llms.txt
 - Documentation: https://github.com/AIPE-Labs/AIPE-Registry/blob/v0.3.5/docs/manifest-authoring.md

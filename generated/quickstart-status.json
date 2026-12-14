@@ -1,86 +1,86 @@
 {
   "capabilities": {
     "aipe.cad-agent": {
-      "checked_at": "2026-12-13T17:35:55Z",
+      "checked_at": "2026-12-14T22:37:40Z",
       "install": "passed",
       "release": "v0.3.0",
-      "seconds": 5.7,
-      "self_test": "passed"
-    },
-    "aipe.core": {
-      "checked_at": "2026-12-13T17:35:55Z",
-      "install": "passed",
-      "release": "v0.2.3",
       "seconds": 3.2,
       "self_test": "passed"
     },
+    "aipe.core": {
+      "checked_at": "2026-12-14T22:37:40Z",
+      "install": "passed",
+      "release": "v0.2.3",
+      "seconds": 2.9,
+      "self_test": "passed"
+    },
     "aipe.electrical-design": {
-      "checked_at": "2026-12-13T17:35:55Z",
+      "checked_at": "2026-12-14T22:37:40Z",
       "install": "passed",
       "release": "v0.6.0",
-      "seconds": 6.2,
+      "seconds": 6.5,
       "self_test": "passed"
     },
     "aipe.field-simulation": {
-      "checked_at": "2026-12-13T17:35:55Z",
+      "checked_at": "2026-12-14T22:37:40Z",
       "install": "passed",
       "release": "v0.3.0",
-      "seconds": 7.6,
+      "seconds": 8.1,
       "self_test": "passed"
     },
     "aipe.magnetics-database": {
-      "checked_at": "2026-12-13T17:35:55Z",
+      "checked_at": "2026-12-14T22:37:40Z",
       "install": "passed",
       "release": "v0.5.0",
-      "seconds": 9.4,
+      "seconds": 8.0,
       "self_test": "passed"
     },
     "aipe.magnetics-design": {
-      "checked_at": "2026-12-13T17:35:55Z",
+      "checked_at": "2026-12-14T22:37:40Z",
       "install": "passed",
       "release": "v0.8.0",
-      "seconds": 17.9,
+      "seconds": 20.8,
       "self_test": "passed"
     },
     "aipe.pcb-agent": {
-      "checked_at": "2026-12-13T17:35:55Z",
+      "checked_at": "2026-12-14T22:37:40Z",
       "install": "passed",
       "release": "v0.3.0",
-      "seconds": 5.0,
+      "seconds": 6.6,
       "self_test": "passed"
     },
     "aipe.registry": {
-      "checked_at": "2026-12-13T17:35:55Z",
+      "checked_at": "2026-12-14T22:37:40Z",
       "install": "passed",
       "release": "v0.3.5",
-      "seconds": 2.2,
+      "seconds": 2.5,
       "self_test": "passed"
     },
     "aipe.semiconductor-database": {
-      "checked_at": "2026-12-13T17:35:55Z",
+      "checked_at": "2026-12-14T22:37:40Z",
       "install": "passed",
       "release": "v3.4.1",
-      "seconds": 5.2,
+      "seconds": 6.1,
       "self_test": "passed"
     },
     "aipe.simulation-skills": {
-      "checked_at": "2026-12-13T17:35:55Z",
+      "checked_at": "2026-12-14T22:37:40Z",
       "install": "passed",
       "release": "v0.3.1",
-      "seconds": 0.4,
+      "seconds": 0.3,
       "self_test": "passed"
     },
     "aipe.thermal-design": {
-      "checked_at": "2026-12-13T17:35:55Z",
+      "checked_at": "2026-12-14T22:37:40Z",
       "install": "passed",
       "release": "v0.3.2",
-      "seconds": 4.0,
+      "seconds": 7.5,
       "self_test": "passed"
     }
   },
   "environment": {
     "platform": "linux",
-    "python": "3.13.18"
+    "python": "3.12.16"
   },
   "note": "Written by scripts/check_quickstart.py. 'passed' means the declared command exited 0 in a fresh environment; it says nothing about engineering correctness.",
   "schema_version": "0.1.0"
