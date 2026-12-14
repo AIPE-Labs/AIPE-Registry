@@ -14,7 +14,7 @@ How to start:
 - Needs, not installed by the command above: python>=3.10
 - Needs, not installed by the command above: git
 - Needs, not installed by the command above: the simulation tool a skill names, only when that skill is followed (ngspice, python-control, KiCad, FreeCAD, an open field solver, or a commercial tool); none is needed for the commands here
-- Self-test: `python AIPE-Simulation-Skills/scripts/validate_skills.py` (verified 2026-12-13)
+- Self-test: `python AIPE-Simulation-Skills/scripts/validate_skills.py` (verified 2026-12-14)
 - First command: `python AIPE-Simulation-Skills/scripts/list_skills.py`
 - Documentation: https://github.com/AIPE-Labs/AIPE-Simulation-Skills/blob/v0.3.1/README.md
 
@@ -26,8 +26,6 @@ Tasks:
 - Choose and set up a finite-element field analysis for a converter part: physics, boundary conditions, convergence plan (`field-analysis-problem-setup`). Usual next step: `aipe.field-simulation`.
 - Review a converter power-stage PCB in KiCad: current paths, gate loop, creepage, ERC and DRC evidence (`pcb-power-stage-review`). Usual next step: `aipe.pcb-agent`.
 - Plan converter mechanical packaging in FreeCAD: envelope, mounting, keep-outs, interference checks (`mechanical-packaging`). Usual next step: `aipe.cad-agent`.
-
-Used by (derived from declared dependencies): `aipe.workflows`.
 
 - [ANSYS](https://www.ansys.com/): commercial; optional; interfaces: scripting.
 - [CalculiX](https://www.calculix.de/): open_source; optional; interfaces: cli, inp.

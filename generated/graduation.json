@@ -114,9 +114,9 @@
       "stage": "graduated"
     },
     "aipe.workflows": {
-      "commit": "1c237d7106a7cd5cdd9e8878f83febce64c73f4b",
+      "commit": "99cff45a2090b79aead503a70cc04bd6e859b145",
       "group": "design-flow",
-      "release": "v0.3.0",
+      "release": "v0.4.0",
       "repository": "https://github.com/AIPE-Labs/AIPE-Workflows",
       "stage": "graduated"
     }

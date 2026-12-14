@@ -10,6 +10,13 @@ No change to the schema, the validator or the generator.
   summary names the capability, the command and the last lines of output, so that GitHub notifies the
   maintainers. Its permissions are now read-only. "verified <date>" in the index is the date of the last
   check recorded with a records update.
+- AIPE-Workflows `v0.4.0` replaces `v0.3.0`. It declares a start and five tasks, so every graduated
+  capability now states how to start and none shows `missing`. Its self-test passes without any specialist
+  capability installed and says so. Its CI runs the 10 kW dual-active-bridge flow against the current release
+  of every capability it calls. Its manifest consumes its dependencies on the `0.2.x` line, which removes five
+  `contract_line_mismatch` warnings; one remains (the AIPE Labs Presentation names `aipe.registry` as `0.1.x`).
+- `generated/quickstart-status.json`: `scripts/check_quickstart.py` run on 2026-12-14 over the twelve
+  capabilities that declare a start.
 - `scripts/check_quickstart.py`: `--strict` (exit 1 when a step did not pass) and `--summary FILE`.
 - Workflows use `actions/checkout@v7` and `actions/setup-python@v7` (were v4 and v5, built for a Node
   version GitHub is retiring).

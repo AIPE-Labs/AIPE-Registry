@@ -3967,7 +3967,7 @@
         "workflow-run-comparison"
       ],
       "compatibility": {
-        "core": "0.1.x",
+        "core": "0.2.x",
         "engineering_state": "0.1.x",
         "integration": "native"
       },
@@ -3976,37 +3976,32 @@
         {
           "id": "aipe.core",
           "optional": false,
-          "version": "0.1.x"
+          "version": "0.2.x"
         },
         {
           "id": "aipe.registry",
           "optional": false,
-          "version": "0.1.x"
+          "version": "0.2.x"
         },
         {
           "id": "aipe.electrical-design",
           "optional": true,
-          "version": "0.1.x"
+          "version": "0.2.x"
         },
         {
           "id": "aipe.thermal-design",
           "optional": true,
-          "version": "0.1.x"
-        },
-        {
-          "id": "aipe.simulation-skills",
-          "optional": true,
-          "version": "0.1.x"
+          "version": "0.2.x"
         },
         {
           "id": "aipe.semiconductor-database",
           "optional": true,
-          "version": "0.1.x"
+          "version": "0.2.x"
         },
         {
           "id": "aipe.magnetics-design",
           "optional": true,
-          "version": "0.1.x"
+          "version": "0.2.x"
         },
         {
           "id": "aipe.magnetics-database",
@@ -4022,9 +4017,14 @@
           "id": "aipe.cad-agent",
           "optional": true,
           "version": "0.1.x"
+        },
+        {
+          "id": "aipe.pcb-agent",
+          "optional": true,
+          "version": "0.1.x"
         }
       ],
-      "description": "System-level engineering workflow engine executing typed, checkpointed task graphs over AIPE specialist capabilities (electrical, thermal and magnetics design, simulation skills, semiconductor and magnetics databases, field simulation, CAD and PCB agents), with local tool qualification, Engineering State provenance, cross-module feedback iterations, verification gates and report assembly; first benchmark is the simulation-driven 10 kW dual-active-bridge converter.",
+      "description": "System-level engineering workflow engine executing typed, checkpointed task graphs over AIPE specialist capabilities (electrical design with circuit simulation, thermal and magnetics design, semiconductor and magnetics databases, field simulation, CAD and PCB agents), with local tool qualification, Engineering State provenance, cross-module feedback iterations, verification gates and report assembly; first benchmark is the simulation-driven 10 kW dual-active-bridge converter.",
       "documentation": [
         "README.md",
         "AGENTS.md",
@@ -4050,7 +4050,7 @@
           "name": "workflow-definition"
         },
         {
-          "description": "Core v0.1 Engineering State consumed and extended through adapters.",
+          "description": "Engineering State 0.1.0 consumed and extended through adapters.",
           "name": "engineering-state",
           "schema": "https://raw.githubusercontent.com/AIPE-Labs/AIPE-Core/v0.1.0/schemas/engineering-state.schema.json"
         },
@@ -4081,9 +4081,53 @@
           "name": "iteration-ledger"
         }
       ],
+      "quickstart": {
+        "entry_points": [
+          {
+            "kind": "documentation",
+            "url": "https://github.com/AIPE-Labs/AIPE-Workflows/blob/v0.4.0/AGENTS.md"
+          },
+          {
+            "kind": "documentation",
+            "url": "https://github.com/AIPE-Labs/AIPE-Workflows/blob/v0.4.0/docs/usage.md"
+          }
+        ],
+        "first_command": "aipe-workflows describe",
+        "install": "python -m pip install \"aipe-workflows[simulation,plot] @ git+https://github.com/AIPE-Labs/AIPE-Workflows@v0.4.0\"",
+        "requires": [
+          "python>=3.10",
+          "git (the package is installed from its release tag, not from PyPI)",
+          "only for `run`, not for install, self-test, describe or plan: the specialist packages, each installed from its release tag (docs/usage.md lists them; pip does not bring them with this package)",
+          "only for the circuit tasks of `run`: ngspice; for the field tasks: Gmsh (Python wheel) and Elmer FEM; for the CAD tasks: FreeCAD providing freecadcmd; for the PCB task: KiCad providing kicad-cli. A task whose tool is absent is reported as not executed",
+          "only for validating Engineering States during `run` and `verify`: a checkout of AIPE-Core (--core)"
+        ],
+        "self_test": "aipe-workflows self-test"
+      },
       "repository": "https://github.com/AIPE-Labs/AIPE-Workflows",
       "schema_version": "0.1.0",
       "status": "experimental",
+      "tasks": [
+        {
+          "capability": "workflow-task-graph",
+          "task": "See which tasks of the 10 kW dual-active-bridge design workflow could run with what is installed, and why not"
+        },
+        {
+          "capability": "environment-tool-qualification",
+          "task": "Find which circuit, field, CAD and PCB tools are installed and pass a small qualification test"
+        },
+        {
+          "capability": "engineering-workflow-execution",
+          "task": "Run a converter design workflow from a specification to a checkpointed run record with hashed results"
+        },
+        {
+          "capability": "workflow-run-comparison",
+          "task": "Compare two workflow runs value by value within a stated relative tolerance"
+        },
+        {
+          "capability": "engineering-report-assembly",
+          "task": "Assemble a review report of a run with results, gate statuses and the tasks that were not executed"
+        }
+      ],
       "tools": [
         {
           "capabilities": [
@@ -4123,7 +4167,7 @@
           ],
           "licence_class": "open_source",
           "limitations": [
-            "Qualified by an RC step-response test; circuit models are provided by AIPE-Simulation-Skills."
+            "Qualified by an RC step-response test; circuit models are provided by AIPE-Electrical-Design."
           ],
           "name": "ngspice",
           "optional": true,
@@ -4222,10 +4266,11 @@
           "url": "https://github.com/ElmerCSC/elmerfem"
         }
       ],
-      "type": "agent",
+      "type": "tool",
       "validation": {
         "evidence": [
           "tests/test_engine.py",
+          "tests/test_selftest.py",
           "tests/test_compare.py",
           "tests/test_adapter_mappings.py",
           ".github/workflows/validate.yml",
@@ -4234,7 +4279,8 @@
           "examples/dab-10kw/results/report.md"
         ],
         "limitations": [
-          "Continuous integration executes 13 of the 14 DAB tasks on a clean Linux runner against tagged releases (requirements, analytical SPS, ngspice Levels 1 and 2 with the convergence check, control baseline, waveform-informed magnetics, device screening and losses, cooling comparison and heat-sink screening, Gmsh/Elmer window and heat-sink FEM, FreeCAD transformer and heat-sink geometry). The KiCad ERC/DRC task depends on AIPE-PCB-Agent, which has no tagged release; in CI it is reported as not executed. Its only evidence is the run recorded on one Windows machine on 2026-10-21 (examples/dab-10kw/results). It checks boards generated beforehand and is not driven by this run's design data.",
+          "Continuous integration executes 13 of the 14 DAB tasks on a clean Linux runner against tagged releases (requirements, analytical SPS, ngspice Levels 1 and 2 with the convergence check, control baseline, waveform-informed magnetics, device screening and losses, cooling comparison and heat-sink screening, Gmsh/Elmer window and heat-sink FEM, FreeCAD transformer and heat-sink geometry). The KiCad ERC/DRC task is not executed in CI and is reported there as not executed: neither KiCad nor AIPE-PCB-Agent (released as v0.2.1 and v0.3.0) is installed on the CI runner, and the task checks three boards generated beforehand in an AIPE-PCB-Agent working copy rather than boards derived from this run's design data, so executing it would not test this run. Its only evidence is the run recorded on one Windows machine on 2026-10-21 (examples/dab-10kw/results), made against a working copy of AIPE-PCB-Agent before its first tag.",
+          "`aipe-workflows self-test` exercises the engine alone on a built-in three-task graph (planning, execution, checkpoints, artifact hashes, gates, not-executed reporting, input change, run comparison). It calls no specialist capability and no circuit, field, CAD or PCB tool, validates no Engineering State against AIPE-Core unless a checkout is present, and shows nothing about any result of the DAB workflow.",
           "Elmer FEM in CI is a rolling nightly package that cannot be pinned; its version is recorded with every run and the FEM results are checked within the mesh-convergence spread, not bit for bit.",
           "CFD, manufacturer SPICE models (Level 3), measurement and hardware stages are not part of the task graph.",
           "Specialist results are analytical correlations, manufacturer data or executed numerical models with stated validity ranges; none is a measured value.",
