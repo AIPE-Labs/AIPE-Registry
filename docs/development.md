@@ -17,8 +17,10 @@ python -m pytest -q
 manifest objects, sorted by ID). `generated/llms.txt` is the short entry for agents: what
 AIPE Labs is, a find-by-task table and links. `generated/capabilities/<id>.md` is one card
 per capability. `generated/aipe.md` is the same content in one file, followed by the stage
-and group tables. `generated/quickstart-status.json`, when present, is written by the weekly
-quickstart check and only read by the build. `generated/graduation.json` records which capabilities are graduated and
+and group tables. `generated/quickstart-status.json` is written by `scripts/check_quickstart.py` when a maintainer
+runs it for a records update, and only read by the build. The weekly "Quickstart check" workflow runs the same
+script on a clean GitHub runner but writes nothing to the repository: it ends green when every declared start
+passes and red, with the failing command and its output in the run summary, when one does not. `generated/graduation.json` records which capabilities are graduated and
 which are incubating; see [graduation.md](graduation.md). Neither embeds build times, machine paths, or mutable network responses.
 Website builds consume these artifacts; visitors need no GitHub connection.
 Markdown documentation links use the observed source commit. Local staging refs

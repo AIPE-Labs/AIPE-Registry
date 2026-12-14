@@ -166,7 +166,9 @@ Three things the first repositories that declared a start got wrong, so that the
   user would look for.
 
 The index shows a command under "how to start" only when `install` and `self_test` are both declared, and
-"verified" only after the weekly check passed both for the pinned release (`scripts/check_quickstart.py`).
+"verified" with a date only when `scripts/check_quickstart.py` passed both for the pinned release. The date is
+that of the last check recorded with a records update, not of the last weekly run: the weekly run repeats the
+check on a clean runner and reports a failure, but does not change the index.
 
 ## Tools and connectors
 

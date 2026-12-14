@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.3.7 — 2026-12-14
+
+No change to the schema, the validator or the generator.
+
+- The weekly "Quickstart check" changes behaviour. It no longer writes to the repository or tries to open a
+  pull request (which needed a repository setting and an answer every week). When every declared start
+  passes, the run is green and nothing changes. When an install or self-test fails, the run is red and its
+  summary names the capability, the command and the last lines of output, so that GitHub notifies the
+  maintainers. Its permissions are now read-only. "verified <date>" in the index is the date of the last
+  check recorded with a records update.
+- `scripts/check_quickstart.py`: `--strict` (exit 1 when a step did not pass) and `--summary FILE`.
+- Workflows use `actions/checkout@v7` and `actions/setup-python@v7` (were v4 and v5, built for a Node
+  version GitHub is retiring).
+
 ## 0.3.6 — 2026-12-14
 
 Records only; no change to the schema, the validator or the generator.

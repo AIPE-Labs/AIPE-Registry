@@ -611,3 +611,30 @@ def test_own_manifest_declares_a_start_at_the_newest_changelog_version_and_valid
     assert {task["capability"] for task in own["tasks"]} <= set(own["capabilities"])
     core = registry.read_yaml(ROOT / "sources/snapshots/aipe.core.yaml")
     assert codes(registry.validate([entry(own), entry(core)])) == set()
+
+
+def test_check_quickstart_strict_fails_and_names_the_failing_command(sources, manifest, tmp_path, capsys):
+    import check_quickstart
+    results = {"aipe.ok": {"release": "v1.0.0", "install": "passed", "self_test": "passed", "seconds": 1.0},
+               "aipe.bare": {"release": "v1.0.0", "install": "passed", "self_test": "not_declared", "seconds": 1.0},
+               "aipe.rot": {"release": "v2.0.0", "install": "passed", "self_test": "failed", "seconds": 2.0, "detail": "no data"},
+               "aipe.gone": {"release": "v3.0.0", "install": "timeout", "self_test": "not_run", "seconds": 600.0, "detail": "no result within 600 s"}}
+    assert check_quickstart.failed(results) == ["aipe.gone", "aipe.rot"]
+    commands = {"aipe.rot": {"install": "pip install rot", "self_test": "rot self-test"}, "aipe.gone": {"install": "pip install gone", "self_test": "gone self-test"}}
+    text = check_quickstart.summary(results, check_quickstart.failed(results), commands)
+    assert "2 of 4 capabilities passed" in text
+    assert "### Failed: `aipe.rot` v2.0.0" in text and "rot self-test" in text and "no data" in text
+    assert "### Failed: `aipe.gone` v3.0.0" in text and "pip install gone" in text and "gone self-test" not in text
+    # end to end on the one-capability fixture: not graduated, so nothing runs and strict is green
+    out, note = tmp_path / "status.json", tmp_path / "summary.md"
+    assert check_quickstart.main(["--sources", str(sources), "--output", str(out), "--strict", "--summary", str(note)]) == 0
+    assert json.loads(out.read_text(encoding="utf-8"))["capabilities"] == {} and "0 of 0" in note.read_text(encoding="utf-8")
+
+
+def test_weekly_job_changes_nothing_in_the_repository():
+    workflow = yaml.safe_load((ROOT / ".github/workflows/quickstart.yml").read_text(encoding="utf-8"))
+    assert workflow["permissions"] == {"contents": "read"}
+    text = (ROOT / ".github/workflows/quickstart.yml").read_text(encoding="utf-8")
+    for forbidden in ("git push", "git commit", "gh pr", "pull-requests", "contents: write"):
+        assert forbidden not in text
+    assert "--strict" in text and "$GITHUB_STEP_SUMMARY" in text and "generated/quickstart-status.json" not in text
