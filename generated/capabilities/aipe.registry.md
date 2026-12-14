@@ -1,8 +1,8 @@
 # AIPE Registry
 
-Discover and validate canonical AIPE capabilities and publish reproducible machine-readable and Markdown indexes.
+The index of AIPE capabilities and the gate for graduation. Pins each capability at a released commit, validates its manifest, and publishes a task-first index for agents (llms.txt), one card per capability and machine-readable files.
 
-Stage: **graduated**, release `v0.3.2`. Group: design flow.
+Stage: **graduated**, release `v0.3.5`. Group: design flow.
 
 Repository: https://github.com/AIPE-Labs/AIPE-Registry. Licence: `MIT`. Validation: `tested`.
 
@@ -10,7 +10,20 @@ Capabilities: capability-discovery, capability-manifest-validation, deterministi
 
 How to start:
 
-- Not ready to start with one command. Missing in the manifest: `quickstart.install`, `quickstart.self_test`.
+- Install: `git clone --depth 1 --branch v0.3.5 https://github.com/AIPE-Labs/AIPE-Registry && python -m pip install -r AIPE-Registry/requirements-dev.txt`
+- Needs, not installed by the command above: python>=3.10
+- Needs, not installed by the command above: git
+- Self-test: `python AIPE-Registry/scripts/build_registry.py --check` (verified 2026-12-13)
+- First command: `python AIPE-Registry/scripts/validate.py`
+- Llms txt: https://raw.githubusercontent.com/AIPE-Labs/AIPE-Registry/v0.3.5/generated/llms.txt
+- Documentation: https://github.com/AIPE-Labs/AIPE-Registry/blob/v0.3.5/docs/manifest-authoring.md
+
+Tasks:
+
+- Find which AIPE capability does a given engineering task and how to start it (`capability-discovery`).
+- Read the pinned release and commit of every AIPE capability (`deterministic-registry-publication`).
+- Validate a capability manifest before a release (`capability-manifest-validation`).
+- Check a repository against the graduation checklist before asking for graduation (`capability-manifest-validation`).
 
 Used by (derived from declared dependencies): `aipe.presentation`, `aipe.workflows`.
 
@@ -18,5 +31,11 @@ Used by (derived from declared dependencies): `aipe.presentation`, `aipe.workflo
 - Limitation: Core and Engineering State version identifiers are recognized; Registry does not transform engineering states.
 - Limitation: Staging snapshots may precede upstream merge; inspect sources/snapshots.lock.json before deployment.
 - Limitation: Snapshot-only checks cannot verify repository-relative documentation existence; use --checkouts for that audit.
-- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/f0311185fcc5ecf8cdeda90a3a4bcb0474905626/README.md)
-- [Documentation: CONTRIBUTING.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/f0311185fcc5ecf8cdeda90a3a4bcb0474905626/CONTRIBUTING.md)
+- Limitation: Commands declared under quickstart are executed only by the weekly check (scripts/check_quickstart.py), never by the build or by pull-request CI; 'verified' in the index means install and self-test exited 0 in a clean environment, not that results are correct.
+- Limitation: The quickstart self-test (build_registry.py --check) shows that the committed index matches its sources. It says nothing about the engineering content of any capability.
+- Limitation: status and maturity of a capability are declared by its maintainers and are not checked by the Registry.
+- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/7dca1c1155c9a2277f59a855c37d52236c154276/README.md)
+- [Documentation: CONTRIBUTING.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/7dca1c1155c9a2277f59a855c37d52236c154276/CONTRIBUTING.md)
+- [Documentation: docs/manifest-authoring.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/7dca1c1155c9a2277f59a855c37d52236c154276/docs/manifest-authoring.md)
+- [Documentation: docs/graduation.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/7dca1c1155c9a2277f59a855c37d52236c154276/docs/graduation.md)
+- [Documentation: CHANGELOG.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/7dca1c1155c9a2277f59a855c37d52236c154276/CHANGELOG.md)

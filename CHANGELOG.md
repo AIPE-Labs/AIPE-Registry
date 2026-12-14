@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.3.6 — 2026-12-14
+
+Records only; no change to the schema, the validator or the generator.
+
+- AIPE-PCB-Agent `v0.3.0` replaces `v0.2.1`. It now declares a start and five tasks. Its self-test passes
+  without KiCad and says so: a pass does not show that a board was generated, checked or routed.
+- The Registry's own record moves from `v0.3.2` to `v0.3.5`, so the index now shows its start and tasks.
+- `generated/quickstart-status.json`: `scripts/check_quickstart.py` run on 2026-12-13 over the eleven
+  capabilities that declare a start.
+- The Registry's own manifest names `v0.3.6` in its clone line and entry points, as every release's manifest
+  names itself (a test holds this).
+- Two new `contract_line_mismatch` warnings follow from the Registry declaring Core `0.2.x` since 0.3.5:
+  AIPE-Workflows and the AIPE Labs Presentation name `aipe.registry` as a `0.1.x` dependency. They are
+  warnings, not errors, and go away when those manifests say `0.2.x`.
+
 ## 0.3.5 — 2026-12-13
 
 No change to the schema, the validator or the generator.

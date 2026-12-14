@@ -148,16 +148,16 @@
       "state": "pending_pr"
     },
     {
-      "commit": "45fc0250dd6c55c2c4b0c2b8db7a801e818fe46f",
-      "committed_at": "2026-12-01T16:57:04+00:00",
+      "commit": "ea1b765ae766d9a558fa394850cd92b9de9a70e0",
+      "committed_at": "2026-12-13T17:21:35+00:00",
       "id": "aipe.pcb-agent",
       "manifest_dirty": false,
       "origin": "local_checkout",
       "path": "aipe.yaml",
-      "ref": "45fc0250dd6c55c2c4b0c2b8db7a801e818fe46f",
-      "release": "v0.2.1",
+      "ref": "ea1b765ae766d9a558fa394850cd92b9de9a70e0",
+      "release": "v0.3.0",
       "repository": "https://github.com/AIPE-Labs/AIPE-PCB-Agent",
-      "sha256": "a9d1b876f1e7a0a9ef454a4592db29720cbb568dc46d7f52d9641de30e0d8b60",
+      "sha256": "cf022272eb648a3820ddb00c6a31ada71919ad1240f5bab636b3c85799ddf842",
       "snapshot": "snapshots/aipe.pcb-agent.yaml",
       "stage": "graduated",
       "state": "pinned"
@@ -177,16 +177,16 @@
       "state": "pinned"
     },
     {
-      "commit": "f0311185fcc5ecf8cdeda90a3a4bcb0474905626",
-      "committed_at": "2026-12-09T23:23:31+00:00",
+      "commit": "7dca1c1155c9a2277f59a855c37d52236c154276",
+      "committed_at": "2026-12-13T16:03:27+00:00",
       "id": "aipe.registry",
       "manifest_dirty": false,
       "origin": "local_checkout",
       "path": "aipe.yaml",
-      "ref": "f0311185fcc5ecf8cdeda90a3a4bcb0474905626",
-      "release": "v0.3.2",
+      "ref": "7dca1c1155c9a2277f59a855c37d52236c154276",
+      "release": "v0.3.5",
       "repository": "https://github.com/AIPE-Labs/AIPE-Registry",
-      "sha256": "99cba6b2a8e760a249cb184d759ab73ce3630d9088b4fcc3f1dce0e8312dfb7d",
+      "sha256": "476477ce1a79c2e72888106fe8cc4cb8ffe5deabe9270104512ec10003b84926",
       "snapshot": "snapshots/aipe.registry.yaml",
       "stage": "graduated",
       "state": "pinned"
