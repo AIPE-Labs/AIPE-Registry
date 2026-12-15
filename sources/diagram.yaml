@@ -1,0 +1,20 @@
+schema_version: 0.1.0
+# Labels for generated/flow.svg that the manifests do not hold: a short label per capability of the design
+# flow, and the external open-source engine a step drives. Which capability is a step, shared, data or the
+# frame, the order of the steps and what a step draws on come from the manifests (scripts/flow_diagram.py);
+# nothing here can change them, except `role: data` for a data repository whose manifest type is not `database`.
+# The build fails when a capability the picture shows has no entry here, or an entry names one it does not show.
+# Limits: label and engine texts 1-22 characters; a shared capability's label 1-32; the frame's 1-80.
+labels:
+  aipe.workflows: {label: 'runs the steps as one checkpointed task graph, with verification gates'}
+  aipe.electrical-design: {label: 'stresses, waveforms', engine: {name: ngspice, label: circuit simulation}}
+  aipe.magnetics-design: {label: 'transformer, inductor'}
+  aipe.thermal-design: {label: 'temperatures, cooling'}
+  aipe.field-simulation: {label: finite-element check, engine: {name: Gmsh · Elmer, label: 'mesh, field solver'}}
+  aipe.cad-agent: {label: 3D geometry, engine: {name: FreeCAD, label: solid modelling}}
+  aipe.pcb-agent: {label: 'boards, rule checks', engine: {name: KiCad, label: 'schematic, layout'}}
+  aipe.magnetics-database: {label: 'materials, cores', role: data}
+  aipe.semiconductor-database: {label: 'devices, losses'}
+  aipe.core: {label: 'schemas, units, evidence'}
+  aipe.registry: {label: 'index, verified starts'}
+  aipe.simulation-skills: {label: simulation procedures}

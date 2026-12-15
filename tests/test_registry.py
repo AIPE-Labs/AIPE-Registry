@@ -47,6 +47,7 @@ def sources(tmp_path, manifest):
     snapshot.write_bytes(data)
     lock = {"schema_version": "0.1.0", "sources": [{**source, "snapshot": "snapshots/registry.yaml", "sha256": registry.sha256(data), "commit": "a" * 40, "committed_at": "2026-10-07T00:00:00Z", "manifest_dirty": False, "origin": "remote"}]}
     (directory / "snapshots.lock.json").write_text(registry.json_text(lock), encoding="utf-8")
+    (directory / "diagram.yaml").write_text(yaml.safe_dump({"schema_version": "0.1.0", "labels": {manifest["id"]: {"label": "index"}}}), encoding="utf-8")
     return path
 
 
@@ -500,7 +501,7 @@ def test_verified_only_for_the_pinned_release_with_both_steps_passed(manifest):
 def test_build_writes_entry_file_and_one_card_per_capability(sources, manifest, tmp_path):
     out = tmp_path / "out"
     assert build_registry.main(["--sources", str(sources), "--output-dir", str(out)]) == 0
-    assert sorted(p.name for p in out.iterdir()) == ["aipe.json", "aipe.md", "capabilities", "graduation.json", "llms.txt"]
+    assert sorted(p.name for p in out.iterdir()) == ["aipe.json", "aipe.md", "capabilities", "flow.svg", "graduation.json", "llms.txt"]
     card = (out / "capabilities" / f"{manifest['id']}.md").read_text()
     entry_text = (out / "llms.txt").read_text()
     assert card.startswith("# AIPE Registry\n") and "How to start:" in card
@@ -508,6 +509,15 @@ def test_build_writes_entry_file_and_one_card_per_capability(sources, manifest, 
     assert f"](capabilities/{manifest['id']}.md)" in entry_text and "Spirit Connect" not in entry_text
     assert len(entry_text.encode()) < len((out / "aipe.md").read_text().encode())
     assert build_registry.main(["--sources", str(sources), "--output-dir", str(out), "--check"]) == 0
+    picture = out / "flow.svg"
+    kept = picture.read_text(encoding="utf-8")
+    picture.write_text(kept.replace("index", "INDEX"), encoding="utf-8")
+    assert build_registry.main(["--sources", str(sources), "--output-dir", str(out), "--check"]) == 1  # the picture is covered by --check
+    picture.write_text(kept, encoding="utf-8")
+    labels = sources.parent / "diagram.yaml"
+    labels.rename(labels.with_suffix(".away"))
+    assert build_registry.main(["--sources", str(sources), "--output-dir", str(out), "--check"]) == 1  # no labels file, no build
+    labels.with_suffix(".away").rename(labels)
     (out / "capabilities" / "aipe.gone.md").write_text("stale")
     assert build_registry.main(["--sources", str(sources), "--output-dir", str(out), "--check"]) == 1  # stale card is drift
     assert build_registry.main(["--sources", str(sources), "--output-dir", str(out)]) == 0
@@ -638,3 +648,154 @@ def test_weekly_job_changes_nothing_in_the_repository():
     for forbidden in ("git push", "git commit", "gh pr", "pull-requests", "contents: write"):
         assert forbidden not in text
     assert "--strict" in text and "$GITHUB_STEP_SUMMARY" in text and "generated/quickstart-status.json" not in text
+
+
+# --- the design-flow picture (scripts/flow_diagram.py) -------------------------------------------------------
+
+import xml.dom.minidom
+
+import flow_diagram
+
+
+def flow_case(manifest, steps=("a", "b", "c"), links=(("a", "b"), ("b", "c"), ("a", "c")), data=(("db", "b"),), extra=None):
+    """A small flow: a standard, a runner that depends on everything, a database, and tool steps with next-links.
+
+    `data` pairs a database with the step that depends on it. Returns (payload, provenance, overlay, make).
+    """
+    def make(ident, kind="tool", next_ids=(), deps=(), name=None):
+        m = copy.deepcopy(manifest)
+        m.update(id=f"aipe.{ident}", name=name or f"AIPE {ident.title()}", type=kind,
+                 dependencies=[{"id": f"aipe.{d}", "version": "0.2.x", "optional": False} for d in deps])
+        if next_ids:
+            m["tasks"] = [{"task": f"Do the {ident} thing", "capability": m["capabilities"][0], "next": [f"aipe.{n}" for n in next_ids]}]
+        return m
+    made = {"std": make("std", "standard", next_ids=steps[:1])}
+    for db, user in data:
+        made[db] = make(db, "database")
+    for step in steps:
+        made[step] = make(step, next_ids=[b for a, b in links if a == step], deps=[db for db, user in data if user == step])
+    made["run"] = make("run", deps=[*steps, *(db for db, _ in data)])
+    made.update(extra or {})
+    overlay = {m["id"]: {"label": "short label"} for m in made.values()}
+    payload = registry.document([entry(m) for m in made.values()])
+    return payload, {m["id"]: {"stage": "graduated"} for m in made.values()}, overlay, make
+
+
+def svg_texts(svg):
+    return [node.firstChild.data for node in xml.dom.minidom.parseString(svg).getElementsByTagName("text") if node.firstChild and node.firstChild.nodeType == 3]
+
+
+def test_flow_roles_order_and_what_a_step_draws_on_come_from_the_manifests(manifest):
+    payload, provenance, overlay, make = flow_case(manifest)
+    parts = flow_diagram.flow_parts(payload, provenance, overlay)
+    assert [m["id"] for m in parts["shared"]] == ["aipe.std"]                  # by type
+    assert [m["id"] for m in parts["frames"]] == ["aipe.run"]                  # depends on more than half of the others
+    assert [m["id"] for m in parts["data"]] == ["aipe.db"]                     # by type database: not a step
+    assert [m["id"] for m in parts["steps"]] == ["aipe.a", "aipe.b", "aipe.c"] # topological order of the links
+    assert parts["all_links"] == [("aipe.a", "aipe.b"), ("aipe.a", "aipe.c"), ("aipe.b", "aipe.c")]
+    assert parts["links"] == [("aipe.a", "aipe.b"), ("aipe.b", "aipe.c")]      # a -> c is implied by the other two
+    assert parts["draws_on"] == {"aipe.a": [], "aipe.b": ["aipe.db"], "aipe.c": []}   # by declared dependency
+    # the other way a step is tied to data: the data capability names the step as its next step
+    payload, provenance, overlay, make = flow_case(manifest, data=(), extra=None)
+    db = make("db", "database", next_ids=("c",))
+    payload, provenance, overlay, _ = flow_case(manifest, data=(), extra={"db": db})
+    assert flow_diagram.flow_parts(payload, provenance, overlay)["draws_on"]["aipe.c"] == ["aipe.db"]
+    # ties in the order go by id; a manifest of another type becomes data only when the overlay says so
+    payload, provenance, overlay, make = flow_case(manifest, steps=("b", "a"), links=(), data=())
+    assert [m["id"] for m in flow_diagram.flow_parts(payload, provenance, overlay)["steps"]] == ["aipe.a", "aipe.b"]
+    overlay["aipe.a"]["role"] = "data"
+    assert [m["id"] for m in flow_diagram.flow_parts(payload, provenance, overlay)["data"]] == ["aipe.a"]
+    # periphery is not in the picture; a cycle has no order
+    assert "aipe.b" not in [m["id"] for m in flow_diagram.flow_parts(payload, {"aipe.b": {"group": "periphery"}}, overlay)["steps"]]
+    payload, provenance, overlay, _ = flow_case(manifest, links=(("a", "b"), ("b", "c"), ("c", "a")))
+    with pytest.raises(registry.RegistryError, match="cycle"):
+        flow_diagram.flow_parts(payload, provenance, overlay)
+
+
+def test_flow_labels_file_is_checked_in_both_directions(manifest):
+    payload, provenance, overlay, _ = flow_case(manifest)
+    assert flow_diagram.flow_svg(payload, provenance, overlay)
+    for change, message in [
+        (lambda o: o.pop("aipe.b"), "aipe.b has no entry"),                                   # a step without a label
+        (lambda o: o.pop("aipe.db"), "aipe.db has no entry"),                                 # a data repository without one
+        (lambda o: o.update({"aipe.gone": {"label": "x"}}), "aipe.gone is not a capability of the design flow"),
+        (lambda o: o["aipe.a"].update(label="x" * 23), "aipe.a: label must be 1 to 22"),
+        (lambda o: o["aipe.a"].update(colour="red"), "allowed keys"),
+        (lambda o: o["aipe.a"].update(role="frame"), "only role the overlay may set is data"),
+        (lambda o: o["aipe.std"].update(engine={"name": "x", "label": "y"}), "only a step drives an engine"),
+        (lambda o: o["aipe.a"].update(engine={"name": "x"}), "engine needs name and label"),
+    ]:
+        broken = copy.deepcopy(overlay)
+        change(broken)
+        with pytest.raises(registry.RegistryError, match=message):
+            flow_diagram.flow_svg(payload, provenance, broken)
+
+
+def test_flow_picture_layout_limits(manifest):
+    payload, provenance, overlay, _ = flow_case(manifest)
+    overlay["aipe.b"]["engine"] = {"name": "engine one", "label": "does things"}
+    svg = flow_diagram.flow_svg(payload, provenance, overlay)
+    texts = svg_texts(svg)
+    assert [t for t in texts if t in ("1", "2", "3")] == ["1", "2", "3"] and "4" not in texts
+    assert svg.count('class="tool"') == 3 + 1 and svg.count('class="data"') == 1 + 1 and svg.count('class="engine"') == 1 + 1   # boxes + legend
+    assert svg.count('class="head"') == 2                                         # arrows a -> b and b -> c
+    # a step that draws on nothing has no lower box and no connector; one that draws on two has them stacked
+    assert svg.count('<line class="wire"') == 2 + 1                               # two arrows, one connector (under b)
+    plain, plain_provenance, plain_overlay, _ = flow_case(manifest, data=())
+    bare = flow_diagram.flow_svg(plain, plain_provenance, plain_overlay)
+    assert 'class="data"' not in bare and "AIPE open data" not in bare            # the legend lists only what is drawn
+    assert int(re.search(r'height="(\d+)"', bare).group(1)) < int(re.search(r'height="(\d+)"', svg).group(1))
+    three, three_provenance, three_overlay, _ = flow_case(manifest, data=(("db", "b"), ("dc", "b")))
+    three_overlay["aipe.b"]["engine"] = {"name": "engine", "label": "x"}
+    with pytest.raises(registry.RegistryError, match="draws on 3 things"):
+        flow_diagram.flow_svg(three, three_provenance, three_overlay)
+    # no arrow between neighbours without a declared link
+    loose, loose_provenance, loose_overlay, _ = flow_case(manifest, links=(("a", "b"),), data=())
+    assert flow_diagram.flow_svg(loose, loose_provenance, loose_overlay).count('class="head"') == 1
+    # seven steps fit (long names wrap onto two lines, the boxes grow); eight do not
+    names = ("a", "b", "c", "d", "e", "f", "g")
+    chain = tuple(zip(names, names[1:]))
+    long_name = {"d": None}
+    seven, seven_provenance, seven_overlay, make = flow_case(manifest, steps=names, links=chain, data=())
+    long_name["d"] = make("d", next_ids=("e",), name="AIPE Semiconductor Selection")
+    seven, seven_provenance, seven_overlay, _ = flow_case(manifest, steps=names, links=chain, data=(), extra=long_name)
+    wide = flow_diagram.flow_svg(seven, seven_provenance, seven_overlay)
+    assert "Semiconductor" in svg_texts(wide) and "Selection" in svg_texts(wide) and 'height="88"' in wide
+    eight, eight_provenance, eight_overlay, _ = flow_case(manifest, steps=(*names, "h"), links=(*chain, ("g", "h")), data=())
+    with pytest.raises(registry.RegistryError, match="at most 7"):
+        flow_diagram.flow_svg(eight, eight_provenance, eight_overlay)
+    seven_overlay["aipe.a"]["label"] = "a label of twenty-two."                    # allowed by the file, too wide for seven boxes
+    with pytest.raises(registry.RegistryError, match="too long for its box with 7 steps"):
+        flow_diagram.flow_svg(seven, seven_provenance, seven_overlay)
+
+
+def test_flow_picture_is_plain_escaped_and_free_of_dates_and_paths(manifest):
+    payload, provenance, overlay, make = flow_case(manifest)
+    hostile = make("a", next_ids=("b", "c"), name='AIPE <b>&"x"</b>')
+    payload, provenance, overlay, _ = flow_case(manifest, extra={"a": hostile})
+    overlay["aipe.a"]["label"] = '</text><script>&'
+    svg = flow_diagram.flow_svg(payload, provenance, overlay)
+    xml.dom.minidom.parseString(svg)                                              # well-formed whatever the texts hold
+    assert "<script" not in svg and "<b>" not in svg and "&lt;/text&gt;&lt;script&gt;&amp;" in svg
+    assert '<b>&"x"</b>' in svg_texts(svg)                                        # the title is shown as text, not as markup
+    assert svg == flow_diagram.flow_svg(payload, provenance, overlay)             # deterministic
+    for forbidden in ("foreignObject", "href", "<image", "javascript", str(ROOT), "/tmp/", "202"):
+        assert forbidden not in svg
+
+
+def test_generated_flow_picture_matches_the_index():
+    entries = registry.discover()
+    payload, provenance = registry.document(entries), {e["manifest"]["id"]: e["provenance"] for e in entries}
+    overlay = flow_diagram.load_overlay()
+    svg = (ROOT / "generated/flow.svg").read_text(encoding="utf-8")
+    assert svg == flow_diagram.flow_svg(payload, provenance, overlay)
+    parts = flow_diagram.flow_parts(payload, provenance, overlay)
+    assert {m["id"] for m in parts["shared"]} == {"aipe.core", "aipe.registry", "aipe.simulation-skills"}
+    assert [m["id"] for m in parts["frames"]] == ["aipe.workflows"]
+    assert {m["id"] for m in parts["data"]} == {"aipe.magnetics-database", "aipe.semiconductor-database"}
+    assert [m["id"] for m in parts["steps"]] == ["aipe.electrical-design", "aipe.magnetics-design", "aipe.thermal-design",
+                                                 "aipe.field-simulation", "aipe.cad-agent", "aipe.pcb-agent"]
+    assert parts["draws_on"]["aipe.magnetics-design"] == ["aipe.magnetics-database"]          # a declared dependency
+    assert parts["draws_on"]["aipe.thermal-design"] == ["aipe.semiconductor-database"]       # the database's next step
+    assert "![AIPE design flow" in (ROOT / "generated/aipe.md").read_text(encoding="utf-8")
+    assert len(svg.encode()) < 10_000

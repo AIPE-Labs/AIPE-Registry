@@ -7,6 +7,12 @@ This index lists what exists today, how to start each one, and what usually come
 Generated from validated capability manifests. Shorter forms of this file: `llms.txt` (this opening and
 the task table) and `capabilities/<id>.md` (one capability each).
 
+## Design flow
+
+![AIPE design flow: the steps, what each draws on, and what every step shares](flow.svg)
+
+Generated from the manifests; the rules are in the Registry's `docs/development.md`.
+
 ## Find by task
 
 | Task | Capability | How to start | Usual next step |

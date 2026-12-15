@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 416" width="1040" height="416" role="img" aria-labelledby="t d" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">AIPE design flow</title>
+<desc id="d">AIPE Workflows runs the steps as one checkpointed task graph, with verification gates: Electrical Design, Magnetics Design, Thermal Design, Field Simulation, CAD Agent, PCB Agent. Shared by every step: Core, Registry, Simulation Skills.</desc>
+<style>.panel{fill:#f6f8fa;stroke:#d1d9e0}.ink{fill:#1f2328}.muted{fill:#59636e}.accent{fill:#0969da}.tool{fill:#ffffff;stroke:#0969da}.data{fill:#ddf4ff;stroke:#54aeff}.engine{fill:#f6f8fa;stroke:#818b98}.slab{fill:#ffffff;stroke:#d1d9e0}.wire{stroke:#59636e}.head{fill:#59636e}@media (prefers-color-scheme: dark){.panel{fill:#151b23;stroke:#3d444d}.ink{fill:#f0f6fc}.muted{fill:#9198a1}.accent{fill:#4493f8}.tool{fill:#0d1117;stroke:#4493f8}.data{fill:#0c2d6b;stroke:#1f6feb}.engine{fill:#151b23;stroke:#656c76}.slab{fill:#0d1117;stroke:#3d444d}.wire{stroke:#9198a1}.head{fill:#9198a1}}text{text-anchor:middle}.l{text-anchor:start}.r{text-anchor:end}.h{font-size:17px;font-weight:600}.n{font-size:14px;font-weight:600}.s{font-size:12px}.b{font-size:12px;font-weight:600}.t{font-size:11px}.k{font-size:11px;font-weight:600;letter-spacing:.08em}.num{font-size:11px;font-weight:600}rect{stroke-width:1.25}.wire{stroke-width:1.5;fill:none}.engine{stroke-dasharray:4 3}</style>
+<rect class="panel" x="12" y="12" width="1016" height="268" rx="12"/>
+<text class="h ink l" x="36" y="46">AIPE Workflows</text>
+<text class="s muted r" x="1004" y="46">runs the steps as one checkpointed task graph, with verification gates</text>
+<line class="wire" x1="106.7" y1="142" x2="106.7" y2="172"/>
+<rect class="tool" x="36.0" y="70" width="141.3" height="72" rx="8"/>
+<text class="num accent l" x="47.0" y="89">1</text>
+<text class="n ink" x="106.7" y="108">Electrical Design</text>
+<text class="s muted" x="106.7" y="126">stresses, waveforms</text>
+<line class="wire" x1="181.3" y1="106" x2="191.3" y2="106"/>
+<path class="head" d="M197.3 106 l-8 -4.5 v9 z"/>
+<rect class="engine" x="36.0" y="172" width="141.3" height="60" rx="8"/>
+<text class="b ink" x="106.7" y="199.5">ngspice</text>
+<text class="t muted" x="106.7" y="215.5">circuit simulation</text>
+<line class="wire" x1="272.0" y1="142" x2="272.0" y2="172"/>
+<rect class="tool" x="201.3" y="70" width="141.3" height="72" rx="8"/>
+<text class="num accent l" x="212.3" y="89">2</text>
+<text class="n ink" x="272.0" y="108">Magnetics Design</text>
+<text class="s muted" x="272.0" y="126">transformer, inductor</text>
+<line class="wire" x1="346.7" y1="106" x2="356.7" y2="106"/>
+<path class="head" d="M362.7 106 l-8 -4.5 v9 z"/>
+<rect class="data" x="201.3" y="172" width="141.3" height="60" rx="22"/>
+<text class="b ink" x="272.0" y="191.5">Magnetics</text>
+<text class="b ink" x="272.0" y="207.5">Database</text>
+<text class="t muted" x="272.0" y="223.5">materials, cores</text>
+<line class="wire" x1="437.3" y1="142" x2="437.3" y2="172"/>
+<rect class="tool" x="366.7" y="70" width="141.3" height="72" rx="8"/>
+<text class="num accent l" x="377.7" y="89">3</text>
+<text class="n ink" x="437.3" y="108">Thermal Design</text>
+<text class="s muted" x="437.3" y="126">temperatures, cooling</text>
+<line class="wire" x1="512.0" y1="106" x2="522.0" y2="106"/>
+<path class="head" d="M528.0 106 l-8 -4.5 v9 z"/>
+<rect class="data" x="366.7" y="172" width="141.3" height="60" rx="22"/>
+<text class="b ink" x="437.3" y="191.5">Semiconductor</text>
+<text class="b ink" x="437.3" y="207.5">Database</text>
+<text class="t muted" x="437.3" y="223.5">devices, losses</text>
+<line class="wire" x1="602.7" y1="142" x2="602.7" y2="172"/>
+<rect class="tool" x="532.0" y="70" width="141.3" height="72" rx="8"/>
+<text class="num accent l" x="543.0" y="89">4</text>
+<text class="n ink" x="602.7" y="108">Field Simulation</text>
+<text class="s muted" x="602.7" y="126">finite-element check</text>
+<line class="wire" x1="677.3" y1="106" x2="687.3" y2="106"/>
+<path class="head" d="M693.3 106 l-8 -4.5 v9 z"/>
+<rect class="engine" x="532.0" y="172" width="141.3" height="60" rx="8"/>
+<text class="b ink" x="602.7" y="199.5">Gmsh · Elmer</text>
+<text class="t muted" x="602.7" y="215.5">mesh, field solver</text>
+<line class="wire" x1="768.0" y1="142" x2="768.0" y2="172"/>
+<rect class="tool" x="697.3" y="70" width="141.3" height="72" rx="8"/>
+<text class="num accent l" x="708.3" y="89">5</text>
+<text class="n ink" x="768.0" y="108">CAD Agent</text>
+<text class="s muted" x="768.0" y="126">3D geometry</text>
+<line class="wire" x1="842.7" y1="106" x2="852.7" y2="106"/>
+<path class="head" d="M858.7 106 l-8 -4.5 v9 z"/>
+<rect class="engine" x="697.3" y="172" width="141.3" height="60" rx="8"/>
+<text class="b ink" x="768.0" y="199.5">FreeCAD</text>
+<text class="t muted" x="768.0" y="215.5">solid modelling</text>
+<line class="wire" x1="933.3" y1="142" x2="933.3" y2="172"/>
+<rect class="tool" x="862.7" y="70" width="141.3" height="72" rx="8"/>
+<text class="num accent l" x="873.7" y="89">6</text>
+<text class="n ink" x="933.3" y="108">PCB Agent</text>
+<text class="s muted" x="933.3" y="126">boards, rule checks</text>
+<rect class="engine" x="862.7" y="172" width="141.3" height="60" rx="8"/>
+<text class="b ink" x="933.3" y="199.5">KiCad</text>
+<text class="t muted" x="933.3" y="215.5">schematic, layout</text>
+<text class="t muted l" x="850.0" y="262">open-source engine it drives</text>
+<rect class="engine" x="826.0" y="252" width="18" height="12" rx="3"/>
+<text class="t muted l" x="731.0" y="262">AIPE open data</text>
+<rect class="data" x="707.0" y="252" width="18" height="12" rx="6"/>
+<text class="t muted l" x="639.5" y="262">AIPE tool</text>
+<rect class="tool" x="615.5" y="252" width="18" height="12" rx="3"/>
+<rect class="panel" x="12" y="294" width="1016" height="110" rx="12"/>
+<text class="k muted l" x="36" y="321">SHARED BY EVERY STEP</text>
+<rect class="slab" x="36.0" y="338" width="306.7" height="46" rx="8"/>
+<text x="189.3" y="366"><tspan class="n ink">Core</tspan><tspan class="s muted" dx="10">schemas, units, evidence</tspan></text>
+<rect class="slab" x="366.7" y="338" width="306.7" height="46" rx="8"/>
+<text x="520.0" y="366"><tspan class="n ink">Registry</tspan><tspan class="s muted" dx="10">index, verified starts</tspan></text>
+<rect class="slab" x="697.3" y="338" width="306.7" height="46" rx="8"/>
+<text x="850.7" y="366"><tspan class="n ink">Simulation Skills</tspan><tspan class="s muted" dx="10">simulation procedures</tspan></text>
+</svg>

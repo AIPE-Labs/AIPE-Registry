@@ -17,7 +17,7 @@ python -m pytest -q
 manifest objects, sorted by ID). `generated/llms.txt` is the short entry for agents: what
 AIPE Labs is, a find-by-task table and links. `generated/capabilities/<id>.md` is one card
 per capability. `generated/aipe.md` is the same content in one file, followed by the stage
-and group tables. `generated/quickstart-status.json` is written by `scripts/check_quickstart.py` when a maintainer
+and group tables. `generated/flow.svg` is the design flow as a picture (see below). `generated/quickstart-status.json` is written by `scripts/check_quickstart.py` when a maintainer
 runs it for a records update, and only read by the build. The weekly "Quickstart check" workflow runs the same
 script on a clean GitHub runner but writes nothing to the repository: it ends green when every declared start
 passes and red, with the failing command and its output in the run summary, when one does not. `generated/graduation.json` records which capabilities are graduated and
@@ -96,3 +96,46 @@ schemas and contracts belong to [AIPE-Core](https://github.com/AIPE-Labs/AIPE-Co
 The [awesome catalogue](https://github.com/FulongLi/awesome-open-source-power-electronics)
 curates the wider engineering-tool ecosystem; Registry indexes AIPE's declared
 capabilities and supported/evaluated integrations and does not copy that catalogue.
+
+## The design-flow picture
+
+`generated/flow.svg` is drawn by the build (`scripts/flow_diagram.py`) and shown at the top of
+`generated/aipe.md`. It is one self-contained SVG: no script, no link, no embedded image, no date, no path;
+light and dark colours through one style block. A new pin changes it; nothing else does. Whether a website
+shows it is that website's decision.
+
+What the picture shows comes from the manifests of the design-flow capabilities (not `group: periphery`):
+
+- **Shared by every step**: `type` is `standard`, `registry` or `skill_collection`. Drawn in a panel of their
+  own, without arrows.
+- **The frame**: a capability that declares a dependency on more than half of the remaining ones runs them, so
+  it frames the steps. The schema has no `type` or field that says "orchestrates the others"; the dependency
+  count stands in for it. Without such a capability the frame is titled "Design flow".
+- **Open data**: `type` is `database`. A data repository is not a step; it is drawn under the steps that draw
+  on it. A step draws on a data repository when it declares a dependency on it (Magnetics Design on the
+  Magnetics Database), or when the data repository names the step as a next step (the Semiconductor Database
+  names Thermal Design; Thermal Design itself depends on Core alone).
+- **Steps**: everything else, numbered in a topological order of the declared next steps (`tasks[].next`
+  among steps, duplicates removed); where the order is free the smaller id comes first. A link that two or
+  more other links already imply is dropped before ordering (transitive reduction). An arrow is drawn between
+  two neighbouring steps only when that link is declared; links between steps that are not neighbours are not
+  drawn, and the task tables list every declared next step. Declared links that form a cycle stop the build.
+
+What the manifests do not hold is in `sources/diagram.yaml`, reviewed like the source list:
+
+- a short `label` per capability the picture shows (1-22 characters; a shared capability 1-32; the frame 1-80);
+- the external open-source `engine` a step drives (`name` and `label`); the manifests name engines only as
+  free text under `quickstart.requires`;
+- `role: data` for a data repository whose manifest type is not `database` (today the Magnetics Database,
+  whose manifest says `tool`).
+
+The build fails when a capability the picture shows has no entry, when an entry names a capability the
+picture does not show, when a text does not fit its box, when a step would have more than two boxes under it
+(data repositories by id, then the engine), or when there are more than seven steps. Box names are the
+manifest names without the leading "AIPE"; a long name wraps onto a second line and the row grows. Widths
+are estimated from character counts, because the build has no font metrics; the limits were set against the
+picture as GitHub renders it.
+
+If these labels prove stable they belong in the manifests as optional fields (`summary` for the label,
+a structured `engine`), so that each repository reviews its own; until then a newly graduated step fails the
+build here until it is labelled, instead of silently missing from the picture.
