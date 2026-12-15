@@ -2361,7 +2361,7 @@
         {
           "id": "aipe.registry",
           "optional": false,
-          "version": "0.1.x"
+          "version": "0.2.x"
         },
         {
           "id": "aipe.academy",

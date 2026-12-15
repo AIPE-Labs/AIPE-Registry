@@ -6,6 +6,8 @@ Records only; no change to the schema, the validator or the generator.
 
 - AIPE-PCB-Agent `v0.4.0` replaces `v0.3.0`.
 - The Registry's own record moves from `v0.3.5` to `v0.3.7`.
+- The AIPE Labs Presentation (periphery, incubating) is pinned at `ac14b44` (was `5662ca2`): its manifest now
+  names `aipe.registry` as a `0.2.x` dependency, which removes the last `contract_line_mismatch` warning.
 - `generated/quickstart-status.json`: `scripts/check_quickstart.py` run on 2026-12-15 over the twelve
   capabilities that declare a start.
 

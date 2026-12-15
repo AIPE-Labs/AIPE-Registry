@@ -17,5 +17,5 @@ How to start:
 - Limitation: Presentation validation does not validate engineering claims.
 - Limitation: Deployment follows reviewed PR merges; no live deployment performed.
 - Limitation: Registry initialization has a local-only baseline until upstream empty-repository permissions are resolved.
-- [Documentation: README.md](https://github.com/FulongLi/Spirit-Connect-AIPE-Labs/blob/5662ca2c56e77d8382ea7cfedcb9e63105219800/README.md)
-- [Documentation: docs/ecosystem-v0.1.md](https://github.com/FulongLi/Spirit-Connect-AIPE-Labs/blob/5662ca2c56e77d8382ea7cfedcb9e63105219800/docs/ecosystem-v0.1.md)
+- [Documentation: README.md](https://github.com/FulongLi/Spirit-Connect-AIPE-Labs/blob/ac14b440f84efe197cfbcfb9d3e41e4f70b1301d/README.md)
+- [Documentation: docs/ecosystem-v0.1.md](https://github.com/FulongLi/Spirit-Connect-AIPE-Labs/blob/ac14b440f84efe197cfbcfb9d3e41e4f70b1301d/docs/ecosystem-v0.1.md)
