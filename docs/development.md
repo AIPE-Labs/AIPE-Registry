@@ -17,7 +17,7 @@ python -m pytest -q
 manifest objects, sorted by ID). `generated/llms.txt` is the short entry for agents: what
 AIPE Labs is, a find-by-task table and links. `generated/capabilities/<id>.md` is one card
 per capability. `generated/aipe.md` is the same content in one file, followed by the stage
-and group tables. `generated/quickstart-status.json` is written by `scripts/check_quickstart.py` when a maintainer
+and group tables. `generated/flow.mmd` is the design flow as a diagram (see below). `generated/quickstart-status.json` is written by `scripts/check_quickstart.py` when a maintainer
 runs it for a records update, and only read by the build. The weekly "Quickstart check" workflow runs the same
 script on a clean GitHub runner but writes nothing to the repository: it ends green when every declared start
 passes and red, with the failing command and its output in the run summary, when one does not. `generated/graduation.json` records which capabilities are graduated and
@@ -96,3 +96,28 @@ schemas and contracts belong to [AIPE-Core](https://github.com/AIPE-Labs/AIPE-Co
 The [awesome catalogue](https://github.com/FulongLi/awesome-open-source-power-electronics)
 curates the wider engineering-tool ecosystem; Registry indexes AIPE's declared
 capabilities and supported/evaluated integrations and does not copy that catalogue.
+
+## The design-flow diagram
+
+`generated/flow.mmd` is Mermaid flowchart source, written by the build from the manifests and embedded in
+`generated/aipe.md`. It has no date and no hand-made part: a new pin changes it, nothing else does. It shows
+the capabilities of the converter design flow (not `group: periphery`), sorted by three rules that use
+manifest data only:
+
+- **Shared by every step**: `type` is `standard`, `registry` or `skill_collection`. These are used at every
+  step, so they are drawn in a box of their own and their `next` links are not drawn.
+- **The frame**: a capability that declares a dependency on more than half of the remaining ones runs them,
+  so it becomes the frame around the flow ("Run by ...") and is not a node. The schema has no `type` or
+  field that says "this capability orchestrates the others"; the dependency count stands in for it. If no
+  capability passes the test, the frame is titled "Design flow".
+- **Steps**: everything else, one node each, with the manifest's `name` and the opening clause of its
+  `description` (manifests have no short tagline field).
+
+Arrows are the steps' `tasks[].next` among steps, without duplicates. An arrow is not drawn when two or more
+other arrows already lead from the same step to the same step (the transitive reduction of the graph); the
+task tables still list every declared next step. If the declared links form a cycle, nothing is dropped.
+Node text is reduced to letters, digits and `. , : / + -`, whatever a manifest's title holds.
+
+`tests/test_registry.py` checks the syntax of the subset of Mermaid the generator writes, the three rules,
+the reduction, and that `build_registry.py --check` covers the file. Rendering with Mermaid itself is not
+part of CI.

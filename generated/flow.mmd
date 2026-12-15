@@ -1,0 +1,26 @@
+flowchart TB
+  subgraph shared["Shared by every step"]
+    direction LR
+    n_aipe_core["AIPE Core<br/>Versioned SI Engineering State and Component Stress schemas"]
+    n_aipe_registry["AIPE Registry<br/>The index of AIPE capabilities and the gate for graduation"]
+    n_aipe_simulation_skills["AIPE Simulation Skills<br/>Simulation-tool usage skills for power electronics"]
+  end
+  subgraph flow["Run by AIPE Workflows"]
+    direction TB
+    n_aipe_cad_agent["AIPE CAD Agent<br/>Parametric FreeCAD geometry for power-converter transformers"]
+    n_aipe_electrical_design["AIPE Electrical Design<br/>Circuit-level design of power converters"]
+    n_aipe_field_simulation["AIPE Field Simulation<br/>Reproducible open-source field-simulation workflows"]
+    n_aipe_magnetics_database["AIPE Magnetics Database<br/>Standardised, provenance-tracked magnetic data"]
+    n_aipe_magnetics_design["AIPE Magnetics Design<br/>Evidence-first magnetic component design"]
+    n_aipe_pcb_agent["AIPE PCB Agent<br/>Reproducible KiCad 10 automation for power-electronics PCBs"]
+    n_aipe_semiconductor_database["AIPE Semiconductor Database<br/>Canonical V3 power semiconductor records with SI curves"]
+    n_aipe_thermal_design["AIPE Thermal Design<br/>Analytical thermal design evaluation for power semiconductors ..."]
+    n_aipe_cad_agent --> n_aipe_pcb_agent
+    n_aipe_electrical_design --> n_aipe_magnetics_design
+    n_aipe_electrical_design --> n_aipe_semiconductor_database
+    n_aipe_field_simulation --> n_aipe_cad_agent
+    n_aipe_magnetics_database --> n_aipe_magnetics_design
+    n_aipe_magnetics_design --> n_aipe_thermal_design
+    n_aipe_semiconductor_database --> n_aipe_thermal_design
+    n_aipe_thermal_design --> n_aipe_field_simulation
+  end

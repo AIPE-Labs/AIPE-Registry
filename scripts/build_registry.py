@@ -6,7 +6,7 @@ import sys
 
 import json
 
-from registry import ROOT, RegistryError, capability_files, discover, document, entry_file, graduation, json_text, markdown, require_valid
+from registry import ROOT, RegistryError, capability_files, discover, document, entry_file, flow_diagram, graduation, json_text, markdown, require_valid
 
 
 def main(argv=None):
@@ -26,6 +26,7 @@ def main(argv=None):
         status = json.loads(status_path.read_text(encoding="utf-8")) if status_path.is_file() else None
         outputs = {"aipe.json": json_text(payload), "aipe.md": markdown(payload, provenance, status),
                    "llms.txt": entry_file(payload, provenance, status),
+                   "flow.mmd": flow_diagram(payload, provenance),
                    "graduation.json": json_text(graduation(entries)),
                    **capability_files(payload, provenance, status)}
         cards = args.output_dir / "capabilities"

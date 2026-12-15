@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- `generated/flow.mmd` is new: the converter design flow as a Mermaid diagram, generated from the manifests
+  and embedded in `generated/aipe.md`. Standards, the registry and skill collections are a box "Shared by
+  every step"; the capability that depends on most of the others frames the flow; the arrows are the
+  declared next steps with implied ones left out. The rules are in `docs/development.md`.
+
 ## 0.3.7 — 2026-12-15
 
 No change to the schema, the validator or the generator.

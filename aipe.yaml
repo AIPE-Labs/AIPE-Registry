@@ -14,6 +14,7 @@ inputs:
 outputs:
   - {name: capability-index, description: Sorted aipe.json and aipe.md capability indexes.}
   - {name: agent-entry-file, description: 'generated/llms.txt: what exists, a find-by-task table and one how-to-start row per released capability.'}
+  - {name: design-flow-diagram, description: 'generated/flow.mmd: the converter design flow as Mermaid flowchart source, derived from types, dependencies and declared next steps.'}
   - {name: capability-cards, description: 'generated/capabilities/<id>.md: one card per capability.'}
   - {name: graduation-record, description: 'generated/graduation.json: stage, release and pinned commit of every capability.'}
   - {name: quickstart-status, description: 'generated/quickstart-status.json: result of the last install and self-test run of each declared start.'}

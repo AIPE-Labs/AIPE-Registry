@@ -602,11 +602,91 @@ def markdown(payload, provenance=None, status=None):
     lines = ["# AIPE Labs", "", *opening_lines(payload, provenance), "",
              "Generated from validated capability manifests. Shorter forms of this file: `llms.txt` (this opening and",
              "the task table) and `capabilities/<id>.md` (one capability each).", "",
+             "## Design flow", "",
+             "Arrows are the usual next step as the capabilities declare it; an arrow implied by two others is not drawn.",
+             "The same diagram is in `flow.mmd`.", "",
+             "```mermaid", *flow_diagram(payload, provenance).rstrip("\n").split("\n"), "```", "",
              "## Find by task", "", *task_table(payload, provenance, status)]
     for m in _ordered(payload, provenance):
         lines += ["", *capability_card(m, provenance, status, payload)]
     lines += ["", *governance(payload, provenance)]
     return _text(lines)
+
+
+SHARED_TYPES = ("standard", "registry", "skill_collection")
+
+
+def _label(value):
+    """Text that is safe inside a quoted Mermaid label whatever a manifest holds: letters, digits and . , : / + - only."""
+    return " ".join("".join(ch if ch.isalnum() or ch in ".,:/+-" else " " for ch in str(value)).split())
+
+
+def _few_words(description, limit=64):
+    """The opening clause of a description, for a diagram node. Manifests have no short tagline field."""
+    text = " ".join(str(description).split())
+    cut = min([text.find(mark) for mark in (": ", " (", ". ", " - ") if text.find(mark) > 0] or [len(text)])
+    text = text[:cut].rstrip(".")
+    if len(text) > limit:
+        comma = text.rfind(", ", 0, limit)
+        text = text[:comma] if comma >= 20 else text[:limit + 1].rsplit(" ", 1)[0] + " ..."
+    return _label(text)
+
+
+def flow_parts(payload, provenance=None):
+    """Sort the design-flow capabilities into shared, orchestrators and steps, and reduce the next-step edges.
+
+    All from manifest data. Shared: type standard, registry or skill_collection (used at every step, so drawn
+    without edges). Orchestrator: a capability that declares a dependency on more than half of the remaining
+    ones (it runs them, so it frames them; the schema has no type that says so). Steps: the rest. Edges are
+    the steps' tasks[].next among steps, without duplicates; an edge is dropped when another path of two or
+    more edges leads from the same step to the same step (transitive reduction), unless the edges form a
+    cycle, in which case all are kept.
+    """
+    provenance = provenance or {}
+    flow = [m for m in payload["capabilities"] if group_of(provenance.get(m["id"])) == GROUPS[0]]
+    shared = [m for m in flow if m["type"] in SHARED_TYPES]
+    rest = [m for m in flow if m["type"] not in SHARED_TYPES]
+    ids = {m["id"] for m in rest}
+    frames = [m for m in rest if 2 * len({d["id"] for d in m["dependencies"]} & (ids - {m["id"]})) > len(ids) - 1]
+    steps = [m for m in rest if m not in frames]
+    step_ids = {m["id"] for m in steps}
+    edges = sorted({(m["id"], target) for m in steps for task in m.get("tasks", []) for target in task.get("next", [])
+                    if target in step_ids and target != m["id"]})
+    following = {ident: sorted(b for a, b in edges if a == ident) for ident in step_ids}
+
+    def reaches(start, goal, skip, seen):
+        for nxt in following[start]:
+            if (start, nxt) == skip or nxt in seen:
+                continue
+            if nxt == goal or reaches(nxt, goal, skip, seen | {nxt}):
+                return True
+        return False
+
+    cyclic = any(reaches(ident, ident, None, set()) for ident in step_ids)
+    reduced = edges if cyclic else [edge for edge in edges if not reaches(edge[0], edge[1], edge, {edge[0]})]
+    return {"shared": shared, "frames": frames, "steps": steps, "edges": reduced, "all_edges": edges}
+
+
+def flow_diagram(payload, provenance=None):
+    """generated/flow.mmd: the design flow as Mermaid flowchart source. Deterministic; follows the index."""
+    provenance = provenance or {}
+    parts = flow_parts(payload, provenance)
+
+    def node(m, indent):
+        note = "" if stage_of(provenance.get(m["id"])) == "graduated" else " - work in progress"
+        return f'{indent}{_node_id(m["id"])}["{_label(m["name"])}{note}<br/>{_few_words(m["description"])}"]'
+
+    lines = ["flowchart TB"]
+    if parts["shared"]:
+        lines += ['  subgraph shared["Shared by every step"]', "    direction LR", *(node(m, "    ") for m in parts["shared"]), "  end"]
+    frame = "Run by " + " and ".join(_label(m["name"]) for m in parts["frames"]) if parts["frames"] else "Design flow"
+    lines += [f'  subgraph flow["{frame}"]', "    direction TB", *(node(m, "    ") for m in parts["steps"]),
+              *(f"    {_node_id(a)} --> {_node_id(b)}" for a, b in parts["edges"]), "  end"]
+    return _text(lines)
+
+
+def _node_id(ident):
+    return "n_" + "".join(ch if ch.isascii() and ch.isalnum() else "_" for ch in ident)
 
 
 def start_table(payload, provenance, status=None):

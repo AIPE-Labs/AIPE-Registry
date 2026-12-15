@@ -500,7 +500,7 @@ def test_verified_only_for_the_pinned_release_with_both_steps_passed(manifest):
 def test_build_writes_entry_file_and_one_card_per_capability(sources, manifest, tmp_path):
     out = tmp_path / "out"
     assert build_registry.main(["--sources", str(sources), "--output-dir", str(out)]) == 0
-    assert sorted(p.name for p in out.iterdir()) == ["aipe.json", "aipe.md", "capabilities", "graduation.json", "llms.txt"]
+    assert sorted(p.name for p in out.iterdir()) == ["aipe.json", "aipe.md", "capabilities", "flow.mmd", "graduation.json", "llms.txt"]
     card = (out / "capabilities" / f"{manifest['id']}.md").read_text()
     entry_text = (out / "llms.txt").read_text()
     assert card.startswith("# AIPE Registry\n") and "How to start:" in card
@@ -508,6 +508,11 @@ def test_build_writes_entry_file_and_one_card_per_capability(sources, manifest, 
     assert f"](capabilities/{manifest['id']}.md)" in entry_text and "Spirit Connect" not in entry_text
     assert len(entry_text.encode()) < len((out / "aipe.md").read_text().encode())
     assert build_registry.main(["--sources", str(sources), "--output-dir", str(out), "--check"]) == 0
+    flow = out / "flow.mmd"
+    kept = flow.read_text()
+    flow.write_text(kept + "    n_x --> n_y\n")
+    assert build_registry.main(["--sources", str(sources), "--output-dir", str(out), "--check"]) == 1  # the diagram is covered by --check
+    flow.write_text(kept)
     (out / "capabilities" / "aipe.gone.md").write_text("stale")
     assert build_registry.main(["--sources", str(sources), "--output-dir", str(out), "--check"]) == 1  # stale card is drift
     assert build_registry.main(["--sources", str(sources), "--output-dir", str(out)]) == 0
@@ -638,3 +643,92 @@ def test_weekly_job_changes_nothing_in_the_repository():
     for forbidden in ("git push", "git commit", "gh pr", "pull-requests", "contents: write"):
         assert forbidden not in text
     assert "--strict" in text and "$GITHUB_STEP_SUMMARY" in text and "generated/quickstart-status.json" not in text
+
+
+def mermaid_problems(text):
+    """A syntax check of our own for the subset of Mermaid the generator writes. It does not render anything."""
+    lines = text.rstrip("\n").split("\n")
+    problems = [] if lines[0] == "flowchart TB" else ["first line is not 'flowchart TB'"]
+    node = re.compile(r'^ +(n_[A-Za-z0-9_]+)\["([^"\[\]{}()<>|`#;&\\]|<br/>)+"\]$')
+    edge = re.compile(r"^ +(n_[A-Za-z0-9_]+) --> (n_[A-Za-z0-9_]+)$")
+    box = re.compile(r'^ +subgraph [a-z]+\["[^"\[\]{}()<>|`#;&\\]+"\]$')
+    nodes, edges, depth = [], [], 0
+    for line in lines[1:]:
+        if box.match(line):
+            depth += 1
+        elif line.strip() == "end":
+            depth -= 1
+        elif line.strip() in ("direction TB", "direction LR"):
+            pass
+        elif node.match(line):
+            nodes.append(node.match(line).group(1))
+        elif edge.match(line):
+            edges.append(edge.match(line).groups())
+        else:
+            problems.append(f"unexpected line: {line!r}")
+        if depth < 0:
+            problems.append("'end' without subgraph")
+    problems += ["unbalanced subgraph"] if depth else []
+    problems += [f"duplicate node {n}" for n in sorted(set(nodes)) if nodes.count(n) > 1]
+    problems += [f"edge to undeclared node {n}" for pair in edges for n in pair if n not in nodes]
+    return problems
+
+
+def flow_fixture(manifest, **overrides):
+    """Five flow capabilities: a standard, three tools chained a -> b -> c with a shortcut a -> c, and a runner."""
+    def make(ident, kind="tool", next_ids=(), deps=()):
+        m = copy.deepcopy(manifest)
+        m.update(id=f"aipe.{ident}", name=f"AIPE {ident.title()}", type=kind, description=f"Does {ident}: details (more).",
+                 dependencies=[{"id": f"aipe.{d}", "version": "0.2.x", "optional": False} for d in deps])
+        if next_ids:
+            m["tasks"] = [{"task": f"Do the {ident} thing", "capability": m["capabilities"][0], "next": [f"aipe.{n}" for n in next_ids]}]
+        return m
+    made = {"std": make("std", "standard", next_ids=("a",)), "a": make("a", next_ids=("b", "c", "run")), "b": make("b", next_ids=("c",)),
+            "c": make("c", next_ids=("run",)), "run": make("run", deps=("a", "b", "c"))}
+    made.update(overrides)
+    return registry.document([entry(m) for m in made.values()]), make
+
+
+def test_flow_diagram_sorts_by_manifest_data_and_drops_only_implied_edges(manifest):
+    payload, make = flow_fixture(manifest)
+    parts = registry.flow_parts(payload)
+    assert [m["id"] for m in parts["shared"]] == ["aipe.std"]          # by type, and its next-links are not drawn
+    assert [m["id"] for m in parts["frames"]] == ["aipe.run"]          # depends on more than half of the others
+    assert [m["id"] for m in parts["steps"]] == ["aipe.a", "aipe.b", "aipe.c"]
+    assert parts["all_edges"] == [("aipe.a", "aipe.b"), ("aipe.a", "aipe.c"), ("aipe.b", "aipe.c")]
+    assert parts["edges"] == [("aipe.a", "aipe.b"), ("aipe.b", "aipe.c")]   # a -> c is implied by a -> b -> c
+    text = registry.flow_diagram(payload)
+    assert mermaid_problems(text) == []
+    assert 'subgraph flow["Run by AIPE Run"]' in text and "n_aipe_run[" not in text and "n_aipe_a --> n_aipe_b" in text
+    assert 'n_aipe_a["AIPE A - work in progress<br/>Does a"]' in text   # title, stage note, opening clause of the description
+    assert 'n_aipe_a["AIPE A<br/>Does a"]' in registry.flow_diagram(payload, {"aipe.a": {"stage": "graduated"}})
+    assert text == registry.flow_diagram(payload)                      # deterministic, no date
+    # a cycle: nothing is dropped, because "implied" has no meaning then
+    cyclic, _ = flow_fixture(manifest, c=make("c", next_ids=("a",)))
+    assert registry.flow_parts(cyclic)["edges"] == registry.flow_parts(cyclic)["all_edges"] and len(registry.flow_parts(cyclic)["edges"]) == 4
+    # periphery is not in the flow; without a runner the frame has a neutral title
+    lone, _ = flow_fixture(manifest, run=make("run"))
+    assert 'subgraph flow["Design flow"]' in registry.flow_diagram(lone)
+    assert "n_aipe_a[" not in registry.flow_diagram(payload, {"aipe.a": {"group": "periphery"}})
+
+
+def test_flow_diagram_labels_survive_any_title(manifest):
+    payload, make = flow_fixture(manifest)
+    hostile = make("a", next_ids=("b",))
+    hostile.update(name='Evil "] --> x[(db)] | {`#;&<script>\\ end', description='subgraph "x"] end\n%% click a href "javascript:1"')
+    payload, _ = flow_fixture(manifest, a=hostile)
+    text = registry.flow_diagram(payload)
+    assert mermaid_problems(text) == []
+    assert 'n_aipe_a["Evil -- x db script end' in text and "javascript:1" in text and '"javascript' not in text
+
+
+def test_generated_flow_file_is_valid_and_matches_the_index():
+    text = (ROOT / "generated/flow.mmd").read_text(encoding="utf-8")
+    assert mermaid_problems(text) == []
+    assert "```mermaid\n" + text + "```" in (ROOT / "generated/aipe.md").read_text(encoding="utf-8")
+    entries = registry.discover()
+    payload, provenance = registry.document(entries), {e["manifest"]["id"]: e["provenance"] for e in entries}
+    parts = registry.flow_parts(payload, provenance)
+    assert {m["id"] for m in parts["shared"]} == {"aipe.core", "aipe.registry", "aipe.simulation-skills"}
+    assert [m["id"] for m in parts["frames"]] == ["aipe.workflows"]
+    assert len(parts["steps"]) == 8 and len(parts["edges"]) <= len(parts["all_edges"])
