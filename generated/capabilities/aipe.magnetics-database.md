@@ -12,7 +12,7 @@ How to start:
 
 - Install: `python -m pip install "aipe-magnetics-database[mcp]==0.5.0"`
 - Needs, not installed by the command above: python>=3.10
-- Self-test: `aipe-magnetics-db-mcp --self-test` (verified 2026-12-13)
+- Self-test: `aipe-magnetics-db-mcp --self-test` (verified 2026-12-14)
 - First command: `aipe-magnetics-db measurements find --material "TDK N87" --quantity core_loss -f "100 kHz" -t "90 degC"`
 - MCP server: `aipe-magnetics-db-mcp` (stdio)
 - Plugin for claude-code: `claude plugin marketplace add AIPE-Labs/AIPE-Magnetics-Database` then `claude plugin install aipe-magnetics-database@aipe-magnetics-database`

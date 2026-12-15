@@ -251,16 +251,16 @@
       "state": "pinned"
     },
     {
-      "commit": "1c237d7106a7cd5cdd9e8878f83febce64c73f4b",
-      "committed_at": "2026-11-30T14:08:36+00:00",
+      "commit": "99cff45a2090b79aead503a70cc04bd6e859b145",
+      "committed_at": "2026-12-14T13:45:27+00:00",
       "id": "aipe.workflows",
       "manifest_dirty": false,
       "origin": "local_checkout",
       "path": "aipe.yaml",
-      "ref": "1c237d7106a7cd5cdd9e8878f83febce64c73f4b",
-      "release": "v0.3.0",
+      "ref": "99cff45a2090b79aead503a70cc04bd6e859b145",
+      "release": "v0.4.0",
       "repository": "https://github.com/AIPE-Labs/AIPE-Workflows",
-      "sha256": "ee9a10419494886dbf767d5c6c3ffdb9e82fd456991e5a8e50dec0e6e5790f67",
+      "sha256": "b77094d0166c5aa3a0057f9224bef6a07d24e7726d0e50976dae1e01a064ba42",
       "snapshot": "snapshots/aipe.workflows.yaml",
       "stage": "graduated",
       "state": "pinned"

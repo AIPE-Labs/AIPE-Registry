@@ -15,7 +15,7 @@ How to start:
 - Needs, not installed by the command above: git (the package is installed from its release tag, not from PyPI)
 - Needs, not installed by the command above: a clone of this repository at the tag, for the board generators, the knowledge base and the tests (the wheel carries the code and the DAB requirement files, not examples/ or knowledge/)
 - Needs, not installed by the command above: KiCad 10 with kicad-cli, only for generating boards and running ERC, DRC and exports (pip cannot install it; on Ubuntu 24.04 automation/setup/install_kicad_ubuntu.sh does)
-- Self-test: `aipe-pcb self-test` (verified 2026-12-13)
+- Self-test: `aipe-pcb self-test` (verified 2026-12-14)
 - First command: `aipe-pcb describe`
 - Documentation: https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/v0.3.0/docs/agent-interface.md
 
@@ -26,6 +26,8 @@ Tasks:
 - Run KiCad ERC and DRC on a generated board and get the finding counts with hashed reports (`native-erc-drc-verification`). Usual next step: `aipe.workflows`.
 - Look up the clearance and creepage spacing the board rules use for a working voltage (`insulation-coordination-rules`).
 - Find engineering rules and reference-design lessons for a power-electronics layout question (`power-electronics-knowledge-retrieval`).
+
+Used by (derived from declared dependencies): `aipe.workflows`.
 
 - [KiCad 10 (kicad-cli, pcbnew Python)](https://www.kicad.org/): open_source; required; interfaces: cli, python.
 - [Python](https://www.python.org/): open_source; required; interfaces: python, cli.
