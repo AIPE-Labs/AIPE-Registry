@@ -2222,11 +2222,11 @@
         "entry_points": [
           {
             "kind": "documentation",
-            "url": "https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/v0.3.0/docs/agent-interface.md"
+            "url": "https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/v0.4.0/docs/agent-interface.md"
           }
         ],
         "first_command": "aipe-pcb describe",
-        "install": "python -m pip install \"aipe-pcb-agent @ git+https://github.com/AIPE-Labs/AIPE-PCB-Agent@v0.3.0\"",
+        "install": "python -m pip install \"aipe-pcb-agent @ git+https://github.com/AIPE-Labs/AIPE-PCB-Agent@v0.4.0\"",
         "requires": [
           "python>=3.10",
           "git (the package is installed from its release tag, not from PyPI)",
@@ -2251,7 +2251,7 @@
           "next": [
             "aipe.workflows"
           ],
-          "task": "Make the generated boards carry the MOSFETs chosen by a design run instead of the example's devices"
+          "task": "Make the generated boards carry the MOSFETs chosen by a design run, refused when a rating is below the bus voltage"
         },
         {
           "capability": "native-erc-drc-verification",
@@ -2323,11 +2323,13 @@
           "url": "https://www.python.org/"
         }
       ],
-      "type": "agent",
+      "type": "tool",
       "validation": {
         "evidence": [
           "tests/test_dab_v1.py",
           "tests/test_grid_router.py",
+          "tests/test_board_request.py",
+          "tests/test_contract.py",
           "tests/test_project_schematic.py",
           "tests/test_project_footprints.py",
           "tests/test_check_sic_layout.py",
@@ -2338,7 +2340,7 @@
           "Tested means: the unit tests (pytest), run in CI both without KiCad and on a runner with KiCad 10 where no KiCad-dependent test may skip, plus the DAB boards regenerated from their requirement files in CI with native kicad-cli ERC/DRC; nothing has been fabricated, energised or measured.",
           "Zero native ERC/DRC findings are statements about the generated files under the recorded rule set; they establish neither electrical safety nor insulation compliance nor manufacturability. Insulation-coordination values are IEC 60664-1 reference inputs labelled to-be-reviewed.",
           "Routing is a deterministic grid-router proposal; incomplete routings are reported as unresolved connections and remain visible in the DRC reports (see docs/dab-10kw/review-report.md for the DAB-V1 status).",
-          "The wheel installs one top-level Python package named automation; the name is generic, so install it into an environment of its own. Only self-test, describe, doctor and new-project work from the installed wheel; the board generators, the knowledge base and the tests need a clone of the repository.",
+          "The wheel installs one top-level Python package named automation; the name is generic, so install it into an environment of its own. From the installed wheel: self-test, describe, doctor, new-project and summary without KiCad; build and verify with KiCad 10 on the machine. The knowledge base and the tests need a clone of the repository.",
           "Several pin tables and the controlCARD contact map of the DAB-V1 example are transcribed assumptions recorded in automation/dab_v1/parts.py and examples/dab-10kw/requirements/interfaces.yaml."
         ],
         "status": "tested"
@@ -2359,7 +2361,7 @@
         {
           "id": "aipe.registry",
           "optional": false,
-          "version": "0.1.x"
+          "version": "0.2.x"
         },
         {
           "id": "aipe.academy",
@@ -2525,15 +2527,15 @@
         "entry_points": [
           {
             "kind": "llms_txt",
-            "url": "https://raw.githubusercontent.com/AIPE-Labs/AIPE-Registry/v0.3.5/generated/llms.txt"
+            "url": "https://raw.githubusercontent.com/AIPE-Labs/AIPE-Registry/v0.3.7/generated/llms.txt"
           },
           {
             "kind": "documentation",
-            "url": "https://github.com/AIPE-Labs/AIPE-Registry/blob/v0.3.5/docs/manifest-authoring.md"
+            "url": "https://github.com/AIPE-Labs/AIPE-Registry/blob/v0.3.7/docs/manifest-authoring.md"
           }
         ],
         "first_command": "python AIPE-Registry/scripts/validate.py",
-        "install": "git clone --depth 1 --branch v0.3.5 https://github.com/AIPE-Labs/AIPE-Registry && python -m pip install -r AIPE-Registry/requirements-dev.txt",
+        "install": "git clone --depth 1 --branch v0.3.7 https://github.com/AIPE-Labs/AIPE-Registry && python -m pip install -r AIPE-Registry/requirements-dev.txt",
         "requires": [
           "python>=3.10",
           "git"
@@ -2595,7 +2597,7 @@
           "Core and Engineering State version identifiers are recognized; Registry does not transform engineering states.",
           "Staging snapshots may precede upstream merge; inspect sources/snapshots.lock.json before deployment.",
           "Snapshot-only checks cannot verify repository-relative documentation existence; use --checkouts for that audit.",
-          "Commands declared under quickstart are executed only by the weekly check (scripts/check_quickstart.py), never by the build or by pull-request CI; 'verified' in the index means install and self-test exited 0 in a clean environment, not that results are correct.",
+          "Commands declared under quickstart are executed only by scripts/check_quickstart.py (by a maintainer for a records update, and weekly on a clean runner), never by the build or by pull-request CI; 'verified' in the index means install and self-test exited 0 in a clean environment, not that results are correct.",
           "The quickstart self-test (build_registry.py --check) shows that the committed index matches its sources. It says nothing about the engineering content of any capability.",
           "status and maturity of a capability are declared by its maintainers and are not checked by the Registry."
         ],

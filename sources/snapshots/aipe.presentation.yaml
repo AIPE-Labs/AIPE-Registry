@@ -35,7 +35,7 @@
   "dependencies": [
     {
       "id": "aipe.registry",
-      "version": "0.1.x",
+      "version": "0.2.x",
       "optional": false
     },
     {
