@@ -67,9 +67,9 @@
       "stage": "incubating"
     },
     "aipe.pcb-agent": {
-      "commit": "ea1b765ae766d9a558fa394850cd92b9de9a70e0",
+      "commit": "6abb8f86fa21be39d0dc9d58d29eceab9b334773",
       "group": "design-flow",
-      "release": "v0.3.0",
+      "release": "v0.4.0",
       "repository": "https://github.com/AIPE-Labs/AIPE-PCB-Agent",
       "stage": "graduated"
     },
@@ -80,9 +80,9 @@
       "stage": "incubating"
     },
     "aipe.registry": {
-      "commit": "7dca1c1155c9a2277f59a855c37d52236c154276",
+      "commit": "60362c9bb503cea66bb9e8413083b1de0021cdba",
       "group": "design-flow",
-      "release": "v0.3.5",
+      "release": "v0.3.7",
       "repository": "https://github.com/AIPE-Labs/AIPE-Registry",
       "stage": "graduated"
     },

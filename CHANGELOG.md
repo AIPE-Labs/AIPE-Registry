@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.8 — 2026-12-15
+
+Records only; no change to the schema, the validator or the generator.
+
+- AIPE-PCB-Agent `v0.4.0` replaces `v0.3.0`.
+- The Registry's own record moves from `v0.3.5` to `v0.3.7`.
+- `generated/quickstart-status.json`: `scripts/check_quickstart.py` run on 2026-12-15 over the twelve
+  capabilities that declare a start.
+
 ## 0.3.7 — 2026-12-15
 
 No change to the schema, the validator or the generator.

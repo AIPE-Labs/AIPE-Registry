@@ -15,7 +15,7 @@ schema_version: 0.1.0
 # AIPE-Sketch was renamed AIPE-Sketcher (v0.2.0); the stable capability id aipe.sketch is unchanged.
 repositories:
   - {id: aipe.core, repository: 'https://github.com/AIPE-Labs/AIPE-Core', ref: d1d2de7c032775d761cf32dec61a716f77f168ff, state: pinned, path: aipe.yaml, stage: graduated, release: v0.2.3}
-  - {id: aipe.registry, repository: 'https://github.com/AIPE-Labs/AIPE-Registry', ref: 7dca1c1155c9a2277f59a855c37d52236c154276, state: pinned, path: aipe.yaml, stage: graduated, release: v0.3.5}
+  - {id: aipe.registry, repository: 'https://github.com/AIPE-Labs/AIPE-Registry', ref: 60362c9bb503cea66bb9e8413083b1de0021cdba, state: pinned, path: aipe.yaml, stage: graduated, release: v0.3.7}
   - {id: aipe.magnetics-database, repository: 'https://github.com/AIPE-Labs/AIPE-Magnetics-Database', ref: 59bd6138d39edfb177f406f95c3886b46704bd47, state: pinned, path: aipe.yaml, stage: graduated, release: v0.5.0}
   - {id: aipe.semiconductor-database, repository: 'https://github.com/AIPE-Labs/AIPE-Semiconductor-Database', ref: 1812ed13b1f50b11b4b3377e80daed84989d22c5, state: pinned, path: aipe.yaml, stage: graduated, release: v3.4.1}
   - {id: aipe.magnetics-design, repository: 'https://github.com/AIPE-Labs/AIPE-Magnetics-Design', ref: ee9d704fedd62c19c558dadad657d865688e4b20, state: pinned, path: aipe.yaml, stage: graduated, release: v0.8.0}
@@ -29,6 +29,6 @@ repositories:
   - {id: aipe.doc, repository: 'https://github.com/AIPE-Labs/AIPE-Doc', ref: 543d5e6a1c264cac2a81992900104fffc32e964e, state: pinned, path: aipe.yaml, group: periphery}
   - {id: aipe.field-simulation, repository: 'https://github.com/AIPE-Labs/AIPE-Field-Simulation', ref: 692243102100314014896636c638906107f0d75a, state: pinned, path: aipe.yaml, stage: graduated, release: v0.3.0}
   - {id: aipe.cad-agent, repository: 'https://github.com/AIPE-Labs/AIPE-CAD-Agent', ref: fc5f8980e93d13b066be1aadcf3014843e2278fe, state: pinned, path: aipe.yaml, stage: graduated, release: v0.3.0}
-  - {id: aipe.pcb-agent, repository: 'https://github.com/AIPE-Labs/AIPE-PCB-Agent', ref: ea1b765ae766d9a558fa394850cd92b9de9a70e0, state: pinned, path: aipe.yaml, stage: graduated, release: v0.3.0}
+  - {id: aipe.pcb-agent, repository: 'https://github.com/AIPE-Labs/AIPE-PCB-Agent', ref: 6abb8f86fa21be39d0dc9d58d29eceab9b334773, state: pinned, path: aipe.yaml, stage: graduated, release: v0.4.0}
   - {id: aipe.electrical-design, repository: 'https://github.com/AIPE-Labs/AIPE-Electrical-Design', ref: 31d76ee037376651ac481f7f40103d3864a9b8f2, state: pinned, path: aipe.yaml, stage: graduated, release: v0.6.0}
   - {id: aipe.thermal-design, repository: 'https://github.com/AIPE-Labs/AIPE-Thermal-Design', ref: 8d3d846d7bf93bd64e2a47a4c142864fa757efe1, state: pinned, path: aipe.yaml, stage: graduated, release: v0.3.2}

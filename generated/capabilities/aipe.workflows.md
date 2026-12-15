@@ -16,7 +16,7 @@ How to start:
 - Needs, not installed by the command above: only for `run`, not for install, self-test, describe or plan: the specialist packages, each installed from its release tag (docs/usage.md lists them; pip does not bring them with this package)
 - Needs, not installed by the command above: only for the circuit tasks of `run`: ngspice; for the field tasks: Gmsh (Python wheel) and Elmer FEM; for the CAD tasks: FreeCAD providing freecadcmd; for the PCB task: KiCad providing kicad-cli. A task whose tool is absent is reported as not executed
 - Needs, not installed by the command above: only for validating Engineering States during `run` and `verify`: a checkout of AIPE-Core (--core)
-- Self-test: `aipe-workflows self-test` (verified 2026-12-14)
+- Self-test: `aipe-workflows self-test` (verified 2026-12-15)
 - First command: `aipe-workflows describe`
 - Documentation: https://github.com/AIPE-Labs/AIPE-Workflows/blob/v0.4.0/AGENTS.md
 - Documentation: https://github.com/AIPE-Labs/AIPE-Workflows/blob/v0.4.0/docs/usage.md
