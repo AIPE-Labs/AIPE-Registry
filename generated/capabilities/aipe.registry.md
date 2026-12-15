@@ -2,7 +2,7 @@
 
 The index of AIPE capabilities and the gate for graduation. Pins each capability at a released commit, validates its manifest, and publishes a task-first index for agents (llms.txt), one card per capability and machine-readable files.
 
-Stage: **graduated**, release `v0.3.7`. Group: design flow.
+Stage: **graduated**, release `v0.3.8`. Group: design flow.
 
 Repository: https://github.com/AIPE-Labs/AIPE-Registry. Licence: `MIT`. Validation: `tested`.
 
@@ -10,13 +10,13 @@ Capabilities: capability-discovery, capability-manifest-validation, deterministi
 
 How to start:
 
-- Install: `git clone --depth 1 --branch v0.3.7 https://github.com/AIPE-Labs/AIPE-Registry && python -m pip install -r AIPE-Registry/requirements-dev.txt`
+- Install: `git clone --depth 1 --branch v0.3.8 https://github.com/AIPE-Labs/AIPE-Registry && python -m pip install -r AIPE-Registry/requirements-dev.txt`
 - Needs, not installed by the command above: python>=3.10
 - Needs, not installed by the command above: git
 - Self-test: `python AIPE-Registry/scripts/build_registry.py --check` (verified 2026-12-15)
 - First command: `python AIPE-Registry/scripts/validate.py`
-- Llms txt: https://raw.githubusercontent.com/AIPE-Labs/AIPE-Registry/v0.3.7/generated/llms.txt
-- Documentation: https://github.com/AIPE-Labs/AIPE-Registry/blob/v0.3.7/docs/manifest-authoring.md
+- Llms txt: https://raw.githubusercontent.com/AIPE-Labs/AIPE-Registry/v0.3.8/generated/llms.txt
+- Documentation: https://github.com/AIPE-Labs/AIPE-Registry/blob/v0.3.8/docs/manifest-authoring.md
 
 Tasks:
 
@@ -34,8 +34,8 @@ Used by (derived from declared dependencies): `aipe.presentation`, `aipe.workflo
 - Limitation: Commands declared under quickstart are executed only by scripts/check_quickstart.py (by a maintainer for a records update, and weekly on a clean runner), never by the build or by pull-request CI; 'verified' in the index means install and self-test exited 0 in a clean environment, not that results are correct.
 - Limitation: The quickstart self-test (build_registry.py --check) shows that the committed index matches its sources. It says nothing about the engineering content of any capability.
 - Limitation: status and maturity of a capability are declared by its maintainers and are not checked by the Registry.
-- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/60362c9bb503cea66bb9e8413083b1de0021cdba/README.md)
-- [Documentation: CONTRIBUTING.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/60362c9bb503cea66bb9e8413083b1de0021cdba/CONTRIBUTING.md)
-- [Documentation: docs/manifest-authoring.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/60362c9bb503cea66bb9e8413083b1de0021cdba/docs/manifest-authoring.md)
-- [Documentation: docs/graduation.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/60362c9bb503cea66bb9e8413083b1de0021cdba/docs/graduation.md)
-- [Documentation: CHANGELOG.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/60362c9bb503cea66bb9e8413083b1de0021cdba/CHANGELOG.md)
+- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/5e2a1c6c5eea54e95a35b8f32a134e40e2affa11/README.md)
+- [Documentation: CONTRIBUTING.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/5e2a1c6c5eea54e95a35b8f32a134e40e2affa11/CONTRIBUTING.md)
+- [Documentation: docs/manifest-authoring.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/5e2a1c6c5eea54e95a35b8f32a134e40e2affa11/docs/manifest-authoring.md)
+- [Documentation: docs/graduation.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/5e2a1c6c5eea54e95a35b8f32a134e40e2affa11/docs/graduation.md)
+- [Documentation: CHANGELOG.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/5e2a1c6c5eea54e95a35b8f32a134e40e2affa11/CHANGELOG.md)

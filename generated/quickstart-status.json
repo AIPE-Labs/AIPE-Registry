@@ -1,87 +1,87 @@
 {
   "capabilities": {
     "aipe.cad-agent": {
-      "checked_at": "2026-12-15T15:53:45Z",
+      "checked_at": "2026-12-15T16:52:32Z",
       "install": "passed",
       "release": "v0.3.0",
-      "seconds": 4.4,
+      "seconds": 3.5,
       "self_test": "passed"
     },
     "aipe.core": {
-      "checked_at": "2026-12-15T15:53:45Z",
+      "checked_at": "2026-12-15T16:52:32Z",
       "install": "passed",
       "release": "v0.2.3",
-      "seconds": 3.3,
+      "seconds": 2.8,
       "self_test": "passed"
     },
     "aipe.electrical-design": {
-      "checked_at": "2026-12-15T15:53:45Z",
+      "checked_at": "2026-12-15T16:52:32Z",
       "install": "passed",
       "release": "v0.6.0",
-      "seconds": 6.5,
-      "self_test": "passed"
-    },
-    "aipe.field-simulation": {
-      "checked_at": "2026-12-15T15:53:45Z",
-      "install": "passed",
-      "release": "v0.3.0",
-      "seconds": 6.9,
-      "self_test": "passed"
-    },
-    "aipe.magnetics-database": {
-      "checked_at": "2026-12-15T15:53:45Z",
-      "install": "passed",
-      "release": "v0.5.0",
-      "seconds": 9.8,
-      "self_test": "passed"
-    },
-    "aipe.magnetics-design": {
-      "checked_at": "2026-12-15T15:53:45Z",
-      "install": "passed",
-      "release": "v0.8.0",
-      "seconds": 19.4,
-      "self_test": "passed"
-    },
-    "aipe.pcb-agent": {
-      "checked_at": "2026-12-15T15:53:45Z",
-      "install": "passed",
-      "release": "v0.4.0",
-      "seconds": 5.6,
-      "self_test": "passed"
-    },
-    "aipe.registry": {
-      "checked_at": "2026-12-15T15:53:45Z",
-      "install": "passed",
-      "release": "v0.3.7",
-      "seconds": 2.1,
-      "self_test": "passed"
-    },
-    "aipe.semiconductor-database": {
-      "checked_at": "2026-12-15T15:53:45Z",
-      "install": "passed",
-      "release": "v3.4.1",
-      "seconds": 5.6,
-      "self_test": "passed"
-    },
-    "aipe.simulation-skills": {
-      "checked_at": "2026-12-15T15:53:45Z",
-      "install": "passed",
-      "release": "v0.3.1",
-      "seconds": 0.5,
-      "self_test": "passed"
-    },
-    "aipe.thermal-design": {
-      "checked_at": "2026-12-15T15:53:45Z",
-      "install": "passed",
-      "release": "v0.3.2",
       "seconds": 4.9,
       "self_test": "passed"
     },
-    "aipe.workflows": {
-      "checked_at": "2026-12-15T15:53:45Z",
+    "aipe.field-simulation": {
+      "checked_at": "2026-12-15T16:52:32Z",
+      "install": "passed",
+      "release": "v0.3.0",
+      "seconds": 5.1,
+      "self_test": "passed"
+    },
+    "aipe.magnetics-database": {
+      "checked_at": "2026-12-15T16:52:32Z",
+      "install": "passed",
+      "release": "v0.5.0",
+      "seconds": 6.9,
+      "self_test": "passed"
+    },
+    "aipe.magnetics-design": {
+      "checked_at": "2026-12-15T16:52:32Z",
+      "install": "passed",
+      "release": "v0.8.0",
+      "seconds": 17.7,
+      "self_test": "passed"
+    },
+    "aipe.pcb-agent": {
+      "checked_at": "2026-12-15T16:52:32Z",
       "install": "passed",
       "release": "v0.4.0",
-      "seconds": 7.2,
+      "seconds": 8.5,
+      "self_test": "passed"
+    },
+    "aipe.registry": {
+      "checked_at": "2026-12-15T16:52:32Z",
+      "install": "passed",
+      "release": "v0.3.8",
+      "seconds": 2.9,
+      "self_test": "passed"
+    },
+    "aipe.semiconductor-database": {
+      "checked_at": "2026-12-15T16:52:32Z",
+      "install": "passed",
+      "release": "v3.4.1",
+      "seconds": 6.4,
+      "self_test": "passed"
+    },
+    "aipe.simulation-skills": {
+      "checked_at": "2026-12-15T16:52:32Z",
+      "install": "passed",
+      "release": "v0.3.1",
+      "seconds": 1.2,
+      "self_test": "passed"
+    },
+    "aipe.thermal-design": {
+      "checked_at": "2026-12-15T16:52:32Z",
+      "install": "passed",
+      "release": "v0.3.2",
+      "seconds": 6.1,
+      "self_test": "passed"
+    },
+    "aipe.workflows": {
+      "checked_at": "2026-12-15T16:52:32Z",
+      "install": "passed",
+      "release": "v0.5.0",
+      "seconds": 5.3,
       "self_test": "passed"
     }
   },
