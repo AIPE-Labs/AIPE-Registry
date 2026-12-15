@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.3.9 — 2026-12-15
+
+A new generated file and a new reviewed source file. No change to the schema or the validator.
+
+- `generated/flow.svg` is new: the converter design flow as a block diagram, drawn by the build and shown at
+  the top of `generated/aipe.md`. Steps, their order, the data each draws on, what is shared and what frames
+  the flow come from the manifests; short labels and external engines come from the new reviewed file
+  `sources/diagram.yaml`, which must cover exactly what the picture shows. The rules are in
+  `docs/development.md`. The picture replaces nothing on any website by itself.
+- AIPE-Workflows `v0.5.0` replaces `v0.4.0`.
+- The Registry's own record moves from `v0.3.7` to `v0.3.8`.
+- `generated/quickstart-status.json`: `scripts/check_quickstart.py` run on 2026-12-15 over the twelve
+  capabilities that declare a start.
+
 ## 0.3.8 — 2026-12-15
 
 Records only; no change to the schema, the validator or the generator.

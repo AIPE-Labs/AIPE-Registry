@@ -80,9 +80,9 @@
       "stage": "incubating"
     },
     "aipe.registry": {
-      "commit": "60362c9bb503cea66bb9e8413083b1de0021cdba",
+      "commit": "5e2a1c6c5eea54e95a35b8f32a134e40e2affa11",
       "group": "design-flow",
-      "release": "v0.3.7",
+      "release": "v0.3.8",
       "repository": "https://github.com/AIPE-Labs/AIPE-Registry",
       "stage": "graduated"
     },
@@ -114,9 +114,9 @@
       "stage": "graduated"
     },
     "aipe.workflows": {
-      "commit": "99cff45a2090b79aead503a70cc04bd6e859b145",
+      "commit": "03e6968c45dfbc65ab795d2f4bf4135a059ba6d9",
       "group": "design-flow",
-      "release": "v0.4.0",
+      "release": "v0.5.0",
       "repository": "https://github.com/AIPE-Labs/AIPE-Workflows",
       "stage": "graduated"
     }

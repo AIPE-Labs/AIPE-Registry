@@ -177,16 +177,16 @@
       "state": "pinned"
     },
     {
-      "commit": "60362c9bb503cea66bb9e8413083b1de0021cdba",
-      "committed_at": "2026-12-15T14:28:58+00:00",
+      "commit": "5e2a1c6c5eea54e95a35b8f32a134e40e2affa11",
+      "committed_at": "2026-12-15T15:59:54+00:00",
       "id": "aipe.registry",
       "manifest_dirty": false,
       "origin": "local_checkout",
       "path": "aipe.yaml",
-      "ref": "60362c9bb503cea66bb9e8413083b1de0021cdba",
-      "release": "v0.3.7",
+      "ref": "5e2a1c6c5eea54e95a35b8f32a134e40e2affa11",
+      "release": "v0.3.8",
       "repository": "https://github.com/AIPE-Labs/AIPE-Registry",
-      "sha256": "17037c4ca4f39d521cb9b7d487913861022aa0e595d8e1e4076990559cd8b67d",
+      "sha256": "62661a2bd08774a8d05f7bf188e9d4dde87b42545e53a5f2734e2127fb00d7d1",
       "snapshot": "snapshots/aipe.registry.yaml",
       "stage": "graduated",
       "state": "pinned"
@@ -251,16 +251,16 @@
       "state": "pinned"
     },
     {
-      "commit": "99cff45a2090b79aead503a70cc04bd6e859b145",
-      "committed_at": "2026-12-14T13:45:27+00:00",
+      "commit": "03e6968c45dfbc65ab795d2f4bf4135a059ba6d9",
+      "committed_at": "2026-12-15T16:36:55+00:00",
       "id": "aipe.workflows",
       "manifest_dirty": false,
       "origin": "local_checkout",
       "path": "aipe.yaml",
-      "ref": "99cff45a2090b79aead503a70cc04bd6e859b145",
-      "release": "v0.4.0",
+      "ref": "03e6968c45dfbc65ab795d2f4bf4135a059ba6d9",
+      "release": "v0.5.0",
       "repository": "https://github.com/AIPE-Labs/AIPE-Workflows",
-      "sha256": "b77094d0166c5aa3a0057f9224bef6a07d24e7726d0e50976dae1e01a064ba42",
+      "sha256": "5c6ff0cc8cc2298f104ad4ca2f72cd90cd814dd84a8919af4765819e22136ca4",
       "snapshot": "snapshots/aipe.workflows.yaml",
       "stage": "graduated",
       "state": "pinned"

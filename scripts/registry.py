@@ -602,6 +602,8 @@ def markdown(payload, provenance=None, status=None):
     lines = ["# AIPE Labs", "", *opening_lines(payload, provenance), "",
              "Generated from validated capability manifests. Shorter forms of this file: `llms.txt` (this opening and",
              "the task table) and `capabilities/<id>.md` (one capability each).", "",
+             "## Design flow", "", "![AIPE design flow: the steps, what each draws on, and what every step shares](flow.svg)", "",
+             "Generated from the manifests; the rules are in the Registry's `docs/development.md`.", "",
              "## Find by task", "", *task_table(payload, provenance, status)]
     for m in _ordered(payload, provenance):
         lines += ["", *capability_card(m, provenance, status, payload)]
