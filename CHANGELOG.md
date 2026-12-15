@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.7 — 2026-12-14
+## 0.3.7 — 2026-12-15
 
 No change to the schema, the validator or the generator.
 
