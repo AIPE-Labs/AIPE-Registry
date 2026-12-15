@@ -1,11 +1,17 @@
 # Changelog
 
-## Unreleased
+## 0.3.8 — 2026-12-15
+
+A new generated file. No change to the schema or the validator.
 
 - `generated/flow.mmd` is new: the converter design flow as a Mermaid diagram, generated from the manifests
   and embedded in `generated/aipe.md`. Standards, the registry and skill collections are a box "Shared by
   every step"; the capability that depends on most of the others frames the flow; the arrows are the
   declared next steps with implied ones left out. The rules are in `docs/development.md`.
+- AIPE-PCB-Agent `v0.4.0` replaces `v0.3.0`.
+- The Registry's own record moves from `v0.3.5` to `v0.3.7`.
+- `generated/quickstart-status.json`: `scripts/check_quickstart.py` run on 2026-12-15 over the twelve
+  capabilities that declare a start.
 
 ## 0.3.7 — 2026-12-15
 

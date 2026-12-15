@@ -44,13 +44,13 @@ validation:
     - status and maturity of a capability are declared by its maintainers and are not checked by the Registry.
 documentation: [README.md, CONTRIBUTING.md, docs/manifest-authoring.md, docs/graduation.md, CHANGELOG.md]
 quickstart:
-  install: 'git clone --depth 1 --branch v0.3.7 https://github.com/AIPE-Labs/AIPE-Registry && python -m pip install -r AIPE-Registry/requirements-dev.txt'
+  install: 'git clone --depth 1 --branch v0.3.8 https://github.com/AIPE-Labs/AIPE-Registry && python -m pip install -r AIPE-Registry/requirements-dev.txt'
   requires: [python>=3.10, git]
   self_test: python AIPE-Registry/scripts/build_registry.py --check
   first_command: python AIPE-Registry/scripts/validate.py
   entry_points:
-    - {kind: llms_txt, url: 'https://raw.githubusercontent.com/AIPE-Labs/AIPE-Registry/v0.3.7/generated/llms.txt'}
-    - {kind: documentation, url: 'https://github.com/AIPE-Labs/AIPE-Registry/blob/v0.3.7/docs/manifest-authoring.md'}
+    - {kind: llms_txt, url: 'https://raw.githubusercontent.com/AIPE-Labs/AIPE-Registry/v0.3.8/generated/llms.txt'}
+    - {kind: documentation, url: 'https://github.com/AIPE-Labs/AIPE-Registry/blob/v0.3.8/docs/manifest-authoring.md'}
 tasks:
   - task: Find which AIPE capability does a given engineering task and how to start it
     capability: capability-discovery

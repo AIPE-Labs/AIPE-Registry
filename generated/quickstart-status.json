@@ -1,87 +1,87 @@
 {
   "capabilities": {
     "aipe.cad-agent": {
-      "checked_at": "2026-12-14T13:53:54Z",
+      "checked_at": "2026-12-15T15:53:45Z",
       "install": "passed",
       "release": "v0.3.0",
-      "seconds": 3.4,
+      "seconds": 4.4,
       "self_test": "passed"
     },
     "aipe.core": {
-      "checked_at": "2026-12-14T13:53:54Z",
+      "checked_at": "2026-12-15T15:53:45Z",
       "install": "passed",
       "release": "v0.2.3",
-      "seconds": 2.7,
+      "seconds": 3.3,
       "self_test": "passed"
     },
     "aipe.electrical-design": {
-      "checked_at": "2026-12-14T13:53:54Z",
+      "checked_at": "2026-12-15T15:53:45Z",
       "install": "passed",
       "release": "v0.6.0",
-      "seconds": 6.7,
-      "self_test": "passed"
-    },
-    "aipe.field-simulation": {
-      "checked_at": "2026-12-14T13:53:54Z",
-      "install": "passed",
-      "release": "v0.3.0",
-      "seconds": 7.2,
-      "self_test": "passed"
-    },
-    "aipe.magnetics-database": {
-      "checked_at": "2026-12-14T13:53:54Z",
-      "install": "passed",
-      "release": "v0.5.0",
-      "seconds": 8.5,
-      "self_test": "passed"
-    },
-    "aipe.magnetics-design": {
-      "checked_at": "2026-12-14T13:53:54Z",
-      "install": "passed",
-      "release": "v0.8.0",
-      "seconds": 18.8,
-      "self_test": "passed"
-    },
-    "aipe.pcb-agent": {
-      "checked_at": "2026-12-14T13:53:54Z",
-      "install": "passed",
-      "release": "v0.3.0",
       "seconds": 6.5,
       "self_test": "passed"
     },
-    "aipe.registry": {
-      "checked_at": "2026-12-14T13:53:54Z",
+    "aipe.field-simulation": {
+      "checked_at": "2026-12-15T15:53:45Z",
       "install": "passed",
-      "release": "v0.3.5",
-      "seconds": 2.8,
+      "release": "v0.3.0",
+      "seconds": 6.9,
+      "self_test": "passed"
+    },
+    "aipe.magnetics-database": {
+      "checked_at": "2026-12-15T15:53:45Z",
+      "install": "passed",
+      "release": "v0.5.0",
+      "seconds": 9.8,
+      "self_test": "passed"
+    },
+    "aipe.magnetics-design": {
+      "checked_at": "2026-12-15T15:53:45Z",
+      "install": "passed",
+      "release": "v0.8.0",
+      "seconds": 19.4,
+      "self_test": "passed"
+    },
+    "aipe.pcb-agent": {
+      "checked_at": "2026-12-15T15:53:45Z",
+      "install": "passed",
+      "release": "v0.4.0",
+      "seconds": 5.6,
+      "self_test": "passed"
+    },
+    "aipe.registry": {
+      "checked_at": "2026-12-15T15:53:45Z",
+      "install": "passed",
+      "release": "v0.3.7",
+      "seconds": 2.1,
       "self_test": "passed"
     },
     "aipe.semiconductor-database": {
-      "checked_at": "2026-12-14T13:53:54Z",
+      "checked_at": "2026-12-15T15:53:45Z",
       "install": "passed",
       "release": "v3.4.1",
-      "seconds": 6.1,
+      "seconds": 5.6,
       "self_test": "passed"
     },
     "aipe.simulation-skills": {
-      "checked_at": "2026-12-14T13:53:54Z",
+      "checked_at": "2026-12-15T15:53:45Z",
       "install": "passed",
       "release": "v0.3.1",
       "seconds": 0.5,
       "self_test": "passed"
     },
     "aipe.thermal-design": {
-      "checked_at": "2026-12-14T13:53:54Z",
+      "checked_at": "2026-12-15T15:53:45Z",
       "install": "passed",
       "release": "v0.3.2",
-      "seconds": 4.4,
+      "seconds": 4.9,
       "self_test": "passed"
     },
     "aipe.workflows": {
-      "checked_at": "2026-12-14T13:53:54Z",
+      "checked_at": "2026-12-15T15:53:45Z",
       "install": "passed",
       "release": "v0.4.0",
-      "seconds": 4.8,
+      "seconds": 7.2,
       "self_test": "passed"
     }
   },

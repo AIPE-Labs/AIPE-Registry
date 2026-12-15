@@ -38,18 +38,18 @@ validation:
     - Core and Engineering State version identifiers are recognized; Registry does not transform engineering states.
     - Staging snapshots may precede upstream merge; inspect sources/snapshots.lock.json before deployment.
     - Snapshot-only checks cannot verify repository-relative documentation existence; use --checkouts for that audit.
-    - Commands declared under quickstart are executed only by the weekly check (scripts/check_quickstart.py), never by the build or by pull-request CI; 'verified' in the index means install and self-test exited 0 in a clean environment, not that results are correct.
+    - Commands declared under quickstart are executed only by scripts/check_quickstart.py (by a maintainer for a records update, and weekly on a clean runner), never by the build or by pull-request CI; 'verified' in the index means install and self-test exited 0 in a clean environment, not that results are correct.
     - The quickstart self-test (build_registry.py --check) shows that the committed index matches its sources. It says nothing about the engineering content of any capability.
     - status and maturity of a capability are declared by its maintainers and are not checked by the Registry.
 documentation: [README.md, CONTRIBUTING.md, docs/manifest-authoring.md, docs/graduation.md, CHANGELOG.md]
 quickstart:
-  install: 'git clone --depth 1 --branch v0.3.5 https://github.com/AIPE-Labs/AIPE-Registry && python -m pip install -r AIPE-Registry/requirements-dev.txt'
+  install: 'git clone --depth 1 --branch v0.3.7 https://github.com/AIPE-Labs/AIPE-Registry && python -m pip install -r AIPE-Registry/requirements-dev.txt'
   requires: [python>=3.10, git]
   self_test: python AIPE-Registry/scripts/build_registry.py --check
   first_command: python AIPE-Registry/scripts/validate.py
   entry_points:
-    - {kind: llms_txt, url: 'https://raw.githubusercontent.com/AIPE-Labs/AIPE-Registry/v0.3.5/generated/llms.txt'}
-    - {kind: documentation, url: 'https://github.com/AIPE-Labs/AIPE-Registry/blob/v0.3.5/docs/manifest-authoring.md'}
+    - {kind: llms_txt, url: 'https://raw.githubusercontent.com/AIPE-Labs/AIPE-Registry/v0.3.7/generated/llms.txt'}
+    - {kind: documentation, url: 'https://github.com/AIPE-Labs/AIPE-Registry/blob/v0.3.7/docs/manifest-authoring.md'}
 tasks:
   - task: Find which AIPE capability does a given engineering task and how to start it
     capability: capability-discovery
