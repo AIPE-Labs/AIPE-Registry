@@ -2,7 +2,7 @@
 
 Reproducible KiCad 10 automation for power-electronics PCBs - deterministic hierarchical schematic and footprint-library generation from a shared part model, native board construction with courtyard- and insulation-aware placement, a reusable grid router, native kicad-cli ERC/DRC and export wrappers with hashed manifests, geometric layout checkers, a reference-derived engineering knowledge base, and requirement-file-driven generators (SiC buck V1-V3 and the 10 kW DAB three-board set).
 
-Stage: **graduated**, release `v0.4.0`. Group: design flow.
+Stage: **graduated**, release `v0.4.1`. Group: design flow.
 
 Repository: https://github.com/AIPE-Labs/AIPE-PCB-Agent. Licence: `MIT`. Validation: `tested`.
 
@@ -10,14 +10,14 @@ Capabilities: kicad-schematic-generation, kicad-footprint-library-preparation, k
 
 How to start:
 
-- Install: `python -m pip install "aipe-pcb-agent @ git+https://github.com/AIPE-Labs/AIPE-PCB-Agent@v0.4.0"`
+- Install: `python -m pip install "aipe-pcb-agent @ git+https://github.com/AIPE-Labs/AIPE-PCB-Agent@v0.4.1"`
 - Needs, not installed by the command above: python>=3.10
 - Needs, not installed by the command above: git (the package is installed from its release tag, not from PyPI)
 - Needs, not installed by the command above: a clone of this repository at the tag, for the board generators, the knowledge base and the tests (the wheel carries the code and the DAB requirement files, not examples/ or knowledge/)
 - Needs, not installed by the command above: KiCad 10 with kicad-cli, only for generating boards and running ERC, DRC and exports (pip cannot install it; on Ubuntu 24.04 automation/setup/install_kicad_ubuntu.sh does)
-- Self-test: `aipe-pcb self-test` (verified 2026-12-15)
+- Self-test: `aipe-pcb self-test` (verified 2026-12-16)
 - First command: `aipe-pcb describe`
-- Documentation: https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/v0.4.0/docs/agent-interface.md
+- Documentation: https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/v0.4.1/docs/agent-interface.md
 
 Tasks:
 
@@ -36,14 +36,14 @@ Used by (derived from declared dependencies): `aipe.workflows`.
 - Limitation: Routing is a deterministic grid-router proposal; incomplete routings are reported as unresolved connections and remain visible in the DRC reports (see docs/dab-10kw/review-report.md for the DAB-V1 status).
 - Limitation: The wheel installs one top-level Python package named automation; the name is generic, so install it into an environment of its own. From the installed wheel: self-test, describe, doctor, new-project and summary without KiCad; build and verify with KiCad 10 on the machine. The knowledge base and the tests need a clone of the repository.
 - Limitation: Several pin tables and the controlCARD contact map of the DAB-V1 example are transcribed assumptions recorded in automation/dab_v1/parts.py and examples/dab-10kw/requirements/interfaces.yaml.
-- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/6abb8f86fa21be39d0dc9d58d29eceab9b334773/README.md)
-- [Documentation: docs/architecture.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/6abb8f86fa21be39d0dc9d58d29eceab9b334773/docs/architecture.md)
-- [Documentation: docs/agent-workflow.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/6abb8f86fa21be39d0dc9d58d29eceab9b334773/docs/agent-workflow.md)
-- [Documentation: docs/pcb-design-rules.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/6abb8f86fa21be39d0dc9d58d29eceab9b334773/docs/pcb-design-rules.md)
-- [Documentation: docs/knowledge-system.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/6abb8f86fa21be39d0dc9d58d29eceab9b334773/docs/knowledge-system.md)
-- [Documentation: docs/agent-interface.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/6abb8f86fa21be39d0dc9d58d29eceab9b334773/docs/agent-interface.md)
-- [Documentation: CHANGELOG.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/6abb8f86fa21be39d0dc9d58d29eceab9b334773/CHANGELOG.md)
-- [Documentation: docs/scope-and-limits.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/6abb8f86fa21be39d0dc9d58d29eceab9b334773/docs/scope-and-limits.md)
-- [Documentation: docs/dab-10kw/architecture-review.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/6abb8f86fa21be39d0dc9d58d29eceab9b334773/docs/dab-10kw/architecture-review.md)
-- [Documentation: docs/dab-10kw/review-report.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/6abb8f86fa21be39d0dc9d58d29eceab9b334773/docs/dab-10kw/review-report.md)
-- [Documentation: examples/dab-10kw/README.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/6abb8f86fa21be39d0dc9d58d29eceab9b334773/examples/dab-10kw/README.md)
+- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/b20ae9ebc4bcb076524dca0d722154b1f491782b/README.md)
+- [Documentation: docs/architecture.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/b20ae9ebc4bcb076524dca0d722154b1f491782b/docs/architecture.md)
+- [Documentation: docs/agent-workflow.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/b20ae9ebc4bcb076524dca0d722154b1f491782b/docs/agent-workflow.md)
+- [Documentation: docs/pcb-design-rules.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/b20ae9ebc4bcb076524dca0d722154b1f491782b/docs/pcb-design-rules.md)
+- [Documentation: docs/knowledge-system.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/b20ae9ebc4bcb076524dca0d722154b1f491782b/docs/knowledge-system.md)
+- [Documentation: docs/agent-interface.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/b20ae9ebc4bcb076524dca0d722154b1f491782b/docs/agent-interface.md)
+- [Documentation: CHANGELOG.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/b20ae9ebc4bcb076524dca0d722154b1f491782b/CHANGELOG.md)
+- [Documentation: docs/scope-and-limits.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/b20ae9ebc4bcb076524dca0d722154b1f491782b/docs/scope-and-limits.md)
+- [Documentation: docs/dab-10kw/architecture-review.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/b20ae9ebc4bcb076524dca0d722154b1f491782b/docs/dab-10kw/architecture-review.md)
+- [Documentation: docs/dab-10kw/review-report.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/b20ae9ebc4bcb076524dca0d722154b1f491782b/docs/dab-10kw/review-report.md)
+- [Documentation: examples/dab-10kw/README.md](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/b20ae9ebc4bcb076524dca0d722154b1f491782b/examples/dab-10kw/README.md)
