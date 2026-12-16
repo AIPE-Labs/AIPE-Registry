@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.10 — 2026-12-16
+
+Records only; no change to the schema, the validator or the generator.
+
+- AIPE-PCB-Agent `v0.4.1` replaces `v0.4.0`: Shapely is now a declared dependency of the package.
+- AIPE-Workflows `v0.5.1` replaces `v0.5.0`: it calls AIPE-PCB-Agent 0.4.1.
+- The Registry's own record moves from `v0.3.8` to `v0.3.9`, so the index now names the design-flow picture
+  among the Registry's outputs.
+- `generated/quickstart-status.json`: `scripts/check_quickstart.py` run on 2026-12-16 over the twelve
+  capabilities that declare a start.
+- `generated/flow.svg` is unchanged.
+
 ## 0.3.9 — 2026-12-15
 
 A new generated file and a new reviewed source file. No change to the schema or the validator.
