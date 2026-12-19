@@ -2531,15 +2531,15 @@
         "entry_points": [
           {
             "kind": "llms_txt",
-            "url": "https://raw.githubusercontent.com/AIPE-Labs/AIPE-Registry/v0.3.9/generated/llms.txt"
+            "url": "https://raw.githubusercontent.com/AIPE-Labs/AIPE-Registry/v0.3.10/generated/llms.txt"
           },
           {
             "kind": "documentation",
-            "url": "https://github.com/AIPE-Labs/AIPE-Registry/blob/v0.3.9/docs/manifest-authoring.md"
+            "url": "https://github.com/AIPE-Labs/AIPE-Registry/blob/v0.3.10/docs/manifest-authoring.md"
           }
         ],
         "first_command": "python AIPE-Registry/scripts/validate.py",
-        "install": "git clone --depth 1 --branch v0.3.9 https://github.com/AIPE-Labs/AIPE-Registry && python -m pip install -r AIPE-Registry/requirements-dev.txt",
+        "install": "git clone --depth 1 --branch v0.3.10 https://github.com/AIPE-Labs/AIPE-Registry && python -m pip install -r AIPE-Registry/requirements-dev.txt",
         "requires": [
           "python>=3.10",
           "git"
@@ -2743,11 +2743,11 @@
           },
           {
             "kind": "documentation",
-            "url": "https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.4.1/docs/agents.md"
+            "url": "https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.5.0/docs/agents.md"
           }
         ],
         "first_command": "aipe-devices devices --query C3M0040120K",
-        "install": "python -m pip install \"aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.4.1\"",
+        "install": "python -m pip install \"aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.5.0\"",
         "mcp": {
           "command": "aipe-devices-mcp",
           "transport": "stdio"

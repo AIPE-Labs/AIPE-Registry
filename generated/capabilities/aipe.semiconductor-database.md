@@ -2,7 +2,7 @@
 
 Canonical V3 power semiconductor records with SI curves, source rights, evidence lineage, a conservative Core candidate adapter, DAB switch loss evaluation on actual waveform stress, evidence-tiered device screening, datasheet candidate import and prioritised measurement requests.
 
-Stage: **graduated**, release `v3.4.1`. Group: design flow.
+Stage: **graduated**, release `v3.5.0`. Group: design flow.
 
 Repository: https://github.com/AIPE-Labs/AIPE-Semiconductor-Database. Licence: `MIT`. Validation: `tested`.
 
@@ -10,15 +10,15 @@ Capabilities: semiconductor-data, semiconductor-query, semiconductor-core-candid
 
 How to start:
 
-- Install: `python -m pip install "aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.4.1"`
+- Install: `python -m pip install "aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.5.0"`
 - Needs, not installed by the command above: python>=3.10
 - Needs, not installed by the command above: git
-- Self-test: `aipe-devices self-test` (verified 2026-12-16)
+- Self-test: `aipe-devices self-test` (verified 2026-12-19)
 - First command: `aipe-devices devices --query C3M0040120K`
 - MCP server: `aipe-devices-mcp` (stdio)
 - Plugin for claude-code: `claude plugin marketplace add AIPE-Labs/AIPE-Semiconductor-Database` then `claude plugin install aipe-semiconductor-database@aipe-semiconductor-database`
 - Explorer: https://aipe-labs.github.io/AIPE-Semiconductor-Database/
-- Documentation: https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.4.1/docs/agents.md
+- Documentation: https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.5.0/docs/agents.md
 
 Tasks:
 
@@ -40,14 +40,14 @@ Used by (derived from declared dependencies): `aipe.workflows`.
 - Limitation: Code is MIT; redistribution and commercial-use rights in the manufacturer data are not established (LICENSING.md).
 - Limitation: DAB losses derive from manufacturer PLECS tensors and datasheet points; ZVS turn-on loss is zero by assumption without Coss/Eoss evidence.
 - Limitation: Candidate device records are unreviewed datasheet transcriptions and are not canonical evidence.
-- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/1812ed13b1f50b11b4b3377e80daed84989d22c5/README.md)
-- [Documentation: docs/layers.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/1812ed13b1f50b11b4b3377e80daed84989d22c5/docs/layers.md)
-- [Documentation: docs/loss-evaluation.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/1812ed13b1f50b11b4b3377e80daed84989d22c5/docs/loss-evaluation.md)
-- [Documentation: docs/dab-loss-screening.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/1812ed13b1f50b11b4b3377e80daed84989d22c5/docs/dab-loss-screening.md)
-- [Documentation: docs/core-integration.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/1812ed13b1f50b11b4b3377e80daed84989d22c5/docs/core-integration.md)
-- [Documentation: docs/architecture.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/1812ed13b1f50b11b4b3377e80daed84989d22c5/docs/architecture.md)
-- [Documentation: docs/agents.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/1812ed13b1f50b11b4b3377e80daed84989d22c5/docs/agents.md)
-- [Documentation: site/README.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/1812ed13b1f50b11b4b3377e80daed84989d22c5/site/README.md)
-- [Documentation: CONTRIBUTING.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/1812ed13b1f50b11b4b3377e80daed84989d22c5/CONTRIBUTING.md)
-- [Documentation: LICENSING.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/1812ed13b1f50b11b4b3377e80daed84989d22c5/LICENSING.md)
-- [Documentation: data/candidates/README.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/1812ed13b1f50b11b4b3377e80daed84989d22c5/data/candidates/README.md)
+- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/f90a35c2ca2e7e29b625111d897905d1bb082621/README.md)
+- [Documentation: docs/layers.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/f90a35c2ca2e7e29b625111d897905d1bb082621/docs/layers.md)
+- [Documentation: docs/loss-evaluation.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/f90a35c2ca2e7e29b625111d897905d1bb082621/docs/loss-evaluation.md)
+- [Documentation: docs/dab-loss-screening.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/f90a35c2ca2e7e29b625111d897905d1bb082621/docs/dab-loss-screening.md)
+- [Documentation: docs/core-integration.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/f90a35c2ca2e7e29b625111d897905d1bb082621/docs/core-integration.md)
+- [Documentation: docs/architecture.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/f90a35c2ca2e7e29b625111d897905d1bb082621/docs/architecture.md)
+- [Documentation: docs/agents.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/f90a35c2ca2e7e29b625111d897905d1bb082621/docs/agents.md)
+- [Documentation: site/README.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/f90a35c2ca2e7e29b625111d897905d1bb082621/site/README.md)
+- [Documentation: CONTRIBUTING.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/f90a35c2ca2e7e29b625111d897905d1bb082621/CONTRIBUTING.md)
+- [Documentation: LICENSING.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/f90a35c2ca2e7e29b625111d897905d1bb082621/LICENSING.md)
+- [Documentation: data/candidates/README.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/f90a35c2ca2e7e29b625111d897905d1bb082621/data/candidates/README.md)
