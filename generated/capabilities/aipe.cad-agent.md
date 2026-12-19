@@ -14,7 +14,7 @@ How to start:
 - Needs, not installed by the command above: python>=3.10
 - Needs, not installed by the command above: git (the package is installed from its release tag, not from PyPI)
 - Needs, not installed by the command above: FreeCAD 1.x providing freecadcmd, only for build, check and example (CI uses 1.1.3 from conda-forge; pip cannot install it)
-- Self-test: `aipe-cad self-test` (verified 2026-12-16)
+- Self-test: `aipe-cad self-test` (verified 2026-12-19)
 - First command: `aipe-cad describe`
 - Documentation: https://github.com/AIPE-Labs/AIPE-CAD-Agent/blob/v0.3.0/docs/agent-interface.md
 

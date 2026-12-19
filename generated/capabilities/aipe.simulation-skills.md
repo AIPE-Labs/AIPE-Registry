@@ -14,7 +14,7 @@ How to start:
 - Needs, not installed by the command above: python>=3.10
 - Needs, not installed by the command above: git
 - Needs, not installed by the command above: the simulation tool a skill names, only when that skill is followed (ngspice, python-control, KiCad, FreeCAD, an open field solver, or a commercial tool); none is needed for the commands here
-- Self-test: `python AIPE-Simulation-Skills/scripts/validate_skills.py` (verified 2026-12-16)
+- Self-test: `python AIPE-Simulation-Skills/scripts/validate_skills.py` (verified 2026-12-19)
 - First command: `python AIPE-Simulation-Skills/scripts/list_skills.py`
 - Documentation: https://github.com/AIPE-Labs/AIPE-Simulation-Skills/blob/v0.3.1/README.md
 

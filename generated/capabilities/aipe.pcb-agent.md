@@ -15,7 +15,7 @@ How to start:
 - Needs, not installed by the command above: git (the package is installed from its release tag, not from PyPI)
 - Needs, not installed by the command above: a clone of this repository at the tag, for the board generators, the knowledge base and the tests (the wheel carries the code and the DAB requirement files, not examples/ or knowledge/)
 - Needs, not installed by the command above: KiCad 10 with kicad-cli, only for generating boards and running ERC, DRC and exports (pip cannot install it; on Ubuntu 24.04 automation/setup/install_kicad_ubuntu.sh does)
-- Self-test: `aipe-pcb self-test` (verified 2026-12-16)
+- Self-test: `aipe-pcb self-test` (verified 2026-12-19)
 - First command: `aipe-pcb describe`
 - Documentation: https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/v0.4.1/docs/agent-interface.md
 

@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.3.11 — 2026-12-19
+
+Records only; no change to the schema, the validator or the generator.
+
+- AIPE-Semiconductor-Database `v3.5.0` replaces `v3.4.1`. The release adds a datasheet tier: values
+  transcribed by machine from manufacturers' datasheets (501 records, 484 of them SiC MOSFET discretes), each
+  with the datasheet's link, digest and retrieval date; no datasheet file is stored. Its manifest changes only
+  in the release tag, so the index says about this capability what it said before: it does not yet name the
+  datasheet tier, its record count, that no person has reviewed the transcriptions, or the rights label the
+  repository gives them (`source_terms_restrict_reuse_no_consent`); the manifest's limitation still reads
+  "rights in the manufacturer data are not established". That is for the repository's next release to state.
+- The Registry's own record moves from `v0.3.9` to `v0.3.10`.
+- `generated/quickstart-status.json`: `scripts/check_quickstart.py` run on 2026-12-19 over the twelve
+  capabilities that declare a start.
+- `generated/flow.svg` and the validator's diagnostics are unchanged.
+
 ## 0.3.10 — 2026-12-16
 
 Records only; no change to the schema, the validator or the generator.

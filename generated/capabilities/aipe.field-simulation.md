@@ -15,7 +15,7 @@ How to start:
 - Needs, not installed by the command above: git (the package is installed from its release tag, not from PyPI)
 - Needs, not installed by the command above: Elmer FEM (ElmerSolver and ElmerGrid on PATH), for every finite-element solve - benchmark, transformer, heatsink, doctor --qualify; not for self-test and describe
 - Needs, not installed by the command above: on Linux the OpenGL/X11 client libraries of the Gmsh wheel (libglu1-mesa libxcursor1 libxft2 libxinerama1 libxrender1), for meshing; not for self-test and describe
-- Self-test: `aipe-fieldsim self-test` (verified 2026-12-16)
+- Self-test: `aipe-fieldsim self-test` (verified 2026-12-19)
 - First command: `aipe-fieldsim describe`
 - Documentation: https://github.com/AIPE-Labs/AIPE-Field-Simulation/blob/v0.3.0/docs/agent-interface.md
 
