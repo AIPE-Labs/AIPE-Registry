@@ -47,14 +47,14 @@ Generated from the manifests; the rules are in the Registry's `docs/development.
 | Run KiCad ERC and DRC on a generated board and get the finding counts with hashed reports | AIPE PCB Agent (`aipe.pcb-agent`), `v0.4.1` | `python -m pip install "aipe-pcb-agent @ git+https://github.com/AIPE-Labs/AIPE-PCB-Agent@v0.4.1"`; self-test `aipe-pcb self-test` (verified 2026-12-19); [documentation](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/v0.4.1/docs/agent-interface.md) | AIPE Workflows (`aipe.workflows`) |
 | Look up the clearance and creepage spacing the board rules use for a working voltage | AIPE PCB Agent (`aipe.pcb-agent`), `v0.4.1` | `python -m pip install "aipe-pcb-agent @ git+https://github.com/AIPE-Labs/AIPE-PCB-Agent@v0.4.1"`; self-test `aipe-pcb self-test` (verified 2026-12-19); [documentation](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/v0.4.1/docs/agent-interface.md) | not declared |
 | Find engineering rules and reference-design lessons for a power-electronics layout question | AIPE PCB Agent (`aipe.pcb-agent`), `v0.4.1` | `python -m pip install "aipe-pcb-agent @ git+https://github.com/AIPE-Labs/AIPE-PCB-Agent@v0.4.1"`; self-test `aipe-pcb self-test` (verified 2026-12-19); [documentation](https://github.com/AIPE-Labs/AIPE-PCB-Agent/blob/v0.4.1/docs/agent-interface.md) | not declared |
-| Find which AIPE capability does a given engineering task and how to start it | AIPE Registry (`aipe.registry`), `v0.3.10` | `git clone --depth 1 --branch v0.3.10 https://github.com/AIPE-Labs/AIPE-Registry && python -m pip install -r AIPE-Registry/requirements-dev.txt`; self-test `python AIPE-Registry/scripts/build_registry.py --check` (verified 2026-12-19); [llms txt](https://raw.githubusercontent.com/AIPE-Labs/AIPE-Registry/v0.3.10/generated/llms.txt); [documentation](https://github.com/AIPE-Labs/AIPE-Registry/blob/v0.3.10/docs/manifest-authoring.md) | not declared |
-| Read the pinned release and commit of every AIPE capability | AIPE Registry (`aipe.registry`), `v0.3.10` | `git clone --depth 1 --branch v0.3.10 https://github.com/AIPE-Labs/AIPE-Registry && python -m pip install -r AIPE-Registry/requirements-dev.txt`; self-test `python AIPE-Registry/scripts/build_registry.py --check` (verified 2026-12-19); [llms txt](https://raw.githubusercontent.com/AIPE-Labs/AIPE-Registry/v0.3.10/generated/llms.txt); [documentation](https://github.com/AIPE-Labs/AIPE-Registry/blob/v0.3.10/docs/manifest-authoring.md) | not declared |
-| Validate a capability manifest before a release | AIPE Registry (`aipe.registry`), `v0.3.10` | `git clone --depth 1 --branch v0.3.10 https://github.com/AIPE-Labs/AIPE-Registry && python -m pip install -r AIPE-Registry/requirements-dev.txt`; self-test `python AIPE-Registry/scripts/build_registry.py --check` (verified 2026-12-19); [llms txt](https://raw.githubusercontent.com/AIPE-Labs/AIPE-Registry/v0.3.10/generated/llms.txt); [documentation](https://github.com/AIPE-Labs/AIPE-Registry/blob/v0.3.10/docs/manifest-authoring.md) | not declared |
-| Check a repository against the graduation checklist before asking for graduation | AIPE Registry (`aipe.registry`), `v0.3.10` | `git clone --depth 1 --branch v0.3.10 https://github.com/AIPE-Labs/AIPE-Registry && python -m pip install -r AIPE-Registry/requirements-dev.txt`; self-test `python AIPE-Registry/scripts/build_registry.py --check` (verified 2026-12-19); [llms txt](https://raw.githubusercontent.com/AIPE-Labs/AIPE-Registry/v0.3.10/generated/llms.txt); [documentation](https://github.com/AIPE-Labs/AIPE-Registry/blob/v0.3.10/docs/manifest-authoring.md) | not declared |
-| Look up SiC device records (manufacturer model tables, datasheet values) with unit, conditions, source and rights status | AIPE Semiconductor Database (`aipe.semiconductor-database`), `v3.5.0` | `python -m pip install "aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.5.0"`; self-test `aipe-devices self-test` (verified 2026-12-19); MCP server `aipe-devices-mcp`; [explorer](https://aipe-labs.github.io/AIPE-Semiconductor-Database/); [documentation](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.5.0/docs/agents.md) | not declared |
-| Evaluate conduction and switching loss of a device in a switch position from a Component Stress; reverse recovery is not evaluated | AIPE Semiconductor Database (`aipe.semiconductor-database`), `v3.5.0` | `python -m pip install "aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.5.0"`; self-test `aipe-devices self-test` (verified 2026-12-19); MCP server `aipe-devices-mcp`; [explorer](https://aipe-labs.github.io/AIPE-Semiconductor-Database/); [documentation](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.5.0/docs/agents.md) | AIPE Thermal Design (`aipe.thermal-design`) |
-| Choose device and parallel count for the switch positions of a Component Stress Set; only parts with datasheet ratings are ranked | AIPE Semiconductor Database (`aipe.semiconductor-database`), `v3.5.0` | `python -m pip install "aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.5.0"`; self-test `aipe-devices self-test` (verified 2026-12-19); MCP server `aipe-devices-mcp`; [explorer](https://aipe-labs.github.io/AIPE-Semiconductor-Database/); [documentation](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.5.0/docs/agents.md) | AIPE Thermal Design (`aipe.thermal-design`) |
-| Hand the loss of the chosen device over junction temperature and over the period to thermal design | AIPE Semiconductor Database (`aipe.semiconductor-database`), `v3.5.0` | `python -m pip install "aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.5.0"`; self-test `aipe-devices self-test` (verified 2026-12-19); MCP server `aipe-devices-mcp`; [explorer](https://aipe-labs.github.io/AIPE-Semiconductor-Database/); [documentation](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.5.0/docs/agents.md) | AIPE Thermal Design (`aipe.thermal-design`) |
+| Find which AIPE capability does a given engineering task and how to start it | AIPE Registry (`aipe.registry`), `v0.3.11` | `git clone --depth 1 --branch v0.3.11 https://github.com/AIPE-Labs/AIPE-Registry && python -m pip install -r AIPE-Registry/requirements-dev.txt`; self-test `python AIPE-Registry/scripts/build_registry.py --check` (verified 2026-12-19); [llms txt](https://raw.githubusercontent.com/AIPE-Labs/AIPE-Registry/v0.3.11/generated/llms.txt); [documentation](https://github.com/AIPE-Labs/AIPE-Registry/blob/v0.3.11/docs/manifest-authoring.md) | not declared |
+| Read the pinned release and commit of every AIPE capability | AIPE Registry (`aipe.registry`), `v0.3.11` | `git clone --depth 1 --branch v0.3.11 https://github.com/AIPE-Labs/AIPE-Registry && python -m pip install -r AIPE-Registry/requirements-dev.txt`; self-test `python AIPE-Registry/scripts/build_registry.py --check` (verified 2026-12-19); [llms txt](https://raw.githubusercontent.com/AIPE-Labs/AIPE-Registry/v0.3.11/generated/llms.txt); [documentation](https://github.com/AIPE-Labs/AIPE-Registry/blob/v0.3.11/docs/manifest-authoring.md) | not declared |
+| Validate a capability manifest before a release | AIPE Registry (`aipe.registry`), `v0.3.11` | `git clone --depth 1 --branch v0.3.11 https://github.com/AIPE-Labs/AIPE-Registry && python -m pip install -r AIPE-Registry/requirements-dev.txt`; self-test `python AIPE-Registry/scripts/build_registry.py --check` (verified 2026-12-19); [llms txt](https://raw.githubusercontent.com/AIPE-Labs/AIPE-Registry/v0.3.11/generated/llms.txt); [documentation](https://github.com/AIPE-Labs/AIPE-Registry/blob/v0.3.11/docs/manifest-authoring.md) | not declared |
+| Check a repository against the graduation checklist before asking for graduation | AIPE Registry (`aipe.registry`), `v0.3.11` | `git clone --depth 1 --branch v0.3.11 https://github.com/AIPE-Labs/AIPE-Registry && python -m pip install -r AIPE-Registry/requirements-dev.txt`; self-test `python AIPE-Registry/scripts/build_registry.py --check` (verified 2026-12-19); [llms txt](https://raw.githubusercontent.com/AIPE-Labs/AIPE-Registry/v0.3.11/generated/llms.txt); [documentation](https://github.com/AIPE-Labs/AIPE-Registry/blob/v0.3.11/docs/manifest-authoring.md) | not declared |
+| Look up device records (Wolfspeed SiC model tables; datasheet values, mostly SiC MOSFET discretes, few IGBT, Si, GaN, diode) with unit, source and rights | AIPE Semiconductor Database (`aipe.semiconductor-database`), `v3.5.1` | `python -m pip install "aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.5.1"`; self-test `aipe-devices self-test` (verified 2026-12-19); MCP server `aipe-devices-mcp`; [explorer](https://aipe-labs.github.io/AIPE-Semiconductor-Database/); [documentation](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.5.1/docs/agents.md) | not declared |
+| Evaluate conduction and switching loss of a device in a switch position from a Component Stress; reverse recovery is not evaluated | AIPE Semiconductor Database (`aipe.semiconductor-database`), `v3.5.1` | `python -m pip install "aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.5.1"`; self-test `aipe-devices self-test` (verified 2026-12-19); MCP server `aipe-devices-mcp`; [explorer](https://aipe-labs.github.io/AIPE-Semiconductor-Database/); [documentation](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.5.1/docs/agents.md) | AIPE Thermal Design (`aipe.thermal-design`) |
+| Choose device and parallel count for the switch positions of a Component Stress Set; only parts with datasheet ratings are ranked | AIPE Semiconductor Database (`aipe.semiconductor-database`), `v3.5.1` | `python -m pip install "aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.5.1"`; self-test `aipe-devices self-test` (verified 2026-12-19); MCP server `aipe-devices-mcp`; [explorer](https://aipe-labs.github.io/AIPE-Semiconductor-Database/); [documentation](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.5.1/docs/agents.md) | AIPE Thermal Design (`aipe.thermal-design`) |
+| Hand the loss of the chosen device over junction temperature and over the period to thermal design | AIPE Semiconductor Database (`aipe.semiconductor-database`), `v3.5.1` | `python -m pip install "aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.5.1"`; self-test `aipe-devices self-test` (verified 2026-12-19); MCP server `aipe-devices-mcp`; [explorer](https://aipe-labs.github.io/AIPE-Semiconductor-Database/); [documentation](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.5.1/docs/agents.md) | AIPE Thermal Design (`aipe.thermal-design`) |
 | Follow a written procedure for a switching-converter circuit simulation in ngspice, LTspice, PLECS, SIMetrix/SIMPLIS or Simulink | AIPE Simulation Skills (`aipe.simulation-skills`), `v0.3.1` | `git clone --depth 1 --branch v0.3.1 https://github.com/AIPE-Labs/AIPE-Simulation-Skills`; self-test `python AIPE-Simulation-Skills/scripts/validate_skills.py` (verified 2026-12-19); [documentation](https://github.com/AIPE-Labs/AIPE-Simulation-Skills/blob/v0.3.1/README.md) | AIPE Electrical Design (`aipe.electrical-design`) |
 | Analyse an averaged converter control loop with python-control, or debug loop stability in PLECS or LTspice | AIPE Simulation Skills (`aipe.simulation-skills`), `v0.3.1` | `git clone --depth 1 --branch v0.3.1 https://github.com/AIPE-Labs/AIPE-Simulation-Skills`; self-test `python AIPE-Simulation-Skills/scripts/validate_skills.py` (verified 2026-12-19); [documentation](https://github.com/AIPE-Labs/AIPE-Simulation-Skills/blob/v0.3.1/README.md) | AIPE Electrical Design (`aipe.electrical-design`) |
 | Port and debug a converter control loop on a DSP, MCU or FPGA: ADC and PWM timing, fixed-point scaling, latency | AIPE Simulation Skills (`aipe.simulation-skills`), `v0.3.1` | `git clone --depth 1 --branch v0.3.1 https://github.com/AIPE-Labs/AIPE-Simulation-Skills`; self-test `python AIPE-Simulation-Skills/scripts/validate_skills.py` (verified 2026-12-19); [documentation](https://github.com/AIPE-Labs/AIPE-Simulation-Skills/blob/v0.3.1/README.md) | not declared |
@@ -428,7 +428,7 @@ Used by (derived from declared dependencies): `aipe.workflows`.
 
 The index of AIPE capabilities and the gate for graduation. Pins each capability at a released commit, validates its manifest, and publishes a task-first index for agents (llms.txt), one card per capability and machine-readable files.
 
-Stage: **graduated**, release `v0.3.10`. Group: design flow.
+Stage: **graduated**, release `v0.3.11`. Group: design flow.
 
 Repository: https://github.com/AIPE-Labs/AIPE-Registry. Licence: `MIT`. Validation: `tested`.
 
@@ -436,13 +436,13 @@ Capabilities: capability-discovery, capability-manifest-validation, deterministi
 
 How to start:
 
-- Install: `git clone --depth 1 --branch v0.3.10 https://github.com/AIPE-Labs/AIPE-Registry && python -m pip install -r AIPE-Registry/requirements-dev.txt`
+- Install: `git clone --depth 1 --branch v0.3.11 https://github.com/AIPE-Labs/AIPE-Registry && python -m pip install -r AIPE-Registry/requirements-dev.txt`
 - Needs, not installed by the command above: python>=3.10
 - Needs, not installed by the command above: git
 - Self-test: `python AIPE-Registry/scripts/build_registry.py --check` (verified 2026-12-19)
 - First command: `python AIPE-Registry/scripts/validate.py`
-- Llms txt: https://raw.githubusercontent.com/AIPE-Labs/AIPE-Registry/v0.3.10/generated/llms.txt
-- Documentation: https://github.com/AIPE-Labs/AIPE-Registry/blob/v0.3.10/docs/manifest-authoring.md
+- Llms txt: https://raw.githubusercontent.com/AIPE-Labs/AIPE-Registry/v0.3.11/generated/llms.txt
+- Documentation: https://github.com/AIPE-Labs/AIPE-Registry/blob/v0.3.11/docs/manifest-authoring.md
 
 Tasks:
 
@@ -460,17 +460,17 @@ Used by (derived from declared dependencies): `aipe.presentation`, `aipe.workflo
 - Limitation: Commands declared under quickstart are executed only by scripts/check_quickstart.py (by a maintainer for a records update, and weekly on a clean runner), never by the build or by pull-request CI; 'verified' in the index means install and self-test exited 0 in a clean environment, not that results are correct.
 - Limitation: The quickstart self-test (build_registry.py --check) shows that the committed index matches its sources. It says nothing about the engineering content of any capability.
 - Limitation: status and maturity of a capability are declared by its maintainers and are not checked by the Registry.
-- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/d1a14887795c8bba5e17d86c472cdfbd941ace4f/README.md)
-- [Documentation: CONTRIBUTING.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/d1a14887795c8bba5e17d86c472cdfbd941ace4f/CONTRIBUTING.md)
-- [Documentation: docs/manifest-authoring.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/d1a14887795c8bba5e17d86c472cdfbd941ace4f/docs/manifest-authoring.md)
-- [Documentation: docs/graduation.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/d1a14887795c8bba5e17d86c472cdfbd941ace4f/docs/graduation.md)
-- [Documentation: CHANGELOG.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/d1a14887795c8bba5e17d86c472cdfbd941ace4f/CHANGELOG.md)
+- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/d35cb608dc1a0f3ac2d8d17c7d79989d6cdc7a15/README.md)
+- [Documentation: CONTRIBUTING.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/d35cb608dc1a0f3ac2d8d17c7d79989d6cdc7a15/CONTRIBUTING.md)
+- [Documentation: docs/manifest-authoring.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/d35cb608dc1a0f3ac2d8d17c7d79989d6cdc7a15/docs/manifest-authoring.md)
+- [Documentation: docs/graduation.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/d35cb608dc1a0f3ac2d8d17c7d79989d6cdc7a15/docs/graduation.md)
+- [Documentation: CHANGELOG.md](https://github.com/AIPE-Labs/AIPE-Registry/blob/d35cb608dc1a0f3ac2d8d17c7d79989d6cdc7a15/CHANGELOG.md)
 
 ## AIPE Semiconductor Database
 
-Canonical V3 power semiconductor records with SI curves, source rights, evidence lineage, a conservative Core candidate adapter, DAB switch loss evaluation on actual waveform stress, evidence-tiered device screening, datasheet candidate import and prioritised measurement requests.
+Canonical V3 power semiconductor records with SI curves, source rights, evidence lineage, a conservative Core candidate adapter, DAB switch loss evaluation on actual waveform stress, evidence-tiered device screening, a datasheet tier of machine-transcribed manufacturer datasheet values (not reviewed by a person), a register of manufacturers, datasheet candidate import and prioritised measurement requests.
 
-Stage: **graduated**, release `v3.5.0`. Group: design flow.
+Stage: **graduated**, release `v3.5.1`. Group: design flow.
 
 Repository: https://github.com/AIPE-Labs/AIPE-Semiconductor-Database. Licence: `MIT`. Validation: `tested`.
 
@@ -478,7 +478,7 @@ Capabilities: semiconductor-data, semiconductor-query, semiconductor-core-candid
 
 How to start:
 
-- Install: `python -m pip install "aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.5.0"`
+- Install: `python -m pip install "aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.5.1"`
 - Needs, not installed by the command above: python>=3.10
 - Needs, not installed by the command above: git
 - Self-test: `aipe-devices self-test` (verified 2026-12-19)
@@ -486,11 +486,11 @@ How to start:
 - MCP server: `aipe-devices-mcp` (stdio)
 - Plugin for claude-code: `claude plugin marketplace add AIPE-Labs/AIPE-Semiconductor-Database` then `claude plugin install aipe-semiconductor-database@aipe-semiconductor-database`
 - Explorer: https://aipe-labs.github.io/AIPE-Semiconductor-Database/
-- Documentation: https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.5.0/docs/agents.md
+- Documentation: https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.5.1/docs/agents.md
 
 Tasks:
 
-- Look up SiC device records (manufacturer model tables, datasheet values) with unit, conditions, source and rights status (`semiconductor-query`).
+- Look up device records (Wolfspeed SiC model tables; datasheet values, mostly SiC MOSFET discretes, few IGBT, Si, GaN, diode) with unit, source and rights (`semiconductor-query`).
 - Evaluate conduction and switching loss of a device in a switch position from a Component Stress; reverse recovery is not evaluated (`semiconductor-switch-loss-evaluation`). Usual next step: `aipe.thermal-design`.
 - Choose device and parallel count for the switch positions of a Component Stress Set; only parts with datasheet ratings are ranked (`semiconductor-position-screening`). Usual next step: `aipe.thermal-design`.
 - Hand the loss of the chosen device over junction temperature and over the period to thermal design (`semiconductor-switch-loss-evaluation`). Usual next step: `aipe.thermal-design`.
@@ -505,20 +505,26 @@ Used by (derived from declared dependencies): `aipe.workflows`.
 - [Python](https://www.python.org/): open_source; required; interfaces: cli, python, mcp.
 - Limitation: Identity/source mapping only; detailed ratings and curves stay in V3 records.
 - Limitation: Manufacturer model data is not converted into measured evidence.
-- Limitation: Code is MIT; redistribution and commercial-use rights in the manufacturer data are not established (LICENSING.md).
+- Limitation: Code is MIT. Manufacturer data keep their owners' rights. Wolfspeed model data: redistribution rests on the repository owner's determination of 2026-12-08; no licence is named. Datasheet values: rights not established; for the makers whose published terms were read, the terms restrict reuse and no consent was obtained, and the repository owner decided to publish the values labelled so (LICENSING.md).
+- Limitation: Datasheet tier (501 records on 2026-12-19, mostly discrete SiC MOSFETs): transcribed by machine from manufacturers' datasheets; 20 % of the batch's datasheets were re-read by a second machine reading (80 records sample_checked); no person has reviewed any record; values printed only as curves are not included.
+- Limitation: The wheel alone lists the datasheet tier from its index; the full datasheet records are in the release data asset read through AIPE_DEVICES_DATA.
 - Limitation: DAB losses derive from manufacturer PLECS tensors and datasheet points; ZVS turn-on loss is zero by assumption without Coss/Eoss evidence.
 - Limitation: Candidate device records are unreviewed datasheet transcriptions and are not canonical evidence.
-- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/f90a35c2ca2e7e29b625111d897905d1bb082621/README.md)
-- [Documentation: docs/layers.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/f90a35c2ca2e7e29b625111d897905d1bb082621/docs/layers.md)
-- [Documentation: docs/loss-evaluation.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/f90a35c2ca2e7e29b625111d897905d1bb082621/docs/loss-evaluation.md)
-- [Documentation: docs/dab-loss-screening.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/f90a35c2ca2e7e29b625111d897905d1bb082621/docs/dab-loss-screening.md)
-- [Documentation: docs/core-integration.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/f90a35c2ca2e7e29b625111d897905d1bb082621/docs/core-integration.md)
-- [Documentation: docs/architecture.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/f90a35c2ca2e7e29b625111d897905d1bb082621/docs/architecture.md)
-- [Documentation: docs/agents.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/f90a35c2ca2e7e29b625111d897905d1bb082621/docs/agents.md)
-- [Documentation: site/README.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/f90a35c2ca2e7e29b625111d897905d1bb082621/site/README.md)
-- [Documentation: CONTRIBUTING.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/f90a35c2ca2e7e29b625111d897905d1bb082621/CONTRIBUTING.md)
-- [Documentation: LICENSING.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/f90a35c2ca2e7e29b625111d897905d1bb082621/LICENSING.md)
-- [Documentation: data/candidates/README.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/f90a35c2ca2e7e29b625111d897905d1bb082621/data/candidates/README.md)
+- [Documentation: README.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/6f1fba250ccbf4d7ee5ada535817f46d633a6510/README.md)
+- [Documentation: docs/layers.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/6f1fba250ccbf4d7ee5ada535817f46d633a6510/docs/layers.md)
+- [Documentation: docs/loss-evaluation.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/6f1fba250ccbf4d7ee5ada535817f46d633a6510/docs/loss-evaluation.md)
+- [Documentation: docs/dab-loss-screening.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/6f1fba250ccbf4d7ee5ada535817f46d633a6510/docs/dab-loss-screening.md)
+- [Documentation: docs/core-integration.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/6f1fba250ccbf4d7ee5ada535817f46d633a6510/docs/core-integration.md)
+- [Documentation: docs/architecture.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/6f1fba250ccbf4d7ee5ada535817f46d633a6510/docs/architecture.md)
+- [Documentation: docs/agents.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/6f1fba250ccbf4d7ee5ada535817f46d633a6510/docs/agents.md)
+- [Documentation: site/README.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/6f1fba250ccbf4d7ee5ada535817f46d633a6510/site/README.md)
+- [Documentation: CONTRIBUTING.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/6f1fba250ccbf4d7ee5ada535817f46d633a6510/CONTRIBUTING.md)
+- [Documentation: LICENSING.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/6f1fba250ccbf4d7ee5ada535817f46d633a6510/LICENSING.md)
+- [Documentation: data/candidates/README.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/6f1fba250ccbf4d7ee5ada535817f46d633a6510/data/candidates/README.md)
+- [Documentation: data/datasheets/README.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/6f1fba250ccbf4d7ee5ada535817f46d633a6510/data/datasheets/README.md)
+- [Documentation: docs/datasheet-tier.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/6f1fba250ccbf4d7ee5ada535817f46d633a6510/docs/datasheet-tier.md)
+- [Documentation: docs/datasheet-coverage.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/6f1fba250ccbf4d7ee5ada535817f46d633a6510/docs/datasheet-coverage.md)
+- [Documentation: docs/manufacturers.md](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/6f1fba250ccbf4d7ee5ada535817f46d633a6510/docs/manufacturers.md)
 
 ## AIPE Simulation Skills
 
@@ -843,8 +849,8 @@ The same information is machine-readable in `graduation.json`.
 | AIPE Magnetics Database (`aipe.magnetics-database`) | tool | prototype | native | `v0.5.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Magnetics-Database) |
 | AIPE Magnetics Design (`aipe.magnetics-design`) | tool | prototype | native | `v0.8.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Magnetics-Design) |
 | AIPE PCB Agent (`aipe.pcb-agent`) | tool | prototype | mapped | `v0.4.1` | [Repository](https://github.com/AIPE-Labs/AIPE-PCB-Agent) |
-| AIPE Registry (`aipe.registry`) | registry | usable | none | `v0.3.10` | [Repository](https://github.com/AIPE-Labs/AIPE-Registry) |
-| AIPE Semiconductor Database (`aipe.semiconductor-database`) | database | usable | mapped | `v3.5.0` | [Repository](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database) |
+| AIPE Registry (`aipe.registry`) | registry | usable | none | `v0.3.11` | [Repository](https://github.com/AIPE-Labs/AIPE-Registry) |
+| AIPE Semiconductor Database (`aipe.semiconductor-database`) | database | usable | mapped | `v3.5.1` | [Repository](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database) |
 | AIPE Simulation Skills (`aipe.simulation-skills`) | skill_collection | usable | mapped | `v0.3.1` | [Repository](https://github.com/AIPE-Labs/AIPE-Simulation-Skills) |
 | AIPE Thermal Design (`aipe.thermal-design`) | tool | prototype | mapped | `v0.3.2` | [Repository](https://github.com/AIPE-Labs/AIPE-Thermal-Design) |
 | AIPE Workflows (`aipe.workflows`) | tool | prototype | native | `v0.5.1` | [Repository](https://github.com/AIPE-Labs/AIPE-Workflows) |

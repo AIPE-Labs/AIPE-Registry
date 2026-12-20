@@ -42,7 +42,7 @@ Find the task, follow the capability to its row under "How to start", or open it
 | Read the pinned release and commit of every AIPE capability | [`aipe.registry`](capabilities/aipe.registry.md) |  |
 | Validate a capability manifest before a release | [`aipe.registry`](capabilities/aipe.registry.md) |  |
 | Check a repository against the graduation checklist before asking for graduation | [`aipe.registry`](capabilities/aipe.registry.md) |  |
-| Look up SiC device records (manufacturer model tables, datasheet values) with unit, conditions, source and rights status | [`aipe.semiconductor-database`](capabilities/aipe.semiconductor-database.md) |  |
+| Look up device records (Wolfspeed SiC model tables; datasheet values, mostly SiC MOSFET discretes, few IGBT, Si, GaN, diode) with unit, source and rights | [`aipe.semiconductor-database`](capabilities/aipe.semiconductor-database.md) |  |
 | Evaluate conduction and switching loss of a device in a switch position from a Component Stress; reverse recovery is not evaluated | [`aipe.semiconductor-database`](capabilities/aipe.semiconductor-database.md) | `aipe.thermal-design` |
 | Choose device and parallel count for the switch positions of a Component Stress Set; only parts with datasheet ratings are ranked | [`aipe.semiconductor-database`](capabilities/aipe.semiconductor-database.md) | `aipe.thermal-design` |
 | Hand the loss of the chosen device over junction temperature and over the period to thermal design | [`aipe.semiconductor-database`](capabilities/aipe.semiconductor-database.md) | `aipe.thermal-design` |
@@ -76,8 +76,8 @@ Find the task, follow the capability to its row under "How to start", or open it
 | [`aipe.magnetics-database`](capabilities/aipe.magnetics-database.md) `v0.5.0` | `python -m pip install "aipe-magnetics-database[mcp]==0.5.0"` | `aipe-magnetics-db-mcp --self-test` | `aipe-magnetics-db measurements find --material "TDK N87" --quantity core_loss -f "100 kHz" -t "90 degC"` | verified 2026-12-19 |
 | [`aipe.magnetics-design`](capabilities/aipe.magnetics-design.md) `v0.8.0` | `python -m pip install "aipe-magnetics-design[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Magnetics-Design@v0.8.0"` | `aipe-magnetics-design verify --check-bundled` | `aipe-magnetics-design demo dab-10kw` | verified 2026-12-19 |
 | [`aipe.pcb-agent`](capabilities/aipe.pcb-agent.md) `v0.4.1` | `python -m pip install "aipe-pcb-agent @ git+https://github.com/AIPE-Labs/AIPE-PCB-Agent@v0.4.1"` | `aipe-pcb self-test` | `aipe-pcb describe` | verified 2026-12-19 |
-| [`aipe.registry`](capabilities/aipe.registry.md) `v0.3.10` | `git clone --depth 1 --branch v0.3.10 https://github.com/AIPE-Labs/AIPE-Registry && python -m pip install -r AIPE-Registry/requirements-dev.txt` | `python AIPE-Registry/scripts/build_registry.py --check` | `python AIPE-Registry/scripts/validate.py` | verified 2026-12-19 |
-| [`aipe.semiconductor-database`](capabilities/aipe.semiconductor-database.md) `v3.5.0` | `python -m pip install "aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.5.0"` | `aipe-devices self-test` | `aipe-devices devices --query C3M0040120K` | verified 2026-12-19 |
+| [`aipe.registry`](capabilities/aipe.registry.md) `v0.3.11` | `git clone --depth 1 --branch v0.3.11 https://github.com/AIPE-Labs/AIPE-Registry && python -m pip install -r AIPE-Registry/requirements-dev.txt` | `python AIPE-Registry/scripts/build_registry.py --check` | `python AIPE-Registry/scripts/validate.py` | verified 2026-12-19 |
+| [`aipe.semiconductor-database`](capabilities/aipe.semiconductor-database.md) `v3.5.1` | `python -m pip install "aipe-devices[mcp] @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.5.1"` | `aipe-devices self-test` | `aipe-devices devices --query C3M0040120K` | verified 2026-12-19 |
 | [`aipe.simulation-skills`](capabilities/aipe.simulation-skills.md) `v0.3.1` | `git clone --depth 1 --branch v0.3.1 https://github.com/AIPE-Labs/AIPE-Simulation-Skills` | `python AIPE-Simulation-Skills/scripts/validate_skills.py` | `python AIPE-Simulation-Skills/scripts/list_skills.py` | verified 2026-12-19 |
 | [`aipe.thermal-design`](capabilities/aipe.thermal-design.md) `v0.3.2` | `python -m pip install "aipe-thermal[core] @ git+https://github.com/AIPE-Labs/AIPE-Thermal-Design@v0.3.2"` | `aipe-thermal self-test` | `aipe-thermal inverter-case` | verified 2026-12-19 |
 | [`aipe.workflows`](capabilities/aipe.workflows.md) `v0.5.1` | `python -m pip install "aipe-workflows[simulation,plot] @ git+https://github.com/AIPE-Labs/AIPE-Workflows@v0.5.1"` | `aipe-workflows self-test` | `aipe-workflows describe` | verified 2026-12-19 |
@@ -88,7 +88,7 @@ Teaching, publishing, presentation and catalogues: [AIPE Academy](capabilities/a
 
 ## Data servers with their own llms.txt
 
-- [AIPE Registry](https://raw.githubusercontent.com/AIPE-Labs/AIPE-Registry/v0.3.10/generated/llms.txt)
+- [AIPE Registry](https://raw.githubusercontent.com/AIPE-Labs/AIPE-Registry/v0.3.11/generated/llms.txt)
 
 ## Optional
 

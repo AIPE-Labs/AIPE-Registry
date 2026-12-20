@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.3.12 — 2026-12-20
+
+Records only; no change to the schema, the validator or the generator.
+
+- AIPE-Semiconductor-Database `v3.5.1` replaces `v3.5.0`. No data changed; its manifest now states what
+  0.3.11 noted as missing, so the index says it too: the datasheet tier (501 records, transcribed by machine,
+  80 re-read by a second machine reading, none reviewed by a person), the rights status of those values (the
+  makers' published terms restrict reuse and no consent was obtained; published labelled so), where the full
+  records are, and a first task that no longer reads as SiC only.
+- The Registry's own record moves from `v0.3.10` to `v0.3.11`.
+- `generated/quickstart-status.json`: `scripts/check_quickstart.py` run on 2026-12-19 over the twelve
+  capabilities that declare a start.
+- `generated/flow.svg` and the validator's diagnostics are unchanged.
+
 ## 0.3.11 — 2026-12-19
 
 Records only; no change to the schema, the validator or the generator.
