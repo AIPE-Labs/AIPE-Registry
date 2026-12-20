@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.12 — 2026-12-19
+## 0.3.12 — 2026-12-20
 
 Records only; no change to the schema, the validator or the generator.
 
