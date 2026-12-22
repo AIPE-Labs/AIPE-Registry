@@ -14,6 +14,60 @@ SPDX identifier/expression or `NOASSERTION` where rights are unresolved. The
 validator does not claim to audit SPDX expressions or legal ownership. Registry
 code is MIT; other repositories' rights are not changed by being indexed.
 
+## Data rights
+
+`license` is the licence of the code. A capability that publishes data it did not create also says what
+rights that data carries, in an optional `data_rights` list with one entry per body of data that has one
+rights status. The Registry prints it under the licence line of the capability's card and never writes it.
+
+```yaml
+data_rights:
+  - scope: Model tables from one manufacturer (163 records)
+    status: owner_determination
+    licence: NOASSERTION
+    basis: 'https://github.com/AIPE-Labs/AIPE-Example-Database/blob/v1.2.0/LICENSING.md'
+  - scope: Values transcribed from manufacturers' datasheets (501 records)
+    status: source_terms_restrict_reuse
+    licence: NOASSERTION
+    basis: 'https://github.com/AIPE-Labs/AIPE-Example-Database/blob/v1.2.0/LICENSING.md'
+    reviewed: machine
+```
+
+- `scope`: plain words, 8 to 120 characters; what a reader would call that part of the data.
+- `status`: one value from the table below. It describes what the repository did, which can be checked,
+  and not what a court would hold, which cannot. Nothing here is legal advice.
+- `licence`: an SPDX expression when the data has a licence, `NOASSERTION` when none is named. Required,
+  so that "no licence" is said and not left out.
+- `basis`: an `https` link to where the repository states and argues the status. A link to GitHub must
+  name a release tag or a full commit id, not a branch.
+- `reviewed` (optional): who has compared the values with their source. Give the lowest level that holds
+  for every record in the scope: `none` (entered and not compared since), `machine` (read or re-read by
+  machine; no person has compared any record), `sample` (as `machine` for every record, and a person has
+  compared a sample; say how many in the scope or at the basis), `person` (a person has compared every
+  record). To state a split, say it in the `scope` words or use two entries.
+
+| `status` | Meaning |
+| --- | --- |
+| `own_work` | Created by the project; `licence` is the project's own grant. |
+| `open_licence` | Published by its owner under the open licence named in `licence`; the record cites it. |
+| `permission` | The owner gave permission for this use; `basis` shows where it is recorded. |
+| `owner_determination` | No licence and no permission; the repository owner decided to publish, and `basis` gives the reasoning. |
+| `source_terms_restrict_reuse` | The source's published terms were read, they restrict reuse, and no consent was obtained; published labelled so. |
+| `not_established` | Nobody has read the source's terms. |
+| `mixed` | Records carry their own status; `basis` links, at the tag, a count of records by rights status. |
+
+`mixed` is for a database with thousands of records from many sources; the project's own layer can stand
+beside it as an `own_work` entry. A capability that publishes only its own code and its own example results
+declares nothing. Third-party values quoted in an example or a fixture are outside this field; the source
+is named where they are quoted.
+
+What the validator does with it: a GitHub `basis` link that names a branch is the error
+`data_rights_basis_not_pinned`; an entry with `source_terms_restrict_reuse` or `not_established` gives the
+warning `data_rights_unclear`; a data repository (`type: database`, or marked as data in the Registry's
+`sources/diagram.yaml`) without `data_rights` gives the warning `data_rights_not_declared`. The warnings are
+for maintainers. The card states the fact in words with the basis link and carries no mark; `llms.txt` adds
+"data rights: see card" to the capability's start row when an entry is neither `own_work` nor `open_licence`.
+
 ## What `status` and `maturity` mean
 
 The two fields answer different questions. `status` says what the maintainers promise about change.

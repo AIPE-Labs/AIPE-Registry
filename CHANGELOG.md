@@ -1,5 +1,38 @@
 # Changelog
 
+## 0.4.0 — 2026-12-22
+
+The manifest can say what rights the data carries (`docs/proposals/0002-data-rights.md`).
+
+- Manifest schema: one optional list, `data_rights`. Each entry names a body of data in plain words
+  (`scope`), its rights `status` from a vocabulary of seven (`own_work`, `open_licence`, `permission`,
+  `owner_determination`, `source_terms_restrict_reuse`, `not_established`, `mixed`), its `licence` (an SPDX
+  expression, or `NOASSERTION` when none is named), a `basis` link to where the repository argues the status,
+  and optionally who `reviewed` the values (`none`, `machine`, `sample`, `person`: the lowest level that holds
+  for every record). `license` is unchanged and stays the licence of the code. Every manifest that was valid
+  before is still valid. The schema `$id` moves to the `v0.4.0` address.
+- Generated files: a capability that declares `data_rights` shows `Licence: … (code)` and, under it, one
+  line per entry in words with the basis link; no mark, no code. In `llms.txt` its start row ends with
+  "data rights: see card" when an entry is neither `own_work` nor `open_licence`. No capability declares the
+  field yet, so no generated card changes in this release for that reason.
+- Validation: error `data_rights_basis_not_pinned` (a GitHub basis link that names a branch instead of a
+  release tag or a full commit id); warning `data_rights_unclear` (an entry with
+  `source_terms_restrict_reuse` or `not_established`); warning `data_rights_not_declared` (a data repository
+  without the field).
+- **Two new warnings are expected and are not a regression.** `data_rights_not_declared` now shows for
+  AIPE-Magnetics-Database and AIPE-Semiconductor-Database. Both are true: neither manifest declares the field
+  yet. They declare it at their next ordinary release; no special release is asked of them. Diagnostics of
+  the full index: 8 `missing_open_alternative`, 2 `unresolved_license` (as before) and these 2.
+- `docs/manifest-authoring.md` has a section "Data rights" with the vocabulary and an example;
+  `docs/graduation.md` gains two lines: a data repository declares `data_rights` with basis links that
+  resolve at the tag, and examples quote third-party values only with the source named.
+- The field records what a repository did (read a source's terms or not, obtained consent or not). It does
+  not decide whether data may be published, and it is not legal advice.
+- The Registry's own record moves from `v0.3.11` to `v0.3.12`.
+- `generated/quickstart-status.json`: `scripts/check_quickstart.py` run on 2026-12-22 over the twelve
+  capabilities that declare a start. The weekly check ran on schedule for the first time in its read-only
+  form on 2026-12-21 and passed all twelve.
+
 ## 0.3.12 — 2026-12-20
 
 Records only; no change to the schema, the validator or the generator.

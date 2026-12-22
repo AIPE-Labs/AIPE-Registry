@@ -177,16 +177,16 @@
       "state": "pinned"
     },
     {
-      "commit": "d35cb608dc1a0f3ac2d8d17c7d79989d6cdc7a15",
-      "committed_at": "2026-12-19T20:14:49+00:00",
+      "commit": "917b5f79d247982692b6cc3b76bd468e56028308",
+      "committed_at": "2026-12-20T16:58:09+00:00",
       "id": "aipe.registry",
       "manifest_dirty": false,
       "origin": "local_checkout",
       "path": "aipe.yaml",
-      "ref": "d35cb608dc1a0f3ac2d8d17c7d79989d6cdc7a15",
-      "release": "v0.3.11",
+      "ref": "917b5f79d247982692b6cc3b76bd468e56028308",
+      "release": "v0.3.12",
       "repository": "https://github.com/AIPE-Labs/AIPE-Registry",
-      "sha256": "c9fa6c90c07d69f87ca1e8143df6e764071f3ecb8511f7d6707cd734a6ff4804",
+      "sha256": "e56326ba05a4d76c7052980e57cb270917a57609cde2dd1ed7d74852fc459ec2",
       "snapshot": "snapshots/aipe.registry.yaml",
       "stage": "graduated",
       "state": "pinned"

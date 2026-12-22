@@ -2531,15 +2531,15 @@
         "entry_points": [
           {
             "kind": "llms_txt",
-            "url": "https://raw.githubusercontent.com/AIPE-Labs/AIPE-Registry/v0.3.11/generated/llms.txt"
+            "url": "https://raw.githubusercontent.com/AIPE-Labs/AIPE-Registry/v0.3.12/generated/llms.txt"
           },
           {
             "kind": "documentation",
-            "url": "https://github.com/AIPE-Labs/AIPE-Registry/blob/v0.3.11/docs/manifest-authoring.md"
+            "url": "https://github.com/AIPE-Labs/AIPE-Registry/blob/v0.3.12/docs/manifest-authoring.md"
           }
         ],
         "first_command": "python AIPE-Registry/scripts/validate.py",
-        "install": "git clone --depth 1 --branch v0.3.11 https://github.com/AIPE-Labs/AIPE-Registry && python -m pip install -r AIPE-Registry/requirements-dev.txt",
+        "install": "git clone --depth 1 --branch v0.3.12 https://github.com/AIPE-Labs/AIPE-Registry && python -m pip install -r AIPE-Registry/requirements-dev.txt",
         "requires": [
           "python>=3.10",
           "git"
