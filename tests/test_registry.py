@@ -799,3 +799,87 @@ def test_generated_flow_picture_matches_the_index():
     assert parts["draws_on"]["aipe.thermal-design"] == ["aipe.semiconductor-database"]       # the database's next step
     assert "![AIPE design flow" in (ROOT / "generated/aipe.md").read_text(encoding="utf-8")
     assert len(svg.encode()) < 10_000
+
+
+# --- data rights (docs/proposals/0002-data-rights.md) --------------------------------------------------------
+
+RIGHTS = [
+    {"scope": "Model tables from one maker (40 records)", "status": "owner_determination", "licence": "NOASSERTION",
+     "basis": "https://github.com/AIPE-Labs/AIPE-Example/blob/v1.2.0/LICENSING.md"},
+    {"scope": "Values transcribed from datasheets (12 records)", "status": "source_terms_restrict_reuse", "licence": "NOASSERTION",
+     "basis": "https://github.com/AIPE-Labs/AIPE-Example/blob/v1.2.0/LICENSING.md", "reviewed": "machine"},
+    {"scope": "The project's own measurements", "status": "own_work", "licence": "CC-BY-4.0",
+     "basis": "https://doi.org/10.0000/example", "reviewed": "person"},
+]
+
+
+def test_data_rights_is_optional_and_its_shape_is_checked(manifest):
+    assert errors([manifest]) == []                                    # every manifest valid before is valid now
+    manifest["data_rights"] = copy.deepcopy(RIGHTS)
+    assert errors([manifest]) == []
+    for change in (lambda e: e.pop("licence"),                         # "no licence" must be said, not left out
+                   lambda e: e.pop("basis"),
+                   lambda e: e.update(status="public_domain"),         # not in the vocabulary
+                   lambda e: e.update(reviewed="twice"),
+                   lambda e: e.update(scope="short"),
+                   lambda e: e.update(basis="http://example.org/x"),   # https only
+                   lambda e: e.update(note="extra")):
+        broken = copy.deepcopy(manifest)
+        change(broken["data_rights"][0])
+        assert codes(registry.validate([entry(broken)])) == {"schema"}
+    manifest["data_rights"] = []
+    assert codes(registry.validate([entry(manifest)])) == {"schema"}     # an empty list says nothing
+
+
+def test_data_rights_basis_must_be_pinned_and_unclear_rights_warn(manifest):
+    manifest["data_rights"] = copy.deepcopy(RIGHTS)
+    found = registry.validate([entry(manifest)])
+    assert codes(found) == set()
+    unclear = [d for d in found if d["code"] == "data_rights_unclear"]
+    assert len(unclear) == 1 and "transcribed from datasheets" in unclear[0]["message"]   # one of the three, by name
+    for ref, pinned in (("main", False), ("HEAD", False), ("feature/x", False), ("v1.2.0", True), ("3.5.1", True),
+                        ("a" * 40, True), ("a" * 7, False)):
+        manifest["data_rights"][0]["basis"] = f"https://github.com/AIPE-Labs/AIPE-Example/blob/{ref}/LICENSING.md"
+        assert ("data_rights_basis_not_pinned" in codes(registry.validate([entry(manifest)]))) is not pinned, ref
+    manifest["data_rights"][0]["basis"] = "https://raw.githubusercontent.com/AIPE-Labs/AIPE-Example/main/LICENSING.md"
+    assert "data_rights_basis_not_pinned" in codes(registry.validate([entry(manifest)]))
+    manifest["data_rights"][0]["basis"] = "https://raw.githubusercontent.com/AIPE-Labs/AIPE-Example/v1.2.0/LICENSING.md"
+    assert codes(registry.validate([entry(manifest)])) == set()
+    assert registry.basis_ref("https://doi.org/10.0000/example") is None      # a link outside GitHub is not judged
+
+
+def test_a_data_repository_without_data_rights_is_named(manifest):
+    assert "data_rights_not_declared" not in codes(registry.validate([entry(manifest)]), "warning")   # a registry is not one
+    manifest["type"] = "database"
+    assert "data_rights_not_declared" in codes(registry.validate([entry(manifest)]), "warning")
+    manifest["data_rights"] = copy.deepcopy(RIGHTS[2:])
+    assert "data_rights_not_declared" not in codes(registry.validate([entry(manifest)]), "warning")
+    # the diagram labels mark a data repository whose manifest type does not say so
+    assert registry.data_ids() == {"aipe.magnetics-database"}
+    marked = registry.read_yaml(ROOT / "sources/snapshots/aipe.magnetics-database.yaml")
+    assert marked["type"] != "database" and "data_rights" not in marked
+    assert "data_rights_not_declared" in codes(registry.validate([entry(marked)]), "warning")
+
+
+def test_card_says_the_data_rights_in_words_and_llms_points_to_the_card(manifest):
+    plain = "\n".join(registry.capability_card(manifest, {}))
+    assert "Licence: `MIT`. Validation" in plain and "Data:" not in plain     # nothing changes for a capability without data
+    manifest["data_rights"] = copy.deepcopy(RIGHTS)
+    card = "\n".join(registry.capability_card(manifest, {}))
+    assert "Licence: `MIT` (code). Validation" in card
+    assert ("Data: Model tables from one maker (40 records): published on the repository owner's determination, without a "
+            "licence or a permission; no licence named. [basis](https://github.com/AIPE-Labs/AIPE-Example/blob/v1.2.0/LICENSING.md)") in card
+    assert ("Data: Values transcribed from datasheets (12 records): the source's published terms restrict reuse and no consent "
+            "was obtained; no licence named; read by machine, not reviewed by a person. [basis](") in card
+    assert "Data: The project's own measurements: the project's own work; licence `CC-BY-4.0`; every record reviewed by a person." in card
+    for code in ("owner_determination", "source_terms_restrict_reuse", "own_work"):
+        assert code not in card                                         # words, not enum codes
+    assert set(registry.RIGHTS_WORDS) == set(json.loads((ROOT / "schema/capability-manifest.schema.json").read_text())["$defs"]["dataRights"]["properties"]["status"]["enum"])
+    manifest["quickstart"] = copy.deepcopy(QUICK)
+    payload = registry.document([entry(manifest)])
+    source = {manifest["id"]: {"stage": "graduated", "release": "v1.0.0", "commit": "a" * 40}}
+    assert "| not verified; data rights: see card |" in registry.entry_file(payload, source, None)
+    manifest["data_rights"] = copy.deepcopy(RIGHTS[2:])                # only settled rights: no marker
+    assert "data rights" not in registry.entry_file(registry.document([entry(manifest)]), source, None)
+    manifest["data_rights"][0]["scope"] = "A scope with <b>markup</b> in it"
+    assert "A scope with &lt;b>markup&lt;/b> in it" in "\n".join(registry.capability_card(manifest, {}))   # scope is data

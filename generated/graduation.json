@@ -80,9 +80,9 @@
       "stage": "incubating"
     },
     "aipe.registry": {
-      "commit": "d35cb608dc1a0f3ac2d8d17c7d79989d6cdc7a15",
+      "commit": "917b5f79d247982692b6cc3b76bd468e56028308",
       "group": "design-flow",
-      "release": "v0.3.11",
+      "release": "v0.3.12",
       "repository": "https://github.com/AIPE-Labs/AIPE-Registry",
       "stage": "graduated"
     },

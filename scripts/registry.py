@@ -261,6 +261,7 @@ def validate(entries, today=None, stale_days=365, check_links=False):
     def report(severity, code, ident, message):
         diagnostics.append({"severity": severity, "code": code, "id": ident, "message": message})
 
+    data_marked = data_ids()
     valid = []
     for entry in entries:
         manifest = entry["manifest"]
@@ -334,6 +335,14 @@ def validate(entries, today=None, stale_days=365, check_links=False):
             report("warning", "legacy_replacement", ident, "review replacement/migration documentation before use")
         if manifest["license"] == "NOASSERTION":
             report("warning", "unresolved_license", ident, "rights remain unconfirmed; no open-source licence inferred")
+        for entry in manifest.get("data_rights", []):
+            ref = basis_ref(entry["basis"])
+            if ref is not None and not PINNED_REF.match(ref):
+                report("error", "data_rights_basis_not_pinned", ident, f"{entry['scope']}: the basis link names '{ref}'; it must name a release tag or a full commit id")
+            if entry["status"] in UNCLEAR_RIGHTS:
+                report("warning", "data_rights_unclear", ident, f"{entry['scope']}: {RIGHTS_WORDS[entry['status']]}")
+        if "data_rights" not in manifest and (manifest["type"] == DATA_TYPE or ident in data_marked):
+            report("warning", "data_rights_not_declared", ident, "a data repository that does not say what rights its data carries")
     # A next step points downstream, at a capability that is not a dependency and so is usually absent when a
     # repository validates its own manifest. It is therefore checked against every id the Registry indexes as well
     # as the manifests given. For the full index the two sets are the same, so that check is unchanged.
@@ -511,13 +520,65 @@ def task_table(payload, provenance, status=None, card_link=None):
     return lines
 
 
+DATA_TYPE = "database"
+UNCLEAR_RIGHTS = ("source_terms_restrict_reuse", "not_established")
+SETTLED_RIGHTS = ("own_work", "open_licence")
+RIGHTS_WORDS = {
+    "own_work": "the project's own work",
+    "open_licence": "published by its owner under an open licence",
+    "permission": "used with the owner's permission",
+    "owner_determination": "published on the repository owner's determination, without a licence or a permission",
+    "source_terms_restrict_reuse": "the source's published terms restrict reuse and no consent was obtained",
+    "not_established": "rights not established; the source's terms have not been read",
+    "mixed": "records carry their own rights status",
+}
+REVIEW_WORDS = {
+    "none": "not compared with the source since entry",
+    "machine": "read by machine, not reviewed by a person",
+    "sample": "read by machine, a sample reviewed by a person",
+    "person": "every record reviewed by a person",
+}
+PINNED_REF = re.compile(r"^(v?\d+(\.\d+)+[0-9A-Za-z.+-]*|[0-9a-f]{40})$")
+
+
+def data_ids():
+    """Ids this checkout's diagram labels mark as data repositories; empty if the file cannot be read."""
+    try:
+        labels = read_yaml(ROOT / "sources/diagram.yaml").get("labels", {})
+        return {ident for ident, entry in labels.items() if isinstance(entry, dict) and entry.get("role") == "data"}
+    except (RegistryError, OSError, UnicodeError, AttributeError):
+        return set()
+
+
+def basis_ref(url):
+    """The branch, tag or commit a GitHub link names, or None for a link that is not to GitHub or names none."""
+    parts = urlsplit(url)
+    segments = [segment for segment in parts.path.split("/") if segment]
+    if parts.hostname == "github.com" and len(segments) >= 4 and segments[2] in ("blob", "tree", "raw"):
+        return unquote(segments[3])
+    if parts.hostname == "raw.githubusercontent.com" and len(segments) >= 3:
+        return unquote(segments[2])
+    return None
+
+
+def data_rights_lines(m):
+    """One line per body of data, in words, under the licence line of a card. No mark and no tone: the fact and its basis."""
+    lines = []
+    for entry in m.get("data_rights", []):
+        licence = "no licence named" if entry["licence"] == "NOASSERTION" else f"licence `{_escape(entry['licence'])}`"
+        review = f"; {REVIEW_WORDS[entry['reviewed']]}" if "reviewed" in entry else ""
+        lines.append(f"Data: {_escape(entry['scope'])}: {RIGHTS_WORDS[entry['status']]}; {licence}{review}. [basis]({entry['basis']})")
+    return lines
+
+
 def capability_card(m, provenance, status=None, payload=None, heading="##"):
     """Everything the index knows about one capability; used in aipe.md and as capabilities/<id>.md."""
     source = provenance.get(m["id"])
     stage, release = stage_of(source), (source or {}).get("release")
     label = f"Stage: **{stage}**" + (f", release `{release}`." if release else ", no tagged release pinned.") + f" Group: {SUBTITLES[group_of(source)].lower()}."
     lines = [f"{heading} {_escape(m['name'])}", "", _escape(m["description"]), "", label, "",
-             f"Repository: {m['repository']}. Licence: `{_escape(m['license'])}`. Validation: `{m['validation']['status']}`.", "",
+             f"Repository: {m['repository']}. Licence: `{_escape(m['license'])}`{' (code)' if m.get('data_rights') else ''}. Validation: `{m['validation']['status']}`.", "",
+             *[part for line in data_rights_lines(m) for part in (line, "")],
              f"Capabilities: {', '.join(m['capabilities'])}.", ""]
     quick = m.get("quickstart") or {}
     lines += ["How to start:", ""]
@@ -623,6 +684,8 @@ def start_table(payload, provenance, status=None):
         label = f"[`{m['id']}`](capabilities/{m['id']}.md) " + (f"`{release}`" if release else "work in progress")
         missing = [field for field in ("install", "self_test") if field not in quick]
         state = ("missing: " + ", ".join(missing)) if missing else (quickstart_status(status, m, source) or "not verified")
+        if any(entry["status"] not in SETTLED_RIGHTS for entry in m.get("data_rights", [])):
+            state += "; data rights: see card"
         cells = [_code(quick[field]) if field in quick else "" for field in ("install", "self_test", "first_command")]
         lines.append(f"| {label} | {cells[0]} | {cells[1]} | {cells[2]} | {state} |")
     return lines

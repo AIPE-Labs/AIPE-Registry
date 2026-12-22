@@ -62,6 +62,12 @@ so work begun before the move is stranded on the old address.
       instead its SHA-256, the retrieval date and a durable identifier or link
       (DOI, document number with revision, or an archived URL), so that the
       exact file can be recognised again even though it is not stored.
+- [ ] Data repositories only: the manifest declares `data_rights`, one entry per
+      body of data with one rights status, and every entry's `basis` link resolves
+      at the release tag (see `docs/manifest-authoring.md`, "Data rights").
+- [ ] Examples and fixtures quote third-party values (a device's datasheet figures
+      in a worked example) only with the source named. This is a reviewer's check;
+      such values are outside `data_rights`.
 
 ## Recorded exceptions
 
