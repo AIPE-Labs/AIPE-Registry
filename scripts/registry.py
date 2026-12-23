@@ -527,7 +527,7 @@ RIGHTS_WORDS = {
     "own_work": "the project's own work",
     "open_licence": "published by its owner under an open licence",
     "permission": "used with the owner's permission",
-    "owner_determination": "published on the repository owner's determination, without a licence or a permission",
+    "owner_determination": "published on the repository owner's own determination; no permission from the data's owner is recorded",
     "source_terms_restrict_reuse": "the source's published terms restrict reuse and no consent was obtained",
     "not_established": "rights not established; the source's terms have not been read",
     "mixed": "records carry their own rights status",

@@ -51,7 +51,7 @@ data_rights:
 | `own_work` | Created by the project; `licence` is the project's own grant. |
 | `open_licence` | Published by its owner under the open licence named in `licence`; the record cites it. |
 | `permission` | The owner gave permission for this use; `basis` shows where it is recorded. |
-| `owner_determination` | No licence and no permission; the repository owner decided to publish, and `basis` gives the reasoning. |
+| `owner_determination` | No licence and no permission is recorded; the repository owner decided to publish, and `basis` gives the reasoning. |
 | `source_terms_restrict_reuse` | The source's published terms were read, they restrict reuse, and no consent was obtained; published labelled so. |
 | `not_established` | Nobody has read the source's terms. |
 | `mixed` | Records carry their own status; `basis` links, at the tag, a count of records by rights status. |
