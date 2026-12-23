@@ -867,8 +867,8 @@ def test_card_says_the_data_rights_in_words_and_llms_points_to_the_card(manifest
     manifest["data_rights"] = copy.deepcopy(RIGHTS)
     card = "\n".join(registry.capability_card(manifest, {}))
     assert "Licence: `MIT` (code). Validation" in card
-    assert ("Data: Model tables from one maker (40 records): published on the repository owner's determination, without a "
-            "licence or a permission; no licence named. [basis](https://github.com/AIPE-Labs/AIPE-Example/blob/v1.2.0/LICENSING.md)") in card
+    assert ("Data: Model tables from one maker (40 records): published on the repository owner's own determination, with no "
+            "permission from the data's owner; no licence named. [basis](https://github.com/AIPE-Labs/AIPE-Example/blob/v1.2.0/LICENSING.md)") in card
     assert ("Data: Values transcribed from datasheets (12 records): the source's published terms restrict reuse and no consent "
             "was obtained; no licence named; read by machine, not reviewed by a person. [basis](") in card
     assert "Data: The project's own measurements: the project's own work; licence `CC-BY-4.0`; every record reviewed by a person." in card

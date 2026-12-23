@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.4.1 — 2026-12-23
+
+Records, and one wording change in the generated cards.
+
+- AIPE-Semiconductor-Database `v3.6.0` replaces `v3.5.1`. It is the first capability that declares
+  `data_rights`, in four entries, so its card now states the rights in its data under the licence line and
+  its row in `llms.txt` ends with "data rights: see card". The datasheet tier has grown to 998 records.
+- Diagnostics of the full index, 14 and no errors: `data_rights_not_declared` drops from 2 to 1
+  (AIPE-Magnetics-Database, until its next release); `data_rights_unclear` appears 3 times for
+  AIPE-Semiconductor-Database, once for each entry whose source's terms restrict reuse or were not read. These
+  warnings state what the repository itself declares; they are not a defect of the release. Unchanged: 8
+  `missing_open_alternative`, 2 `unresolved_license`.
+- Card wording: the status `owner_determination` now reads "published on the repository owner's own
+  determination, with no permission from the data's owner". The earlier words said "without a licence" just
+  before the line's own "no licence named", and used "owner" for two different parties.
+- The Registry's own record moves from `v0.3.12` to `v0.4.0`.
+- `generated/quickstart-status.json`: `scripts/check_quickstart.py` run on 2026-12-23 over the twelve
+  capabilities that declare a start.
+- `generated/flow.svg` is unchanged.
+
 ## 0.4.0 — 2026-12-22
 
 The manifest can say what rights the data carries (`docs/proposals/0002-data-rights.md`).

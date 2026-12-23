@@ -80,16 +80,16 @@
       "stage": "incubating"
     },
     "aipe.registry": {
-      "commit": "917b5f79d247982692b6cc3b76bd468e56028308",
+      "commit": "cce884578a3a1c5af98b4dcadc9981efb70502ed",
       "group": "design-flow",
-      "release": "v0.3.12",
+      "release": "v0.4.0",
       "repository": "https://github.com/AIPE-Labs/AIPE-Registry",
       "stage": "graduated"
     },
     "aipe.semiconductor-database": {
-      "commit": "6f1fba250ccbf4d7ee5ada535817f46d633a6510",
+      "commit": "1976a274344c327bd32c5ab85df8054ec7dc388b",
       "group": "design-flow",
-      "release": "v3.5.1",
+      "release": "v3.6.0",
       "repository": "https://github.com/AIPE-Labs/AIPE-Semiconductor-Database",
       "stage": "graduated"
     },
