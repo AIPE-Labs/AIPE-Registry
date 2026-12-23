@@ -6,7 +6,7 @@ Stage: **graduated**, release `v3.6.0`. Group: design flow.
 
 Repository: https://github.com/AIPE-Labs/AIPE-Semiconductor-Database. Licence: `MIT` (code). Validation: `tested`.
 
-Data: Wolfspeed model tables (163 canonical records): published on the repository owner's own determination, with no permission from the data's owner; no licence named. [basis](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.6.0/LICENSING.md)
+Data: Wolfspeed model tables (163 canonical records): published on the repository owner's own determination; no permission from the data's owner is recorded; no licence named. [basis](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.6.0/LICENSING.md)
 
 Data: Values transcribed from manufacturers' datasheets (datasheet tier, 998 records): the source's published terms restrict reuse and no consent was obtained; no licence named; read by machine, not reviewed by a person. [basis](https://github.com/AIPE-Labs/AIPE-Semiconductor-Database/blob/v3.6.0/LICENSING.md)
 

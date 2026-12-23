@@ -13,8 +13,9 @@ Records, and one wording change in the generated cards.
   warnings state what the repository itself declares; they are not a defect of the release. Unchanged: 8
   `missing_open_alternative`, 2 `unresolved_license`.
 - Card wording: the status `owner_determination` now reads "published on the repository owner's own
-  determination, with no permission from the data's owner". The earlier words said "without a licence" just
-  before the line's own "no licence named", and used "owner" for two different parties.
+  determination; no permission from the data's owner is recorded". The earlier words said "without a licence"
+  just before the line's own "no licence named", and used "owner" for two different parties. The new words say
+  what the repository records, not what exists outside it.
 - The Registry's own record moves from `v0.3.12` to `v0.4.0`.
 - `generated/quickstart-status.json`: `scripts/check_quickstart.py` run on 2026-12-23 over the twelve
   capabilities that declare a start.
