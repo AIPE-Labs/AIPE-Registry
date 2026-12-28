@@ -3561,7 +3561,7 @@
           "version": "0.1.x"
         }
       ],
-      "description": "AI-powered electrical schematic generation for power electronics and circuit engineering. Renders explicit Circuit IR into connectivity-checked SVG schematics with validation reports and provenance; installable as a Codex and Claude Code plugin.",
+      "description": "AI-powered electrical drawings for power electronics and power engineering. Renders explicit descriptions into SVG circuit schematics, single-line diagrams, control block diagrams and phasor diagrams, each read back from the drawing and checked against its description, with validation reports and provenance; installable as a Codex and Claude Code plugin.",
       "documentation": [
         "README.md",
         "docs/README.md",
@@ -3602,7 +3602,7 @@
               "status": "tested-offline"
             }
           ],
-          "package": "aipe-sketcher 0.2.0",
+          "package": "aipe-sketcher 0.4.0",
           "python": ">=3.9",
           "python_package": "aipe_sketch",
           "runtime_requirements": {

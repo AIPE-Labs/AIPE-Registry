@@ -20,7 +20,7 @@ repositories:
   - {id: aipe.semiconductor-database, repository: 'https://github.com/AIPE-Labs/AIPE-Semiconductor-Database', ref: 1976a274344c327bd32c5ab85df8054ec7dc388b, state: pinned, path: aipe.yaml, stage: graduated, release: v3.6.0}
   - {id: aipe.magnetics-design, repository: 'https://github.com/AIPE-Labs/AIPE-Magnetics-Design', ref: ee9d704fedd62c19c558dadad657d865688e4b20, state: pinned, path: aipe.yaml, stage: graduated, release: v0.8.0}
   - {id: aipe.simulation-skills, repository: 'https://github.com/AIPE-Labs/AIPE-Simulation-Skills', ref: 6d904397292213f7650c1c6891b30ea9ef995044, state: pinned, path: aipe.yaml, stage: graduated, release: v0.3.1}
-  - {id: aipe.sketch, repository: 'https://github.com/FulongLi/AIPE-Sketcher', ref: 7e0539d68bff134b6f731efede46652e0966c9c9, state: pinned, path: aipe.yaml, group: periphery}
+  - {id: aipe.sketch, repository: 'https://github.com/FulongLi/AIPE-Sketcher', ref: 21b393ed5216a3c366598681efb5471d06997a68, state: pinned, path: aipe.yaml, group: periphery}
   - {id: aipe.academy, repository: 'https://github.com/FulongLi/AIPE-Academy', ref: d98428c21ff6a77e4b8d16d9690a077efaa639c3, state: pinned, path: aipe.yaml, group: periphery}
   - {id: aipe.ieee-paper-agent, repository: 'https://github.com/FulongLi/AIPE-IEEE-Paper-Agent', ref: 5192c621f4d1d53a40734aca62c0d180afc99194, state: pinned, path: aipe.yaml, group: periphery}
   - {id: aipe.presentation, repository: 'https://github.com/FulongLi/Spirit-Connect-AIPE-Labs', ref: ac14b440f84efe197cfbcfb9d3e41e4f70b1301d, state: pinned, path: aipe.yaml, group: periphery}
