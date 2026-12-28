@@ -1,5 +1,6 @@
 import copy
 import datetime as dt
+import itertools
 import json
 import re
 from pathlib import Path
@@ -883,3 +884,29 @@ def test_card_says_the_data_rights_in_words_and_llms_points_to_the_card(manifest
     assert "data rights" not in registry.entry_file(registry.document([entry(manifest)]), source, None)
     manifest["data_rights"][0]["scope"] = "A scope with <b>markup</b> in it"
     assert "A scope with &lt;b>markup&lt;/b> in it" in "\n".join(registry.capability_card(manifest, {}))   # scope is data
+
+
+STATUS_CELL = re.compile(r"(verified \d{4}-\d{2}-\d{2}|not verified|missing: (install|self_test)(, self_test)?)(; [^|;]+)?")
+
+
+def status_cells(text):
+    rows = text.split("| Capability | Install | Self-test | First command | Status |\n", 1)[1].splitlines()[1:]
+    return [row.rsplit(" | ", 1)[1].removesuffix(" |") for row in itertools.takewhile(lambda row: row.startswith("|"), rows)]
+
+
+def test_status_cell_of_the_start_table_keeps_the_shape_the_website_parses(manifest):
+    checked_in = status_cells((ROOT / "generated/llms.txt").read_text(encoding="utf-8"))
+    assert checked_in and all(STATUS_CELL.fullmatch(cell) for cell in checked_in), checked_in
+    source = {manifest["id"]: {"stage": "graduated", "release": "v1.0.0", "commit": "a" * 40}}
+    status = {"capabilities": {manifest["id"]: {"release": "v1.0.0", "install": "passed", "self_test": "passed", "checked_at": "2026-12-09T00:00:00Z"}}}
+
+    def cell(quick, rights, record):
+        m = {**copy.deepcopy(manifest), "quickstart": quick, "data_rights": copy.deepcopy(rights)}
+        [found] = status_cells(registry.entry_file(registry.document([entry(m)]), source, record))
+        assert STATUS_CELL.fullmatch(found), found
+        return found
+
+    assert cell(QUICK, [], status) == "verified 2026-12-09"
+    assert cell(QUICK, RIGHTS, status) == "verified 2026-12-09; data rights: see card"
+    assert cell(QUICK, [], None) == "not verified"
+    assert cell({}, RIGHTS, None) == "missing: install, self_test; data rights: see card"

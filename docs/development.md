@@ -23,6 +23,12 @@ script on a clean GitHub runner but writes nothing to the repository: it ends gr
 passes and red, with the failing command and its output in the run summary, when one does not. `generated/graduation.json` records which capabilities are graduated and
 which are incubating; see [graduation.md](graduation.md). Neither embeds build times, machine paths, or mutable network responses.
 Website builds consume these artifacts; visitors need no GitHub connection.
+
+The website parses the last cell ("Status") of the start table in `llms.txt`, so its shape is a contract:
+`verified YYYY-MM-DD`, `not verified` or `missing: <field>[, <field>]`, optionally followed by `; <note>`.
+A note is free text without `|`; today the only one is `data rights: see card`. A new note may be added
+within this shape; any other change to the cell is agreed with the website first.
+
 Markdown documentation links use the observed source commit. Local staging refs
 without published PRs are labelled publication pending instead of linking missing
 default-branch documents.
