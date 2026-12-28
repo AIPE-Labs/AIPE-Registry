@@ -1,10 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.4.2 — 2026-12-28
+
+One record, and one written contract.
 
 - AIPE Sketcher (periphery) is pinned at `v0.4.0` (`21b393e`, was `7e0539d` from the time of its 0.2.0), and its
   record now names that release. Its manifest describes four kinds of drawing: circuit schematics, single-line
   diagrams, control block diagrams and phasor diagrams.
+- `docs/development.md` states the shape of the status cell in the start table of `llms.txt`, which the website
+  parses, and a test holds the generator and the checked-in file to it. The output is unchanged.
 
 ## 0.4.1 — 2026-12-23
 

@@ -673,7 +673,9 @@ def markdown(payload, provenance=None, status=None):
 
 
 def start_table(payload, provenance, status=None):
-    """How to start, once per design-flow capability. A missing or unverified start is stated, never left out."""
+    """How to start, once per design-flow capability. A missing or unverified start is stated, never left out.
+
+    The website parses the status cell; its shape is a contract, stated in docs/development.md."""
     lines = ["| Capability | Install | Self-test | First command | Status |", "| --- | --- | --- | --- | --- |"]
     for m in _ordered(payload, provenance):
         source = provenance.get(m["id"])
