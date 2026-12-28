@@ -230,6 +230,7 @@
       "origin": "local_checkout",
       "path": "aipe.yaml",
       "ref": "21b393ed5216a3c366598681efb5471d06997a68",
+      "release": "v0.4.0",
       "repository": "https://github.com/FulongLi/AIPE-Sketcher",
       "sha256": "f502691be1f2baf6ad93a36c1958bf47044541cae62d6bc6db0a8dfde3cce439",
       "snapshot": "snapshots/aipe.sketch.yaml",

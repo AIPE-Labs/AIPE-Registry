@@ -808,7 +808,7 @@ How to start:
 
 AI-powered electrical drawings for power electronics and power engineering. Renders explicit descriptions into SVG circuit schematics, single-line diagrams, control block diagrams and phasor diagrams, each read back from the drawing and checked against its description, with validation reports and provenance; installable as a Codex and Claude Code plugin.
 
-Stage: **incubating**, no tagged release pinned. Group: periphery.
+Stage: **incubating**, release `v0.4.0`. Group: periphery.
 
 Repository: https://github.com/FulongLi/AIPE-Sketcher. Licence: `MIT AND CC0-1.0`. Validation: `tested`.
 
@@ -874,4 +874,4 @@ The same information is machine-readable in `graduation.json`.
 | AIPE IEEE Paper Agent (`aipe.ieee-paper-agent`) | agent | usable | mapped | untagged | [Repository](https://github.com/FulongLi/AIPE-IEEE-Paper-Agent) |
 | Open Engineering Tool Catalogue (`aipe.open-source-catalogue`) | catalogue | usable | none | untagged | [Repository](https://github.com/FulongLi/awesome-open-source-power-electronics) |
 | AIPE Labs Presentation (`aipe.presentation`) | presentation | prototype | none | untagged | [Repository](https://github.com/FulongLi/Spirit-Connect-AIPE-Labs) |
-| AIPE Sketcher (`aipe.sketch`) | tool | usable | mapped | untagged | [Repository](https://github.com/FulongLi/AIPE-Sketcher) |
+| AIPE Sketcher (`aipe.sketch`) | tool | usable | mapped | `v0.4.0` | [Repository](https://github.com/FulongLi/AIPE-Sketcher) |

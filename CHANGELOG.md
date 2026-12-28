@@ -2,9 +2,9 @@
 
 ## Unreleased
 
-- AIPE Sketcher (periphery) is pinned at `v0.4.0` (`21b393e`, was `7e0539d` from the time of its 0.2.0). Its manifest
-  now describes four kinds of drawing: circuit schematics, single-line diagrams, control block diagrams and
-  phasor diagrams. Its declared `capabilities` and outputs are unchanged and still name schematics only.
+- AIPE Sketcher (periphery) is pinned at `v0.4.0` (`21b393e`, was `7e0539d` from the time of its 0.2.0), and its
+  record now names that release. Its manifest describes four kinds of drawing: circuit schematics, single-line
+  diagrams, control block diagrams and phasor diagrams.
 
 ## 0.4.1 — 2026-12-23
 
